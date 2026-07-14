@@ -23,6 +23,7 @@ interface FeaturesProps {
   buttonText?: string;
   buttonUrl?: string;
   className?: string;
+  locale?: "tr" | "en";
 }
 
 const Features = ({
@@ -67,19 +68,34 @@ const Features = ({
   buttonText = "Tüm Özellikler",
   buttonUrl = "/pricing",
   className,
+  locale = "tr",
 }: FeaturesProps) => {
+  const isEnglish = locale === "en";
+  const localizedTitle = isEnglish ? "Everything you need to run your business" : title;
+  const localizedButtonText = isEnglish ? "Explore pricing" : buttonText;
+  const localizedButtonUrl = isEnglish ? "/en/#pricing" : buttonUrl;
+  const localizedFeatures = isEnglish
+    ? [
+        { heading: "Appointment management", description: "Manage every appointment from one clean, easy-to-use calendar.", icon: <CalendarClock className="size-6" /> },
+        { heading: "Revenue management", description: "Track income and expenses and understand your business at a glance.", icon: <CreditCard className="size-6" /> },
+        { heading: "Team insights", description: "See your team's performance in real time.", icon: <Users className="size-6" /> },
+        { heading: "Inventory tracking", description: "Keep products in stock and manage inventory in just a few clicks.", icon: <ShieldCheck className="size-6" /> },
+        { heading: "Automated messages", description: "Send reminders and confirmations automatically to keep appointments on track.", icon: <MessageCircle className="size-6" /> },
+        { heading: "Integrations", description: "Bring your messaging tools together with WhatsApp and Instagram integrations.", icon: <Instagram className="size-6" /> },
+      ]
+    : features;
   return (
     <section className={cn("bg-[oklch(0.965_0.02_270)] py-20 dark:bg-slate-950 sm:py-24 lg:py-32", className)}>
       <div className="container p-2">
         {title && (
           <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
             <h2 className="text-3xl font-medium text-pretty sm:text-4xl lg:text-5xl">
-              {title}
+              {localizedTitle}
             </h2>
           </div>
         )}
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature, i) => (
+          {localizedFeatures.map((feature, i) => (
             <div key={i} className="flex flex-col">
               <div className="mb-5 flex size-16 items-center justify-center rounded-full bg-accent">
                 {feature.icon}
@@ -89,10 +105,10 @@ const Features = ({
             </div>
           ))}
         </div>
-        {buttonUrl && (
+        {localizedButtonUrl && (
           <div className="mt-16 flex justify-center">
             <Button size="lg" asChild>
-              <a href={buttonUrl}>{buttonText}</a>
+              <a href={localizedButtonUrl}>{localizedButtonText}</a>
             </Button>
           </div>
         )}

@@ -99,11 +99,66 @@ type FormData = {
 };
 
 const BOOKING_API = "/api/booking";
+type BookingLocale = "tr" | "en";
+
+const bookingCopy = {
+  tr: {
+    service: "Hizmet", date: "Tarih", details: "Bilgiler", nextStep: "Sonraki adım", previousStep: "Önceki adım",
+    pageUnavailable: "Bu sayfa açılamadı", salonNotFound: "Salon bulunamadı.", bookingClosed: "Online randevu kapalı",
+    bookingClosedDescription: "Bu salon şu anda online randevu kabul etmiyor.", bookingCreated: "Randevunuz oluşturuldu!",
+    bookingCreatedDescription: "Randevunuz başarıyla kaydedildi. Sizi bekliyoruz!", bookingSummary: "Randevu Özeti",
+    salon: "Salon", staff: "Personel", time: "Saat", total: "Toplam Tutar", createAnother: "Yeni Randevu Oluştur",
+    creatingFor: "için randevu oluşturmak üzeresiniz.", bookingHint: "Sadece birkaç tıkta randevunuzu oluşturun.",
+    totalDuration: "Toplam süre", totalAmount: "Toplam tutar", selectService: "Hizmet Seçin",
+    selectServiceHint: "Birden fazla hizmet seçebilirsiniz.", noServices: "Bu salon henüz bir hizmet oluşturmadı",
+    dateAndTime: "Tarih ve Saat", dateAndTimeHint: "Önce personel, sonra tarih ve uygun saat seçin.",
+    staffLoading: "Personeller yükleniyor...", selectStaff: "Personel seçin", noStaff: "Bu hizmetler için uygun personel yok",
+    noPreference: "Fark etmez", selectStaffFirst: "Önce personel seçin", datesLoading: "Uygun tarihler yükleniyor...",
+    selectDate: "Tarih seçin", noDates: "Uygun tarih bulunamadı", selectDateFirst: "Önce tarih seçin",
+    timesLoading: "Uygun saatler yükleniyor...", selectTime: "Saat seçin", noTimes: "Uygun saat bulunamadı",
+    whatsappVerification: "WhatsApp Doğrulama", codeSent: "numarasına WhatsApp ile 6 haneli kod gönderdik.",
+    bookingInProgress: "Randevunuz oluşturuluyor...", sending: "Gönderiliyor...", resendCode: "Kodu tekrar gönder", cancel: "İptal",
+    personalInformation: "Kişisel Bilgiler", personalInformationHint: "Randevuyu oluşturmak için iletişim bilgilerinizi girin.",
+    firstName: "Ad", lastName: "Soyad", phone: "Telefon Numarası", emailOptional: "E-posta (İsteğe bağlı)",
+    phonePlaceholder: "+ülke kodu ve numara", emailPlaceholder: "ornek@mail.com", consentSuffix: "onam formunu okudum ve kabul ediyorum.",
+    confirming: "Onaylanıyor...", confirmBooking: "Randevuyu Onayla", other: "Diğer", minutes: "dk",
+    serviceLoadError: "Hizmetler alınamadı.", salonLoadError: "Salon bilgileri alınamadı.", staffLoadError: "Personeller alınamadı.",
+    datesLoadError: "Uygun tarihler alınamadı.", timesLoadError: "Müsait saatler alınamadı.", pageLoadError: "Sayfa yüklenemedi.",
+    bookingCreateError: "Randevu oluşturulamadı.", otpInvalid: "Kod geçersiz veya süresi dolmuş. Tekrar gönderin.",
+  },
+  en: {
+    service: "Service", date: "Date", details: "Details", nextStep: "Next step", previousStep: "Previous step",
+    pageUnavailable: "This page is unavailable", salonNotFound: "Salon not found.", bookingClosed: "Online booking is closed",
+    bookingClosedDescription: "This salon is not accepting online bookings right now.", bookingCreated: "Your appointment is booked!",
+    bookingCreatedDescription: "Your appointment has been saved successfully. We look forward to seeing you!", bookingSummary: "Booking Summary",
+    salon: "Salon", staff: "Staff", time: "Time", total: "Total", createAnother: "Create another booking",
+    creatingFor: "booking an appointment", bookingHint: "Book your appointment in just a few clicks.", totalDuration: "Total duration",
+    totalAmount: "Total amount", selectService: "Select services", selectServiceHint: "You can select more than one service.",
+    noServices: "This salon has not added any services yet", dateAndTime: "Date and time", dateAndTimeHint: "Choose a staff member, then a date and an available time.",
+    staffLoading: "Loading staff...", selectStaff: "Select staff", noStaff: "No staff are available for these services",
+    noPreference: "No preference", selectStaffFirst: "Select staff first", datesLoading: "Loading available dates...",
+    selectDate: "Select date", noDates: "No available dates found", selectDateFirst: "Select date first",
+    timesLoading: "Loading available times...", selectTime: "Select time", noTimes: "No available times found",
+    whatsappVerification: "WhatsApp verification", codeSent: "was sent a 6-digit code via WhatsApp.",
+    bookingInProgress: "Creating your appointment...", sending: "Sending...", resendCode: "Resend code", cancel: "Cancel",
+    personalInformation: "Personal information", personalInformationHint: "Enter your contact details to create the appointment.",
+    firstName: "First name", lastName: "Last name", phone: "Phone number", emailOptional: "Email (optional)",
+    phonePlaceholder: "+country code and number", emailPlaceholder: "name@example.com", consentSuffix: "consent form and accept it.",
+    confirming: "Confirming...", confirmBooking: "Confirm appointment", other: "Other", minutes: "min",
+    serviceLoadError: "Services could not be loaded.", salonLoadError: "Salon details could not be loaded.", staffLoadError: "Staff could not be loaded.",
+    datesLoadError: "Available dates could not be loaded.", timesLoadError: "Available times could not be loaded.", pageLoadError: "The page could not be loaded.",
+    bookingCreateError: "The appointment could not be created.", otpInvalid: "The code is invalid or has expired. Please send a new one.",
+  },
+} as const;
 
 const normalizePhone = (value: string) => {
   const digits = value.replace(/\D/g, "");
-  const base = digits.replace(/^(90|0)/, "");
-  return base ? "90" + base : "";
+  if (!digits) return "";
+  if (value.trim().startsWith("+")) return `+${digits}`;
+  if (digits.startsWith("00")) return `+${digits.slice(2)}`;
+  // Supports existing Turkish booking records while allowing every E.164 country code.
+  if (digits.length === 10 && digits.startsWith("5")) return `+90${digits}`;
+  return `+${digits}`;
 };
 
 const getLocalIsoDate = (value: Date) => {
@@ -111,36 +166,31 @@ const getLocalIsoDate = (value: Date) => {
   return local.toISOString().slice(0, 10);
 };
 
-const formatDateLabel = (value: string) =>
-  new Intl.DateTimeFormat("tr-TR", {
+const formatDateLabel = (value: string, locale: BookingLocale) =>
+  new Intl.DateTimeFormat(locale === "tr" ? "tr-TR" : "en-US", {
     weekday: "long",
     day: "numeric",
     month: "long",
   }).format(new Date(`${value}T00:00:00`));
 
-const formatHour = (value: string, timeZone: string) =>
-  new Intl.DateTimeFormat("tr-TR", {
+const formatHour = (value: string, timeZone: string, locale: BookingLocale) =>
+  new Intl.DateTimeFormat(locale === "tr" ? "tr-TR" : "en-US", {
     hour: "2-digit",
     minute: "2-digit",
     timeZone,
   }).format(new Date(value));
 
-const formatPrice = (amount: number, currency: string) =>
-  new Intl.NumberFormat("tr-TR", {
+const formatPrice = (amount: number, currency: string, locale: BookingLocale) =>
+  new Intl.NumberFormat(locale === "tr" ? "tr-TR" : "en-US", {
     style: "currency",
     currency,
     maximumFractionDigits: 0,
   }).format(amount);
 
-const stepItems = [
-  { id: 1, icon: Scissors, label: "Hizmet" },
-  { id: 2, icon: Calendar, label: "Tarih" },
-  { id: 3, icon: User, label: "Bilgiler" },
-] as const;
-
 export default function BookingPage() {
   const params = useParams<{ slug: string }>();
   const slug = typeof params?.slug === "string" ? params.slug : "";
+  const [locale, setLocale] = useState<BookingLocale>("tr");
   const [step, setStep] = useState(1);
   const [salon, setSalon] = useState<Salon | null>(null);
   const [services, setServices] = useState<Service[]>([]);
@@ -173,7 +223,6 @@ export default function BookingPage() {
   const [activeCategory, setActiveCategory] = useState("");
   const [consentCheckboxes, setConsentCheckboxes] = useState<Record<string, boolean>>({});
   const [otpSent, setOtpSent] = useState(false);
-  const [otpValue, setOtpValue] = useState("");
   const [otpLoading, setOtpLoading] = useState(false);
   const [otpError, setOtpError] = useState<string | null>(null);
   const [showOtpStep, setShowOtpStep] = useState(false);
@@ -184,6 +233,27 @@ export default function BookingPage() {
   const categorySectionRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const categoryButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const categoryScrollIntentRef = useRef(false);
+  const t = bookingCopy[locale];
+  const stepItems = [
+    { id: 1, icon: Scissors, label: t.service },
+    { id: 2, icon: Calendar, label: t.date },
+    { id: 3, icon: User, label: t.details },
+  ] as const;
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("velora.booking.locale");
+    const nextLocale: BookingLocale = saved === "tr" || saved === "en"
+      ? saved
+      : navigator.language.toLowerCase().startsWith("en") ? "en" : "tr";
+    setLocale(nextLocale);
+    document.documentElement.lang = nextLocale;
+  }, []);
+
+  const changeLocale = (nextLocale: BookingLocale) => {
+    setLocale(nextLocale);
+    window.localStorage.setItem("velora.booking.locale", nextLocale);
+    document.documentElement.lang = nextLocale;
+  };
 
   useEffect(() => {
     if (!slug) return;
@@ -202,7 +272,7 @@ export default function BookingPage() {
 
         if (!salonResponse.ok) {
           const errorBody = await salonResponse.json().catch(() => null);
-          throw new Error(errorBody?.detail?.message || "Salon bilgileri alınamadı.");
+          throw new Error(errorBody?.detail?.message || t.salonLoadError);
         }
 
         const salonData: Salon = await salonResponse.json();
@@ -221,7 +291,7 @@ export default function BookingPage() {
 
         if (!servicesResponse.ok) {
           const errorBody = await servicesResponse.json().catch(() => null);
-          throw new Error(errorBody?.detail?.message || "Hizmetler alınamadı.");
+          throw new Error(errorBody?.detail?.message || t.serviceLoadError);
         }
 
         const servicesData: Service[] = await servicesResponse.json();
@@ -234,7 +304,7 @@ export default function BookingPage() {
         setPageState("ready");
       } catch (error) {
         if ((error as { name?: string }).name === "AbortError") return;
-        setPageError(error instanceof Error ? error.message : "Sayfa yüklenemedi.");
+        setPageError(error instanceof Error ? error.message : t.pageLoadError);
         setPageState("error");
       }
     };
@@ -242,7 +312,7 @@ export default function BookingPage() {
     void loadData();
 
     return () => controller.abort();
-  }, [slug]);
+  }, [slug, t.pageLoadError, t.salonLoadError, t.serviceLoadError]);
 
   useEffect(() => {
     if (!slug || !formData.services.length) {
@@ -281,7 +351,7 @@ export default function BookingPage() {
 
         if (!response.ok) {
           const errorBody = await response.json().catch(() => null);
-          throw new Error(errorBody?.detail?.message || "Personeller alınamadı.");
+          throw new Error(errorBody?.detail?.message || t.staffLoadError);
         }
 
         const payload: PublicStaff[] = await response.json();
@@ -290,14 +360,14 @@ export default function BookingPage() {
       } catch (error) {
         if ((error as { name?: string }).name === "AbortError") return;
         setStaffState("error");
-        setStaffError(error instanceof Error ? error.message : "Personeller alınamadı.");
+        setStaffError(error instanceof Error ? error.message : t.staffLoadError);
       }
     };
 
     void loadStaff();
 
     return () => controller.abort();
-  }, [formData.services, slug]);
+  }, [formData.services, slug, t.staffLoadError]);
 
   useEffect(() => {
     if (!slug || !formData.services.length || !formData.staffId) {
@@ -338,7 +408,7 @@ export default function BookingPage() {
 
         if (!response.ok) {
           const errorBody = await response.json().catch(() => null);
-          throw new Error(errorBody?.detail?.message || "Uygun tarihler alınamadı.");
+          throw new Error(errorBody?.detail?.message || t.datesLoadError);
         }
 
         const payload: AvailabilityDatesResponse = await response.json();
@@ -347,14 +417,14 @@ export default function BookingPage() {
       } catch (error) {
         if ((error as { name?: string }).name === "AbortError") return;
         setDateState("error");
-        setDateError(error instanceof Error ? error.message : "Uygun tarihler alınamadı.");
+        setDateError(error instanceof Error ? error.message : t.datesLoadError);
       }
     };
 
     void loadAvailableDates();
 
     return () => controller.abort();
-  }, [formData.services, formData.staffId, slug]);
+  }, [formData.services, formData.staffId, slug, t.datesLoadError]);
 
   useEffect(() => {
     if (!slug || !formData.services.length || !formData.staffId || !formData.date) {
@@ -387,7 +457,7 @@ export default function BookingPage() {
 
         if (!response.ok) {
           const errorBody = await response.json().catch(() => null);
-          throw new Error(errorBody?.detail?.message || "Müsait saatler alınamadı.");
+          throw new Error(errorBody?.detail?.message || t.timesLoadError);
         }
 
         const payload: AvailabilityResponse = await response.json();
@@ -397,14 +467,14 @@ export default function BookingPage() {
         if ((error as { name?: string }).name === "AbortError") return;
         setAvailability(null);
         setAvailabilityState("error");
-        setAvailabilityError(error instanceof Error ? error.message : "Müsait saatler alınamadı.");
+        setAvailabilityError(error instanceof Error ? error.message : t.timesLoadError);
       }
     };
 
     void loadAvailability();
 
     return () => controller.abort();
-  }, [formData.date, formData.services, formData.staffId, slug]);
+  }, [formData.date, formData.services, formData.staffId, slug, t.timesLoadError]);
 
   const selectedServices = useMemo(
     () => services.filter((service) => formData.services.includes(service.id)),
@@ -413,16 +483,16 @@ export default function BookingPage() {
   const isAnyStaff = (staffId: string) => !staffId || staffId === "any" || staffId.startsWith("owner:");
   const resolvedStaffIdForApi = isAnyStaff(formData.staffId) ? null : formData.staffId;
   const selectedStaff = staffOptions.find((staff) => staff.id === formData.staffId) ?? null;
-  const selectedStaffName = formData.staffId === "any" ? "Fark etmez" : (selectedStaff?.name || "-");
+  const selectedStaffName = formData.staffId === "any" ? t.noPreference : (selectedStaff?.name || "-");
   const totalSelectedDuration = selectedServices.reduce((sum, service) => sum + Number(service.duration_min ?? 0), 0);
   const totalSelectedPrice = selectedServices.reduce((sum, service) => sum + Number(service.price ?? 0), 0);
   const bookingCurrency =
     selectedServices.find((service) => typeof service.currency === "string" && service.currency.trim())?.currency?.trim() ||
     "TRY";
-  const categories = Array.from(new Set(services.map((service) => service.category?.trim() || "Diğer")));
+  const categories = Array.from(new Set(services.map((service) => service.category?.trim() || t.other)));
   const servicesByCategory = categories.map((category) => ({
     category,
-    services: services.filter((service) => (service.category?.trim() || "Diğer") === category),
+    services: services.filter((service) => (service.category?.trim() || t.other) === category),
   }));
 
   useEffect(() => {
@@ -568,9 +638,9 @@ export default function BookingPage() {
           errorBody?.detail?.message ||
           errorBody?.error?.message ||
           errorBody?.error ||
-          "Randevu oluşturulamadı.";
+          t.bookingCreateError;
         if (response.status === 422 && requiresConsent) {
-          setOtpError("Kod geçersiz veya süresi dolmuş. Tekrar gönderin.");
+          setOtpError(t.otpInvalid);
           setSubmitState("idle");
           return;
         }
@@ -583,7 +653,7 @@ export default function BookingPage() {
       if (data?.data?.booking_message) setSuccessMessage(data.data.booking_message);
     } catch (err) {
       setSubmitState("error");
-      setSubmitError(err instanceof Error ? err.message : "Randevu oluşturulamadı.");
+      setSubmitError(err instanceof Error ? err.message : t.bookingCreateError);
     }
   };
 
@@ -617,8 +687,8 @@ export default function BookingPage() {
       <div className="flex min-h-screen items-center justify-center bg-zinc-50 px-6">
         <div className="max-w-xl rounded-md bg-white p-10 text-center shadow-sm">
           <p className="text-sm font-semibold tracking-[0.2em] text-zinc-400">Velora Randevu</p>
-          <h1 className="mt-4 text-3xl font-bold text-zinc-950">Bu sayfa açılamadı</h1>
-          <p className="mt-4 text-zinc-600">{pageError || "Salon bulunamadı."}</p>
+          <h1 className="mt-4 text-3xl font-bold text-zinc-950">{t.pageUnavailable}</h1>
+          <p className="mt-4 text-zinc-600">{pageError || t.salonNotFound}</p>
         </div>
       </div>
     );
@@ -629,8 +699,8 @@ export default function BookingPage() {
       <div className="flex min-h-screen items-center justify-center bg-zinc-50 px-6">
         <div className="max-w-xl rounded-md bg-white p-10 text-center shadow-sm">
           <p className="text-sm font-semibold tracking-[0.2em] text-zinc-400">Velora Randevu</p>
-          <h1 className="mt-4 text-3xl font-bold text-zinc-950">Online randevu kapalı</h1>
-          <p className="mt-4 text-zinc-600">Bu salon şu anda online randevu kabul etmiyor.</p>
+          <h1 className="mt-4 text-3xl font-bold text-zinc-950">{t.bookingClosed}</h1>
+          <p className="mt-4 text-zinc-600">{t.bookingClosedDescription}</p>
         </div>
       </div>
     );
@@ -652,7 +722,6 @@ export default function BookingPage() {
       setBookingResult(null);
       setShowOtpStep(false);
       setOtpSent(false);
-      setOtpValue("");
       setOtpDigits(["", "", "", "", "", ""]);
       setOtpError(null);
       setOtpLoading(false);
@@ -666,50 +735,50 @@ export default function BookingPage() {
             <CheckCircle size={56} className="text-emerald-500" strokeWidth={1.5} />
           </div>
           <h2 className="mt-6 text-3xl font-semibold tracking-[-0.04em] text-zinc-950">
-            Randevunuz oluşturuldu!
+            {t.bookingCreated}
           </h2>
           <p className="mt-3 text-zinc-500">
-            Randevunuz başarıyla kaydedildi. Sizi bekliyoruz!
+            {locale === "tr" && successMessage ? successMessage : t.bookingCreatedDescription}
           </p>
 
           <div className="mt-8 rounded-md border border-zinc-200 bg-white p-5 text-left">
-            <p className="text-sm font-semibold tracking-[0.14em] text-zinc-500">Randevu Özeti</p>
+            <p className="text-sm font-semibold tracking-[0.14em] text-zinc-500">{t.bookingSummary}</p>
             <div className="mt-4 space-y-3 text-sm text-zinc-600">
               <div className="flex items-center justify-between gap-4">
-                <span>Salon</span>
+                <span>{t.salon}</span>
                 <span className="font-semibold text-zinc-950">{salon.name}</span>
               </div>
               {selectedServices.length ? (
                 <div className="flex items-center justify-between gap-4">
-                  <span>Hizmet</span>
+                  <span>{t.service}</span>
                   <span className="text-right font-semibold text-zinc-950">
                     {selectedServices.map((s) => s.service_name).join(", ")}
                   </span>
                 </div>
               ) : null}
               <div className="flex items-center justify-between gap-4">
-                <span>Personel</span>
+                <span>{t.staff}</span>
                 <span className="font-semibold text-zinc-950">{selectedStaffName}</span>
               </div>
               {formData.date ? (
                 <div className="flex items-center justify-between gap-4">
-                  <span>Tarih</span>
-                  <span className="font-semibold text-zinc-950">{formatDateLabel(formData.date)}</span>
+                  <span>{t.date}</span>
+                  <span className="font-semibold text-zinc-950">{formatDateLabel(formData.date, locale)}</span>
                 </div>
               ) : null}
               {bookingResult?.start_at && availability ? (
                 <div className="flex items-center justify-between gap-4">
-                  <span>Saat</span>
+                  <span>{t.time}</span>
                   <span className="font-semibold text-zinc-950">
-                    {formatHour(bookingResult.start_at, availability.timezone)}
+                    {formatHour(bookingResult.start_at, availability.timezone, locale)}
                   </span>
                 </div>
               ) : null}
               {selectedServices.length ? (
                 <div className="flex items-center justify-between gap-4 border-t border-zinc-200 pt-3 text-zinc-950">
-                  <span className="font-semibold">Toplam Tutar</span>
+                  <span className="font-semibold">{t.total}</span>
                   <span className="font-semibold">
-                    {formatPrice(totalSelectedPrice, bookingCurrency)}
+                    {formatPrice(totalSelectedPrice, bookingCurrency, locale)}
                   </span>
                 </div>
               ) : null}
@@ -721,7 +790,7 @@ export default function BookingPage() {
             onClick={resetBooking}
             className="mt-6 w-full rounded-sm bg-zinc-950 px-4 py-4 text-sm font-semibold text-white transition hover:bg-zinc-800"
           >
-            Yeni Randevu Oluştur
+            {t.createAnother}
           </button>
         </main>
       </div>
@@ -735,28 +804,28 @@ export default function BookingPage() {
           <div className="relative z-10">
             <Image src="/Velora_white.png" width={96} height={28} alt="Velora" priority />
             <h1 className="mt-12 max-w-md text-4xl font-semibold leading-tight tracking-[-0.05em] md:text-5xl">
-              {salon.name} için randevu oluşturmak üzeresiniz.
+              {locale === "tr" ? `${salon.name} ${t.creatingFor}` : `You are ${t.creatingFor} at ${salon.name}.`}
             </h1>
             <p className="mt-5 max-w-sm text-base leading-7 text-zinc-400">
-              Sadece birkaç tıkta randevunuzu oluşturun.
+              {t.bookingHint}
             </p>
 
             <div className="mt-12 rounded-md border border-white/10 bg-white/5 p-5 backdrop-blur">
               <div className="mt-4 space-y-3 text-sm text-zinc-300">
                 <div className="flex items-center justify-between gap-4">
-                  <span>Hizmet</span>
+                  <span>{t.service}</span>
                   <span className="text-right font-medium text-white">
                     {selectedServices.length ? selectedServices.map((service) => service.service_name).join(", ") : "-"}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <span>Toplam süre</span>
-                  <span className="font-medium text-white">{totalSelectedDuration ? `${totalSelectedDuration} dk` : "-"}</span>
+                  <span>{t.totalDuration}</span>
+                  <span className="font-medium text-white">{totalSelectedDuration ? `${totalSelectedDuration} ${t.minutes}` : "-"}</span>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <span>Toplam tutar</span>
+                  <span>{t.totalAmount}</span>
                   <span className="font-medium text-white">
-                    {selectedServices.length ? formatPrice(totalSelectedPrice, bookingCurrency) : "-"}
+                    {selectedServices.length ? formatPrice(totalSelectedPrice, bookingCurrency, locale) : "-"}
                   </span>
                 </div>
               </div>
@@ -768,6 +837,18 @@ export default function BookingPage() {
         </aside>
 
         <main className="flex-1 px-6 py-8 md:px-12 md:py-12">
+          <div className="mb-6 flex justify-end gap-2" aria-label="Language">
+            {(["tr", "en"] as const).map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => changeLocale(item)}
+                className={`rounded-full border px-3 py-1 text-xs font-semibold ${locale === item ? "border-zinc-950 bg-zinc-950 text-white" : "border-zinc-200 text-zinc-600"}`}
+              >
+                {item.toUpperCase()}
+              </button>
+            ))}
+          </div>
           <div className="relative mb-12 flex justify-between">
             {stepItems.map((item) => (
               <div key={item.id} className="z-10 flex flex-col items-center gap-2">
@@ -793,15 +874,15 @@ export default function BookingPage() {
             <section className="space-y-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h2 className="text-3xl font-semibold tracking-[-0.04em] text-zinc-950">Hizmet Seçin</h2>
-                  <p className="mt-2 text-sm text-zinc-500">Birden fazla hizmet seçebilirsiniz.</p>
+                  <h2 className="text-3xl font-semibold tracking-[-0.04em] text-zinc-950">{t.selectService}</h2>
+                  <p className="mt-2 text-sm text-zinc-500">{t.selectServiceHint}</p>
                 </div>
                 <button
                   type="button"
                   onClick={nextStep}
                   disabled={!canGoNext}
                   className="grid h-11 w-11 place-items-center rounded-full text-zinc-900 transition hover:bg-zinc-100 disabled:cursor-not-allowed disabled:text-zinc-300"
-                  aria-label="Sonraki adım"
+                  aria-label={t.nextStep}
                 >
                   <MoveRight size={22} />
                 </button>
@@ -866,6 +947,7 @@ export default function BookingPage() {
                             service={service}
                             isSelected={formData.services.includes(service.id)}
                             onToggle={toggleService}
+                            locale={locale}
                           />
                         ))}
                       </div>
@@ -873,7 +955,7 @@ export default function BookingPage() {
                   ))
                 ) : (
                   <div className="rounded-md border border-zinc-200 bg-white px-5 py-6 text-sm text-zinc-600">
-                    Bu salon henüz bir hizmet oluşturmadı
+                    {t.noServices}
                   </div>
                 )}
               </div>
@@ -884,15 +966,15 @@ export default function BookingPage() {
             <section className="space-y-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h2 className="text-3xl font-semibold tracking-[-0.04em] text-zinc-950">Tarih ve Saat</h2>
-                  <p className="mt-2 text-sm text-zinc-500">Önce personel, sonra tarih ve uygun saat seçin.</p>
+                  <h2 className="text-3xl font-semibold tracking-[-0.04em] text-zinc-950">{t.dateAndTime}</h2>
+                  <p className="mt-2 text-sm text-zinc-500">{t.dateAndTimeHint}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={prevStep}
                     className="grid h-11 w-11 place-items-center rounded-full text-zinc-900 transition hover:bg-zinc-100"
-                    aria-label="Önceki adım"
+                    aria-label={t.previousStep}
                   >
                     <MoveLeft size={20} />
                   </button>
@@ -901,7 +983,7 @@ export default function BookingPage() {
                     onClick={nextStep}
                     disabled={!canGoNext}
                     className="grid h-11 w-11 place-items-center rounded-full text-zinc-900 transition hover:bg-zinc-100 disabled:cursor-not-allowed disabled:text-zinc-300"
-                    aria-label="Sonraki adım"
+                    aria-label={t.nextStep}
                   >
                     <MoveRight size={20} />
                   </button>
@@ -910,7 +992,7 @@ export default function BookingPage() {
 
               <div className="grid gap-5">
                 <div className="space-y-2">
-                  <label className="text-xs font-semibold tracking-[0.14em] text-zinc-500">Personel</label>
+                  <label className="text-xs font-semibold tracking-[0.14em] text-zinc-500">{t.staff}</label>
                   <div className="relative">
                     <User size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400" />
                     <select
@@ -930,13 +1012,13 @@ export default function BookingPage() {
                     >
                       <option value="">
                         {staffState === "loading"
-                          ? "Personeller yükleniyor..."
+                          ? t.staffLoading
                           : staffOptions.length
-                            ? "Personel seçin"
-                            : "Bu hizmetler için uygun personel yok"}
+                            ? t.selectStaff
+                            : t.noStaff}
                       </option>
                       {staffOptions.length > 1 && (
-                        <option value="any">Fark etmez</option>
+                        <option value="any">{t.noPreference}</option>
                       )}
                       {staffOptions.map((staff) => (
                         <option key={staff.id} value={staff.id}>
@@ -949,7 +1031,7 @@ export default function BookingPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-semibold tracking-[0.14em] text-zinc-500">Tarih</label>
+                  <label className="text-xs font-semibold tracking-[0.14em] text-zinc-500">{t.date}</label>
                   <div className="relative">
                     <Calendar size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400" />
                     {dateState === "loading" ? (
@@ -969,16 +1051,16 @@ export default function BookingPage() {
                     >
                       <option value="">
                         {!formData.staffId
-                          ? "Önce personel seçin"
+                          ? t.selectStaffFirst
                           : dateState === "loading"
-                            ? "Uygun tarihler yükleniyor..."
+                            ? t.datesLoading
                             : availableDates.length
-                              ? "Tarih seçin"
-                              : "Uygun tarih bulunamadı"}
+                              ? t.selectDate
+                              : t.noDates}
                       </option>
                       {availableDates.map((date) => (
                         <option key={date} value={date}>
-                          {formatDateLabel(date)}
+                          {formatDateLabel(date, locale)}
                         </option>
                       ))}
                     </select>
@@ -987,7 +1069,7 @@ export default function BookingPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-semibold tracking-[0.14em] text-zinc-500">Saat</label>
+                  <label className="text-xs font-semibold tracking-[0.14em] text-zinc-500">{t.time}</label>
                   <div className="relative">
                     <Clock size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400" />
                     {availabilityState === "loading" ? (
@@ -1006,18 +1088,18 @@ export default function BookingPage() {
                     >
                       <option value="">
                         {!formData.staffId
-                          ? "Önce personel seçin"
+                          ? t.selectStaffFirst
                           : !formData.date
-                            ? "Önce tarih seçin"
+                            ? t.selectDateFirst
                             : availabilityState === "loading"
-                              ? "Uygun saatler yükleniyor..."
+                              ? t.timesLoading
                               : availability?.slots.length
-                                ? "Saat seçin"
-                                : "Uygun saat bulunamadı"}
+                                ? t.selectTime
+                                : t.noTimes}
                       </option>
                       {(availability?.slots ?? []).map((slot) => (
                         <option key={slot.start_at} value={slot.start_at}>
-                          {formatHour(slot.start_at, availability?.timezone ?? salon.booking_timezone)}
+                          {formatHour(slot.start_at, availability?.timezone ?? salon.booking_timezone, locale)}
                         </option>
                       ))}
                     </select>
@@ -1033,9 +1115,9 @@ export default function BookingPage() {
               {showOtpStep ? (
                 <>
                   <div className={submitState === "submitting" ? "pointer-events-none opacity-40" : undefined}>
-                    <h2 className="text-3xl font-semibold tracking-[-0.04em] text-zinc-950">WhatsApp Doğrulama</h2>
+                    <h2 className="text-3xl font-semibold tracking-[-0.04em] text-zinc-950">{t.whatsappVerification}</h2>
                     <p className="mt-2 text-sm text-zinc-500">
-                      {formData.phone} numarasına WhatsApp ile 6 haneli kod gönderdik.
+                      {locale === "tr" ? `${formData.phone} ${t.codeSent}` : `A 6-digit code ${t.codeSent} ${formData.phone}.`}
                     </p>
                   </div>
 
@@ -1043,7 +1125,7 @@ export default function BookingPage() {
                     {submitState === "submitting" ? (
                       <div className="absolute inset-0 z-10 flex flex-col items-center justify-center rounded-2xl bg-white/85 py-6 backdrop-blur-sm">
                         <LoaderCircle size={34} className="animate-spin text-zinc-900" strokeWidth={1.8} />
-                        <p className="mt-3 text-sm font-medium text-zinc-700">Randevunuz oluşturuluyor...</p>
+                        <p className="mt-3 text-sm font-medium text-zinc-700">{t.bookingInProgress}</p>
                       </div>
                     ) : null}
                     <div className="flex justify-center gap-2 py-4">
@@ -1075,7 +1157,6 @@ export default function BookingPage() {
                               if (val && idx < 5) otpRefs.current[idx + 1]?.focus();
                               if (next.every((d) => d)) {
                                 const code = next.join("");
-                                setOtpValue(code);
                                 void submitBooking(code);
                               }
                             }}
@@ -1110,7 +1191,7 @@ export default function BookingPage() {
                       disabled={otpLoading || submitState === "submitting"}
                       className="w-full text-sm text-zinc-400 underline disabled:opacity-50"
                     >
-                      {otpLoading ? "Gönderiliyor..." : "Kodu tekrar gönder"}
+                      {otpLoading ? t.sending : t.resendCode}
                     </button>
                     <button
                       type="button"
@@ -1124,7 +1205,7 @@ export default function BookingPage() {
                       disabled={submitState === "submitting"}
                       className="w-full rounded-sm border border-zinc-200 px-4 py-3 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      İptal
+                      {t.cancel}
                     </button>
                   </div>
                 </>
@@ -1132,14 +1213,14 @@ export default function BookingPage() {
                 <>
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h2 className="text-3xl font-semibold tracking-[-0.04em] text-zinc-950">Kişisel Bilgiler</h2>
-                      <p className="mt-2 text-sm text-zinc-500">Randevuyu oluşturmak için iletişim bilgilerinizi girin.</p>
+                      <h2 className="text-3xl font-semibold tracking-[-0.04em] text-zinc-950">{t.personalInformation}</h2>
+                      <p className="mt-2 text-sm text-zinc-500">{t.personalInformationHint}</p>
                     </div>
                     <button
                       type="button"
                       onClick={prevStep}
                       className="grid h-11 w-11 place-items-center rounded-full text-zinc-900 transition hover:bg-zinc-100"
-                      aria-label="Önceki adım"
+                      aria-label={t.previousStep}
                     >
                       <MoveLeft size={20} />
                     </button>
@@ -1147,45 +1228,47 @@ export default function BookingPage() {
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
-                      <label className="text-xs font-semibold tracking-[0.14em] text-zinc-500">Ad</label>
+                      <label className="text-xs font-semibold tracking-[0.14em] text-zinc-500">{t.firstName}</label>
                       <input
                         type="text"
                         value={formData.name}
                         onChange={(event) => updateForm("name", event.target.value)}
-                        placeholder="Ayşe"
+                        placeholder={locale === "tr" ? "Ayşe" : "Jane"}
                         className="w-full rounded-sm border border-zinc-200 bg-white p-4 outline-none"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-xs font-semibold tracking-[0.14em] text-zinc-500">Soyad</label>
+                      <label className="text-xs font-semibold tracking-[0.14em] text-zinc-500">{t.lastName}</label>
                       <input
                         type="text"
                         value={formData.surname}
                         onChange={(event) => updateForm("surname", event.target.value)}
-                        placeholder="Yılmaz"
+                        placeholder={locale === "tr" ? "Yılmaz" : "Doe"}
                         className="w-full rounded-sm border border-zinc-200 bg-white p-4 outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-semibold tracking-[0.14em] text-zinc-500">Telefon Numarası</label>
+                    <label className="text-xs font-semibold tracking-[0.14em] text-zinc-500">{t.phone}</label>
                     <input
                       type="tel"
                       value={formData.phone}
                       onChange={(event) => updateForm("phone", event.target.value)}
-                      placeholder="+90 5xx xxx xx xx"
+                      placeholder={t.phonePlaceholder}
+                      inputMode="tel"
+                      autoComplete="tel"
                       className="w-full rounded-sm border border-zinc-200 bg-white p-4 outline-none"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs font-semibold tracking-[0.14em] text-zinc-500">E-posta (İsteğe bağlı)</label>
+                    <label className="text-xs font-semibold tracking-[0.14em] text-zinc-500">{t.emailOptional}</label>
                     <input
                       type="email"
                       value={formData.email}
                       onChange={(event) => updateForm("email", event.target.value)}
-                      placeholder="ornek@mail.com"
+                      placeholder={t.emailPlaceholder}
                       className="w-full rounded-sm border border-zinc-200 bg-white p-4 outline-none"
                     />
                   </div>
@@ -1209,9 +1292,9 @@ export default function BookingPage() {
                               rel="noopener noreferrer"
                               className="font-medium text-indigo-600 underline"
                             >
-                              {service.service_name} onam formunu
+                              {service.service_name} {locale === "tr" ? "onam formunu" : "consent form"}
                             </a>{" "}
-                            okudum ve kabul ediyorum.
+                            {t.consentSuffix}
                           </span>
                         </label>
                       ))}
@@ -1219,36 +1302,36 @@ export default function BookingPage() {
                   )}
 
                   <div className="rounded-md border border-zinc-200 bg-white p-5">
-                    <p className="text-sm font-semibold tracking-[0.14em] text-zinc-500">Randevu Özeti</p>
+                    <p className="text-sm font-semibold tracking-[0.14em] text-zinc-500">{t.bookingSummary}</p>
                     <div className="mt-4 space-y-3 text-sm text-zinc-600">
                       <div className="flex items-center justify-between gap-4">
-                        <span>Salon</span>
+                        <span>{t.salon}</span>
                         <span className="font-semibold text-zinc-950">{salon.name}</span>
                       </div>
                       <div className="flex items-center justify-between gap-4">
-                        <span>Hizmet</span>
+                        <span>{t.service}</span>
                         <span className="text-right font-semibold text-zinc-950">
                           {selectedServices.length ? selectedServices.map((service) => service.service_name).join(", ") : "-"}
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-4">
-                        <span>Personel</span>
+                        <span>{t.staff}</span>
                         <span className="font-semibold text-zinc-950">{selectedStaffName}</span>
                       </div>
                       <div className="flex items-center justify-between gap-4">
-                        <span>Tarih</span>
-                        <span className="font-semibold text-zinc-950">{formData.date ? formatDateLabel(formData.date) : "-"}</span>
+                        <span>{t.date}</span>
+                        <span className="font-semibold text-zinc-950">{formData.date ? formatDateLabel(formData.date, locale) : "-"}</span>
                       </div>
                       <div className="flex items-center justify-between gap-4">
-                        <span>Saat</span>
+                        <span>{t.time}</span>
                         <span className="font-semibold text-zinc-950">
-                          {selectedSlot && availability ? formatHour(selectedSlot.start_at, availability.timezone) : "-"}
+                          {selectedSlot && availability ? formatHour(selectedSlot.start_at, availability.timezone, locale) : "-"}
                         </span>
                       </div>
                       <div className="flex items-center justify-between gap-4 border-t border-zinc-200 pt-3 text-zinc-950">
-                        <span className="font-semibold">Toplam Tutar</span>
+                        <span className="font-semibold">{t.total}</span>
                         <span className="font-semibold">
-                          {selectedServices.length ? formatPrice(totalSelectedPrice, bookingCurrency) : "-"}
+                          {selectedServices.length ? formatPrice(totalSelectedPrice, bookingCurrency, locale) : "-"}
                         </span>
                       </div>
                     </div>
@@ -1260,7 +1343,7 @@ export default function BookingPage() {
                     disabled={submitState === "submitting" || !canGoNext}
                     className="w-full rounded-sm bg-zinc-950 px-4 py-4 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-300"
                   >
-                    {submitState === "submitting" ? "Onaylanıyor..." : "Randevuyu Onayla"}
+                    {submitState === "submitting" ? t.confirming : t.confirmBooking}
                   </button>
 
                   {submitState === "error" ? (

@@ -1,7 +1,6 @@
 "use client";
 
 import { CircleCheck, CircleQuestionMark } from "lucide-react";
-import { useState } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -26,7 +25,6 @@ interface PricingPlan {
   name: string;
   description: string;
   monthlyPrice: string;
-  yearlyPrice: string;
   features: PricingFeature[];
   button: {
     text: string;
@@ -37,49 +35,109 @@ interface PricingPlan {
 interface PricingProps {
   heading?: string;
   description?: string;
-  plans?: PricingPlan[];
   className?: string;
+  locale?: Locale;
 }
 
-const Pricing = ({
-  heading = "Fiyatlandırma",
-  description = "Tüm özellikleri kapsayan sadece tek bir paket.",
-  plans = [
-    {
-      id: "plus",
-      name: "",
-      description: "Tüm özellikleri tek pakette sunan kapsamlı plan",
-      monthlyPrice: "1200₺",
-      yearlyPrice: "12000₺",
-      features: [
-        { text: "Randevu yönetimi" },
-        { text: "Online randevu alma" },
-        { text: "Hatırlatma, onay ve iptal mesajları*" },
-        { text: "Ekip takvimi" },
-        { text: "Google takvim entegrasyonu" },
-        { text: "Hizmet yönetimi" },
-        { text: "Kasa yönetimi" },
-        { text: "Kasa takibi" },
-        { text: "Ekip yönetimi" },
-        { text: "Sınırsız ekip üyesi ekleme" },
-        { text: "Ekip ödemesi takibi" },
-        { text: "Ürün satışı yönetimi" },
-        { text: "Ürün yönetimi" },
-        { text: "Envanter takibi" },
-        { text: "Whatsapp entegrasyonu (Yakında)" },
-        { text: "Instagram entegrasyonu (Yakında)" },
-        { text: "Detaylı personel analizi" },
-        { text: "Detaylı müşteri analizi" },
-      ],
-      button: {
-        text: "Abone ol",
-        url: appSignUpURL,
+type Locale = "tr" | "en";
+
+const pricingContent: Record<Locale, {
+  heading: string;
+  description: string;
+  monthlyLabel: string;
+  introductoryOffer: string;
+  plans: PricingPlan[];
+}> = {
+  tr: {
+    heading: "Fiyatlandırma",
+    description: "Tüm özellikleri kapsayan tek paket.",
+    monthlyLabel: "/aylık",
+    introductoryOffer: "İlk 3 ay boyunca aylık 1₺. Sonrasında aylık 1250₺.",
+    plans: [
+      {
+        id: "velora",
+        name: "Velora",
+        description: "Salonunuzun tüm ihtiyaçlarını karşılayan kapsamlı plan",
+        monthlyPrice: "1250₺",
+        features: [
+          { text: "Randevu yönetimi" },
+          { text: "Online randevu alma" },
+          { text: "Hatırlatma, onay ve iptal mesajları" },
+          { text: "Ekip takvimi" },
+          { text: "Google takvim entegrasyonu" },
+          { text: "Hizmet ve kasa yönetimi" },
+          { text: "Ekip ve komisyon takibi" },
+          { text: "Ürün ve envanter yönetimi" },
+          { text: "Whatsapp entegrasyonu (Yakında)" },
+          { text: "Instagram entegrasyonu (Yakında)" },
+          { text: "Detaylı personel ve müşteri analizi" },
+        ],
+        button: {
+          text: "Abone ol",
+          url: appSignUpURL,
+        },
       },
-    },
-  ],
+    ],
+  },
+  en: {
+    heading: "Pricing",
+    description: "Choose the plan that fits your salon.",
+    monthlyLabel: "/mo",
+    introductoryOffer: "For your first 3 months, every plan is just $1 per month.",
+    plans: [
+      {
+        id: "starter",
+        name: "Starter",
+        description: "Everything you need to manage appointments with confidence.",
+        monthlyPrice: "$19",
+        features: [
+          { text: "Appointment management" },
+          { text: "Online booking" },
+          { text: "Appointment reminders, confirmations and cancellations" },
+          { text: "Service management" },
+          { text: "Basic customer insights" },
+        ],
+        button: { text: "Get started", url: appSignUpURL },
+      },
+      {
+        id: "professional",
+        name: "Professional",
+        description: "More control for growing teams and busy salons.",
+        monthlyPrice: "$49",
+        features: [
+          { text: "Everything in Starter" },
+          { text: "Team calendar and management" },
+          { text: "Google Calendar integration" },
+          { text: "Commission and payment tracking" },
+          { text: "Product and inventory management" },
+        ],
+        button: { text: "Get started", url: appSignUpURL },
+      },
+      {
+        id: "business",
+        name: "Business",
+        description: "Advanced tools for established, multi-team businesses.",
+        monthlyPrice: "$99",
+        features: [
+          { text: "Everything in Professional" },
+          { text: "Unlimited team members" },
+          { text: "Advanced staff and customer analytics" },
+          { text: "WhatsApp integration (Coming soon)" },
+          { text: "Instagram integration (Coming soon)" },
+        ],
+        button: { text: "Get started", url: appSignUpURL },
+      },
+    ],
+  },
+};
+
+const Pricing = ({
+  heading,
+  description,
   className,
+  locale = "tr",
 }: PricingProps) => {
-  const [isYearly, setIsYearly] = useState(false);
+  const content = pricingContent[locale];
 
   return (
     <>
@@ -87,39 +145,14 @@ const Pricing = ({
       <div className="container">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 text-center">
           <h2 className="text-3xl font-semibold text-pretty sm:text-4xl lg:text-6xl">
-            {heading}
+            {heading ?? content.heading}
           </h2>
-          <p className="text-sm text-muted-foreground sm:text-base lg:text-xl">{description}</p>
-          <div className="inline-flex w-full max-w-md items-center overflow-hidden rounded-lg text-base shadow-md shadow-black/10 ring-1 ring-black/10 sm:w-auto sm:text-lg">
-            <Button
-              size="sm"
-              variant="ghost"
-              className={cn(
-                "min-h-11 flex-1 rounded-none border-0 px-4 py-2 text-sm font-semibold bg-transparent text-muted-foreground shadow-none transition-colors duration-150 hover:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 sm:px-6 sm:text-base",
-                !isYearly &&
-                  "cursor-pointer bg-primary text-white hover:text-white focus-visible:text-white shadow-md shadow-black/10 ring-0 hover:bg-primary"
-              )}
-              type="button"
-              onClick={() => setIsYearly(false)}
-            >
-              Aylık ödeme
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              className={cn(
-                "min-h-11 flex-1 rounded-none border-0 border-l border-black/5 px-4 py-2 text-sm font-semibold bg-transparent text-muted-foreground shadow-none transition-colors duration-150 hover:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 sm:px-6 sm:text-base",
-                isYearly &&
-                  "cursor-pointer bg-primary text-white hover:text-white focus-visible:text-white shadow-md shadow-black/10 ring-0 hover:bg-primary"
-              )}
-              type="button"
-              onClick={() => setIsYearly(true)}
-            >
-              Yıllık ödeme
-            </Button>
-          </div>
+          <p className="text-sm text-muted-foreground sm:text-base lg:text-xl">{description ?? content.description}</p>
+          <p className="rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
+            {content.introductoryOffer}
+          </p>
           <div className="flex w-full flex-col items-start justify-center gap-6 md:flex-row md:items-start md:justify-center">
-            {plans.map((plan) => (
+            {content.plans.map((plan) => (
               <Card
                 key={plan.id}
                 className="relative flex min-h-[560px] w-full max-w-md flex-col justify-between text-left shadow-lg"
@@ -131,10 +164,10 @@ const Pricing = ({
                   <p className="text-sm text-muted-foreground">{plan.description}</p>
                   <div className="flex items-end">
                     <span className="text-4xl font-semibold">
-                      {isYearly ? plan.yearlyPrice : plan.monthlyPrice}
+                      {plan.monthlyPrice}
                     </span>
                     <span className="text-2xl font-semibold text-muted-foreground">
-                      {isYearly ? "/yıllık" : "/aylık"}
+                      {content.monthlyLabel}
                     </span>
                   </div>
                 </CardHeader>
@@ -146,7 +179,7 @@ const Pricing = ({
                         key={index}
                         className="flex items-center gap-2 text-sm"
                       >
-                        {feature.text === "Whatsapp entegrasyonu (Yakında)" ? <CircleQuestionMark className="size-4" /> : feature.text === "Instagram entegrasyonu (Yakında)" ? <CircleQuestionMark className="size-4" /> : <CircleCheck className="size-4" />}
+                        {feature.text.includes("Yakında") || feature.text.includes("Coming soon") ? <CircleQuestionMark className="size-4" /> : <CircleCheck className="size-4" />}
                         <span>{feature.text}</span>
                       </li>
                     ))}
@@ -166,7 +199,6 @@ const Pricing = ({
             ))}
             
           </div>
-          <p>*Aylık toplamda 1000 adet hatırlatma, onay ve iptal mesajı ücretsizdir. Sonrasında mesaj başı 0.15₺ olacak şekilde ücretlendirilir. </p>
         </div>
       </div>
     </section>

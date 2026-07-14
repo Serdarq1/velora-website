@@ -18,6 +18,7 @@ interface FooterProps {
     text: string;
     url: string;
   }[];
+  locale?: "tr" | "en";
 }
 
 const Footer = ({
@@ -40,7 +41,15 @@ const Footer = ({
     { text: "Mesafeli Satış Sözleşmesi", url: "/legal/mesafeli-satis-sozlesmesi" },
     { text: "İade / İptal Politikası", url: "/legal/iade-iptal-politikasi" },
   ],
+  locale = "tr",
 }: FooterProps) => {
+  const isEnglish = locale === "en";
+  const localizedTagline = isEnglish ? "Manage your entire salon easily from one dashboard." : tagline;
+  const localizedMenuItems = isEnglish
+    ? [{ title: "Support", links: [{ text: "FAQ", url: "/en/#faq" }, { text: "Contact our team", url: "mailto:iletisim@veloraappy.com" }] }]
+    : menuItems;
+  const localizedCopyright = isEnglish ? "© 2026 Velora. All rights reserved." : copyright;
+  const localizedBottomLinks = isEnglish ? [] : bottomLinks;
   return (
     <section
       className={cn(
@@ -55,9 +64,9 @@ const Footer = ({
               <div className="flex items-center gap-3 lg:justify-start">
                 <Image src="/Velora_white.png" alt="Velora logo" width={85} height={85} />
               </div>
-              <p className="max-w-md text-sm text-white/85">{tagline}</p>
+              <p className="max-w-md text-sm text-white/85">{localizedTagline}</p>
             </div>
-            {menuItems.map((section, sectionIdx) => (
+            {localizedMenuItems.map((section, sectionIdx) => (
               <div key={sectionIdx} className="space-y-4">
                 <h3 className="text-base font-semibold text-white">
                   {section.title}
@@ -75,7 +84,7 @@ const Footer = ({
               </div>
             ))}
             <div className="space-y-4">
-              <h3 className="text-base font-semibold text-white">İletişim</h3>
+              <h3 className="text-base font-semibold text-white">{isEnglish ? "Contact" : "İletişim"}</h3>
               <ul className="space-y-3 text-sm text-white/70">
                 <li className="font-medium transition hover:text-white">
                   <a href="mailto:iletisim@veloraappy.com">iletisim@veloraappy.com</a>
@@ -85,15 +94,15 @@ const Footer = ({
                 </li>
               </ul>
             </div>
-            <Image src='/logo_band_colored@3x.png' alt="Iyzcio, mastercard, visa logoları" width={800} height={800} />
+            <Image src='/logo_band_colored@3x.png' alt={isEnglish ? "Payment provider logos" : "Iyzcio, mastercard, visa logoları"} width={800} height={800} />
           </div>
           <div className="flex flex-col justify-between gap-4 border-t border-white/15 pt-8 text-sm font-medium text-white/70 md:flex-row md:items-center">
             <div>
-              <p>{copyright}</p>
+              <p>{localizedCopyright}</p>
               <p>Serdar Ziya Akova</p>
             </div>
             <ul className="flex flex-wrap gap-4">
-              {bottomLinks.map((link, linkIdx) => (
+              {localizedBottomLinks.map((link, linkIdx) => (
                 <li
                   key={linkIdx}
                   className="underline underline-offset-2 transition hover:text-white"

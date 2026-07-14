@@ -21,6 +21,7 @@ interface Hero {
     className?: string;
   };
   className?: string;
+  locale?: "tr" | "en";
 }
 
 const Hero = ({
@@ -31,11 +32,13 @@ const Hero = ({
     url: appSignUpURL,
   },
   className,
+  locale = "tr",
 }: Hero) => {
+  const isEnglish = locale === "en";
   return (
     <div>
       <div className="px-4 pt-4 sm:px-6 sm:pt-5">
-        <Navigation />
+        <Navigation locale={locale} />
       </div>
       <div
         className="pointer-events-none absolute inset-0 h-full w-full [background:radial-gradient(125%_125%_at_50%_10%,#fff_40%,#63e_100%)]"
@@ -61,8 +64,8 @@ const Hero = ({
           <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[1.75rem] border bg-white/90 shadow-xl ring-1 ring-black/5 sm:rounded-4xl">
             <div className="w-full">
               <Image
-                src="/dashboard.png"
-                alt="Uygulama ekranı"
+                src={isEnglish ? "/dashboard_english.png" : "/dashboard.png"}
+                alt={isEnglish ? "Velora app dashboard" : "Uygulama ekranı"}
                 width={2880}
                 height={1422}
                 className="h-auto w-full"
@@ -70,7 +73,7 @@ const Hero = ({
               />
             </div>
           </div>
-            <AppStore />
+            <AppStore locale={locale} />
         </div>
       </section>
     </div>

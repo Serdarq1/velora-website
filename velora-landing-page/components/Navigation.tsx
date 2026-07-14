@@ -16,15 +16,33 @@ import Image from "next/image";
 const appSignInUrl = "https://dashboard.veloraappy.com"
 const appSignUpURL = "https://dashboard.veloraappy.com/sign-up"
 
-const navItems = [
+const trNavItems = [
   { href: "/about", label: "Hakkımızda" },
   { href: "/pricing/", label: "Fiyatlandırma" },
   { href: "/faq", label: "Sıkça Sorulan Sorular" },
   { href: "/contact", label: "İletişim" },
 ];
 
-const Navigation = () => {
+const enNavItems = [
+  { href: "/en/#features", label: "Features" },
+  { href: "/en/#pricing", label: "Pricing" },
+  { href: "/en/#faq", label: "FAQ" },
+  { href: "mailto:iletisim@veloraappy.com", label: "Contact" },
+];
+
+interface NavigationProps {
+  locale?: "tr" | "en";
+}
+
+const Navigation = ({ locale = "tr" }: NavigationProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const isEnglish = locale === "en";
+  const navItems = isEnglish ? enNavItems : trNavItems;
+  const homeUrl = isEnglish ? "/en" : "/";
+  const languageUrl = isEnglish ? "/" : "/en";
+  const copy = isEnglish
+    ? { signIn: "Sign in", signUp: "Get started", openMenu: "Open menu", closeMenu: "Close menu", language: "Türkçe" }
+    : { signIn: "Giriş Yap", signUp: "Kayıt Ol", openMenu: "Menüyü aç", closeMenu: "Menüyü kapat", language: "English" };
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -38,7 +56,7 @@ const Navigation = () => {
     <nav className="relative z-30 w-full">
       <div className="navbar-ambient relative hidden w-full grid-cols-[1fr_auto_1fr] items-center gap-3 lg:grid">
         <div className="flex items-center gap-2 font-semibold tracking-tight justify-self-start">
-          <Link href="/">
+          <Link href={homeUrl}>
             <Image
               alt="velora-logo"
               src="/Velora.png"
@@ -65,21 +83,26 @@ const Navigation = () => {
         </NavigationMenu>
 
         <div className="flex items-center gap-2 justify-self-end">
+          <Link href={languageUrl} hrefLang={isEnglish ? "tr" : "en"}>
+            <Button variant="ghost" size="sm" className="cursor-pointer">
+              {copy.language}
+            </Button>
+          </Link>
           <Link href={appSignInUrl}>
             <Button variant="ghost" size="sm" className="cursor-pointer">
-              Giriş Yap
+              {copy.signIn}
             </Button>
           </Link>
           <Link href={appSignUpURL}>
             <Button size="sm" className="cursor-pointer">
-              Kayıt Ol
+              {copy.signUp}
             </Button>
           </Link>
         </div>
       </div>
 
       <div className="flex w-full items-center justify-between px-1 py-2 lg:hidden">
-        <Link href="/" className="flex items-center justify-start">
+        <Link href={homeUrl} className="flex items-center justify-start">
           <Image
             alt="velora-logo"
             src="/Velora.png"
@@ -91,7 +114,7 @@ const Navigation = () => {
 
         <button
           type="button"
-          aria-label={isOpen ? "Menüyü kapat" : "Menüyü aç"}
+          aria-label={isOpen ? copy.closeMenu : copy.openMenu}
           aria-expanded={isOpen}
           onClick={() => setIsOpen((prev) => !prev)}
           className="inline-flex h-11 w-11 items-center justify-center text-slate-900 transition"
@@ -130,7 +153,7 @@ const Navigation = () => {
           }`}
         >
           <div className="flex items-center justify-between">
-            <Link href="/" onClick={() => setIsOpen(false)}>
+            <Link href={homeUrl} onClick={() => setIsOpen(false)}>
               <Image
                 alt="velora-logo"
                 src="/Velora.png"
@@ -142,7 +165,7 @@ const Navigation = () => {
 
             <button
               type="button"
-              aria-label="Menüyü kapat"
+              aria-label={copy.closeMenu}
               onClick={() => setIsOpen(false)}
               className="inline-flex h-11 w-11 items-center justify-center text-slate-900 transition"
             >
@@ -176,12 +199,17 @@ const Navigation = () => {
             }`}
             style={{ transitionDelay: isOpen ? "320ms" : "0ms" }}
           >
+            <Link href={languageUrl} onClick={() => setIsOpen(false)} className="block">
+              <Button variant="outline" size="lg" className="h-12 w-full rounded-full text-base font-semibold text-slate-900 shadow-none">
+                {copy.language}
+              </Button>
+            </Link>
             <Link href={appSignUpURL} onClick={() => setIsOpen(false)} className="block">
               <Button
                 size="lg"
                 className="h-12 w-full rounded-full text-base font-semibold shadow-none"
               >
-                Kayıt Ol
+                {copy.signUp}
               </Button>
             </Link>
             <Link href={appSignInUrl} onClick={() => setIsOpen(false)} className="block">
@@ -190,7 +218,7 @@ const Navigation = () => {
                 size="lg"
                 className="h-12 w-full rounded-full text-base font-semibold text-slate-900 shadow-none"
               >
-                Giriş Yap
+                {copy.signIn}
               </Button>
             </Link>
           </div>

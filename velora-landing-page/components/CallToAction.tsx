@@ -13,6 +13,7 @@ interface CallToActionProps {
   buttonText?: string;
   buttonHref?: string;
   className?: string;
+  locale?: "tr" | "en";
 }
 
 const CallToAction = ({
@@ -21,6 +22,7 @@ const CallToAction = ({
   buttonText = "Hemen başlayın",
   buttonHref = appSignUpURL,
   className,
+  locale = "tr",
 }: CallToActionProps) => {
   return (
 <>
@@ -60,7 +62,7 @@ const CallToAction = ({
       </div>
     </section>
     
-    <AppStore />
+    <AppStore locale={locale} />
     </>
   );
 };

@@ -16,18 +16,27 @@ type ServicesCardProps = {
   service: ServiceCardItem;
   isSelected: boolean;
   onToggle: (serviceId: string) => void;
+  locale: "tr" | "en";
 };
 
-const formatPrice = (amount: number | null, currency: string | null) => {
-  if (amount == null) return "Fiyat bilgisi yok";
-  if ((currency ?? "TRY").toUpperCase() === "TRY") return `${amount.toFixed(0)} TL`;
-  return `${amount.toFixed(0)} ${currency ?? ""}`.trim();
+const formatPrice = (amount: number | null, currency: string | null, locale: "tr" | "en") => {
+  if (amount == null) return locale === "tr" ? "Fiyat bilgisi yok" : "Price unavailable";
+  try {
+    return new Intl.NumberFormat(locale === "tr" ? "tr-TR" : "en-US", {
+      style: "currency",
+      currency: currency || "TRY",
+      maximumFractionDigits: 0,
+    }).format(amount);
+  } catch {
+    return `${amount.toFixed(0)} ${currency ?? ""}`.trim();
+  }
 };
 
 export default function ServicesCard({
   service,
   isSelected,
   onToggle,
+  locale,
 }: ServicesCardProps) {
   return (
     <button
@@ -44,13 +53,13 @@ export default function ServicesCard({
           {service.service_name}
         </p>
         <p className="text-sm font-medium text-zinc-500">
-          {service.duration_min ? `${service.duration_min} dk` : "Süre belirtilmedi"}
+          {service.duration_min ? `${service.duration_min} ${locale === "tr" ? "dk" : "min"}` : locale === "tr" ? "Süre belirtilmedi" : "Duration unavailable"}
         </p>
         <p className="mt-3 text-lg font-semibold tracking-[-0.04em] text-zinc-950">
-          {formatPrice(service.price, service.currency)}
+          {formatPrice(service.price, service.currency, locale)}
         </p>
         <p className="mt-1 text-sm leading-6 text-zinc-500">
-          {service.description || service.category || "Salon hizmeti"}
+          {service.description || service.category || (locale === "tr" ? "Salon hizmeti" : "Salon service")}
         </p>
       </div>
 

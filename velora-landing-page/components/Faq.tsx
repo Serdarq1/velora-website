@@ -43,10 +43,12 @@ const FaqItem = ({ question, answer, isOpen, onClick }: FaqItemProps) => {
 
 interface FaqProps {
   classname?: string;
+  locale?: "tr" | "en";
 }
 
-const Faq = ({ classname }: FaqProps) => {
+const Faq = ({ classname, locale = "tr" }: FaqProps) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const isEnglish = locale === "en";
 
   const items = [
     {
@@ -131,12 +133,28 @@ const Faq = ({ classname }: FaqProps) => {
     },
   ];
 
+  const englishItems = [
+    { question: "How can Velora help my business grow?", answer: "Velora helps you understand your business, not just manage appointments. Track revenue, clients, and team performance to see what is working best." },
+    { question: "Are there any hidden fees?", answer: "No. Pricing is transparent, and the features included with each plan are clearly shown before you subscribe." },
+    { question: "Which businesses is Velora for?", answer: "Velora is built for hair salons, barbers, brow and lash studios, nail salons, spas, and similar beauty businesses." },
+    { question: "Can Velora reduce no-shows?", answer: "Yes. Online booking and automated appointment reminders help clients stay informed and reduce missed appointments." },
+    { question: "Can I access Velora when I am away from the salon?", answer: "Yes. Velora is online, so you can access appointments, clients, and revenue information from your phone, tablet, or computer." },
+    { question: "Can my team access all information?", answer: "No. You control each team member’s access, so everyone only sees the information they need." },
+    { question: "Is my data secure?", answer: "Yes. Your data is stored on secure servers designed for reliability and data protection." },
+    { question: "Can I export my data?", answer: "Yes. You remain in control of your business data and can export it when needed." },
+    { question: "Can I move data from another system?", answer: "Yes. Existing client data and essential information can be migrated with a planned process." },
+    { question: "Is Velora easy to use?", answer: "Yes. Velora is designed to be simple and intuitive, without requiring technical expertise." },
+    { question: "Can clients book online?", answer: "Yes. Share your booking link so clients can view available times and book directly." },
+    { question: "Can I book through WhatsApp and Instagram?", answer: "WhatsApp and Instagram integrations are planned to help you manage messages and bookings in one place." },
+  ];
+  const localizedItems = isEnglish ? englishItems : items;
+
   return (
     <section className={cn("px-4 py-20 sm:py-24", classname)}>
       <div className="mx-auto max-w-3xl">
-        <h2 className="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">Sıkça Sorulan Sorular</h2>
+        <h2 className="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">{isEnglish ? "Frequently asked questions" : "Sıkça Sorulan Sorular"}</h2>
         <div className="divide-y divide-gray-200">
-          {items.map((item, index) => (
+          {localizedItems.map((item, index) => (
             <FaqItem
               key={index}
               question={item.question}

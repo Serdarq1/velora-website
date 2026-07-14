@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 interface HelpCenterProps {
   className?: string;
+  locale?: "tr" | "en";
 }
 
 const SUPPORT_CARDS = [
@@ -26,18 +27,25 @@ const SUPPORT_CARDS = [
   },
 ];
 
-const HelpCenter = ({ className }: HelpCenterProps) => {
+const HelpCenter = ({ className, locale = "tr" }: HelpCenterProps) => {
+  const isEnglish = locale === "en";
+  const supportCards = isEnglish
+    ? [
+        { title: "Help center", description: "Find answers to frequently asked questions.", cta: "Visit the help center", href: "#faq" },
+        { title: "Contact us", description: "Email our team — we're here for you around the clock.", cta: "Get in touch", href: "mailto:iletisim@veloraappy.com" },
+      ]
+    : SUPPORT_CARDS;
   return (
     <section className={cn("py-20 md:py-28", className)}>
       <div className="container max-w-6xl">
         <div className="mb-10 md:mb-14">
           <h2 className="text-3xl font-semibold leading-tight tracking-tight text-pretty sm:text-4xl md:text-5xl">
-            Asla yalnız değilsiniz, müşteri desteği 7/24 yanınızda
+            {isEnglish ? "You’re never on your own — customer support is here 24/7" : "Asla yalnız değilsiniz, müşteri desteği 7/24 yanınızda"}
           </h2>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
-          {SUPPORT_CARDS.map((card) => (
+          {supportCards.map((card) => (
             <Card
               key={card.title}
               className="h-full rounded-2xl border border-black/5 bg-white shadow-sm transition hover:shadow-md  hover:bg-secondary"
