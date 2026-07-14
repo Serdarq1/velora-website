@@ -49,7 +49,14 @@ const Footer = ({
     ? [{ title: "Support", links: [{ text: "FAQ", url: "/en/#faq" }, { text: "Contact our team", url: "mailto:iletisim@veloraappy.com" }] }]
     : menuItems;
   const localizedCopyright = isEnglish ? "© 2026 Velora. All rights reserved." : copyright;
-  const localizedBottomLinks = isEnglish ? [] : bottomLinks;
+  const localizedBottomLinks = isEnglish
+    ? [
+        { text: "Privacy policy", url: "/en/legal/privacy-policy" },
+        { text: "Terms of use", url: "/en/legal/terms-of-use" },
+        { text: "Distance sales agreement", url: "/en/legal/distance-sales-agreement" },
+        { text: "Refund and cancellation policy", url: "/en/legal/refund-cancellation-policy" },
+      ]
+    : bottomLinks;
   return (
     <section
       className={cn(

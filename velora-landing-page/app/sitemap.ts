@@ -16,6 +16,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    ...[
+      "privacy-policy",
+      "terms-of-use",
+      "distance-sales-agreement",
+      "refund-cancellation-policy",
+    ].map((slug) => ({
+      url: `${baseUrl}/en/legal/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: "yearly" as const,
+      priority: 0.5,
+    })),
     {
       url: `${baseUrl}/about`,
       lastModified: new Date(),

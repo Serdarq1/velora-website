@@ -7,6 +7,7 @@ import Navigation from "@/components/Navigation";
 interface LegalPageProps {
   title: string;
   content: string;
+  locale?: "tr" | "en";
 }
 
 const isMainHeading = (line: string) =>
@@ -68,13 +69,13 @@ const renderContentLines = (lines: string[]) => {
   return elements;
 };
 
-const LegalPage = ({ title, content }: LegalPageProps) => {
+const LegalPage = ({ title, content, locale = "tr" }: LegalPageProps) => {
   const blocks = content.split("\n\n");
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background">
+    <div className="min-h-screen overflow-x-hidden bg-background" lang={locale}>
       <div className="p-3">
-        <Navigation />
+        <Navigation locale={locale} />
       </div>
       <main className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-5xl px-2 sm:px-4">
@@ -130,9 +131,9 @@ const LegalPage = ({ title, content }: LegalPageProps) => {
           </div>
         </div>
       </main>
-      <HelpCenter />
-      <Faq />
-      <Footer className="py-24" />
+      <HelpCenter locale={locale} />
+      <Faq locale={locale} />
+      <Footer locale={locale} className="py-24" />
     </div>
   );
 };
