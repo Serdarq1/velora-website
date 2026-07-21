@@ -1,5 +1,5 @@
 import React from "react";
-import { Check, CircleQuestionMark } from "lucide-react";
+import { Check, CircleQuestionMark, Minus } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import {
@@ -15,36 +15,58 @@ interface CompareProps {
   className?: string;
 }
 
-const packageFeatures = [
-  "Randevu yönetimi",
-  "Online randevu alma",
-  "Otomatik hatırlatma, onay ve iptal mesajları",
-  "Ekip takvimi",
-  "Google takvim entegrasyonu",
-  "Hizmet yönetimi",
-  "Kasa yönetimi",
-  "Kasa takibi",
-  "Ekip yönetimi",
-  "Sınırsız ekip üyesi ekleme",
-  "Ekip ödemesi takibi",
-  "Ürün satışı yönetimi",
-  "Ürün yönetimi",
-  "Envanter takibi",
-  "Whatsapp entegrasyonu",
-  "Instagram entegrasyonu",
-  "Detaylı personel analizi",
-  "Detaylı müşteri analizi",
+// starter/pro: true = included, false = not included, "soon" = coming soon, string = custom label
+type CellValue = boolean | "soon" | string;
+
+const packageFeatures: { name: string; starter: CellValue; pro: CellValue }[] = [
+  { name: "Sınırsız randevu, müşteri ve hizmet", starter: true, pro: true },
+  { name: "Ekip üyesi", starter: "5 kişiye kadar", pro: "Sınırsız" },
+  { name: "Tam takvim ve panel", starter: true, pro: true },
+  { name: "Online randevu alma", starter: true, pro: true },
+  { name: "Personel yönetimi, izinler ve vardiyalar", starter: true, pro: true },
+  { name: "Tam raporlar", starter: true, pro: true },
+  { name: "Maaş ve prim takibi", starter: true, pro: true },
+  { name: "Stok, tedarikçi ve envanter yönetimi", starter: true, pro: true },
+  { name: "Satış, gider ve ürün satışı", starter: true, pro: true },
+  { name: "Müşteri içe/dışa aktarma, notlar, geçmiş", starter: true, pro: true },
+  { name: "Puan (ödül) sistemi", starter: true, pro: true },
+  { name: "Danışmanlık formu yüklemeleri", starter: true, pro: true },
+  { name: "Randevu hatırlatmaları (WhatsApp + SMS + E-posta)", starter: true, pro: true },
+  { name: "Google Takvim senkronizasyonu", starter: true, pro: true },
+  { name: "Mesajlar için kredi cüzdanı", starter: true, pro: true },
+  { name: "Pazarlama kampanyaları (WhatsApp, SMS, E-posta)", starter: false, pro: true },
+  { name: "Pazarlama otomasyonları", starter: false, pro: true },
+  { name: "Kampanya geçmişi ve analizler", starter: false, pro: true },
+  { name: "Otomatik kredi yükleme", starter: false, pro: true },
+  { name: "Instagram entegrasyonu (DM kutusu, yorumlar)", starter: false, pro: true },
+  { name: "Müşteri geri kazanım uyarıları", starter: false, pro: true },
+  { name: "No-show depozito sistemi", starter: false, pro: "soon" },
+  { name: "Online ödeme ve", starter: false, pro: "soon" },
+  { name: "Çoklu şube yönetimi", starter: false, pro: "soon" },
 ];
+
+const CellContent = ({ value }: { value: CellValue }) => {
+  if (value === true) return <Check className="mx-auto size-5 text-emerald-500" />;
+  if (value === false) return <Minus className="mx-auto size-5 text-muted-foreground/50" />;
+  if (value === "soon")
+    return (
+      <span className="inline-flex items-center gap-1 text-sm text-blue-500">
+        <CircleQuestionMark className="size-4" /> Yakında
+      </span>
+    );
+  return <span className="text-sm font-medium">{value}</span>;
+};
 
 const Compare = ({ className }: CompareProps) => {
   return (
     <section className={cn("py-32", className)}>
       <div className="container">
         <h2 className="mb-3 text-center text-4xl font-semibold">
-          Pakete dahil özellikler
+          Paketleri karşılaştırın
         </h2>
         <p className="mx-auto mb-12 max-w-3xl text-center text-muted-foreground lg:text-lg">
-          Velora işletmenizin tüm ihtiyaçlarını kapsayan tek bir paket sunar. Bu pakete tüm özellikler dahildir.
+          Starter ile salonunuzu uçtan uca yönetin; Pro ile pazarlama araçları ve
+          Instagram entegrasyonuyla büyüyün.
         </p>
         <div className="mx-auto w-full max-w-6xl overflow-hidden rounded-3xl border border-muted/40 bg-white shadow-lg">
           <Table className="w-full border-collapse text-left">
@@ -53,29 +75,40 @@ const Compare = ({ className }: CompareProps) => {
                 <TableHead className="border-t border-t-muted/40 px-10 py-6 text-base font-semibold text-muted-foreground">
                   Özellikler
                 </TableHead>
-                <TableHead className="w-40 border-t border-l border-t-muted/40 border-l-muted/50 px-10 py-6 text-center text-base font-semibold text-muted-foreground">
-                  
+                <TableHead className="w-40 border-t border-l border-t-muted/40 border-l-muted/50 px-6 py-6 text-center text-base font-semibold text-foreground">
+                  Starter
+                </TableHead>
+                <TableHead className="w-40 border-t border-l border-t-muted/40 border-l-muted/50 px-6 py-6 text-center text-base font-semibold text-foreground">
+                  Pro
                 </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody className="text-foreground">
               {packageFeatures.map((feature, index) => (
-                <TableRow key={feature}>
+                <TableRow key={feature.name}>
                   <TableCell
                     className={cn(
                       "px-10 py-6 text-base font-medium",
                       index !== packageFeatures.length - 1 && "border-b border-muted/30"
                     )}
                   >
-                    {feature}
+                    {feature.name}
                   </TableCell>
                   <TableCell
                     className={cn(
-                      "border-l border-muted/30 px-10 py-6 text-center",
+                      "border-l border-muted/30 px-6 py-6 text-center",
                       index !== packageFeatures.length - 1 && "border-b border-muted/30"
                     )}
                   >
-                    {feature == "Whatsapp entegrasyonu" ? <CircleQuestionMark className="mx-auto size-5 text-blue-500" /> : feature == "Instagram entegrasyonu" ? <CircleQuestionMark className="mx-auto size-5 text-blue-500" /> : <Check className="mx-auto size-5 text-emerald-500" />}
+                    <CellContent value={feature.starter} />
+                  </TableCell>
+                  <TableCell
+                    className={cn(
+                      "border-l border-muted/30 px-6 py-6 text-center",
+                      index !== packageFeatures.length - 1 && "border-b border-muted/30"
+                    )}
+                  >
+                    <CellContent value={feature.pro} />
                   </TableCell>
                 </TableRow>
               ))}

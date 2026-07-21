@@ -40,7 +40,7 @@ const faqSchema = {
       name: "Herhangi bir gizli ücret bulunuyor mu?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Hayır. Velora'da tek bir paket bulunmaktadır ve tüm özellikler bu pakete dahildir. Ekstra modül, ek lisans ücreti veya gizli maliyet bulunmaz.",
+        text: "Hayır. Velora'da iki şeffaf paket bulunur: Starter ve Pro. Her pakete dahil özellikler abone olmadan önce açıkça listelenir; ekstra modül, ek lisans ücreti veya gizli maliyet bulunmaz.",
       },
     },
     {

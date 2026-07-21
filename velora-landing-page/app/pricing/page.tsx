@@ -12,14 +12,14 @@ import React from 'react'
 export const metadata: Metadata = {
   title: "Fiyatlandırma",
   description:
-    "Salon büyüklüğünüze uygun, tamamen şeffaf fiyatlandırma. Tüm özellikler tek pakette | gizli ücret yok, ek modül yok. Hemen inceleyin.",
+    "Salonunuza uygun şeffaf fiyatlandırma: Starter ve Pro paketleri | gizli ücret yok. İlk 3 ay aylık sadece 1₺. Hemen inceleyin.",
   alternates: {
     canonical: "https://veloraappy.com/pricing",
   },
   openGraph: {
     title: "Fiyatlandırma | Velora",
     description:
-      "Salon büyüklüğünüze uygun, tamamen şeffaf fiyatlandırma. Tüm özellikler tek pakette | gizli ücret yok, ek modül yok.",
+      "Salonunuza uygun şeffaf fiyatlandırma: Starter ve Pro paketleri | gizli ücret yok. İlk 3 ay aylık sadece 1₺.",
     url: "https://veloraappy.com/pricing",
   },
 };
@@ -33,10 +33,10 @@ const page = () => {
       <div>
         <section className="px-4 pt-20 pb-6 sm:px-6 lg:px-8">
           <SectionIntro
-            title="Herhangi bir sınırlama olmadan sadece tek bir fiyat, tek bir plan. İlk iki hafta ücretsiz."
+            title="Salonunuza uygun iki paket: Starter ve Pro. İlk 3 ay aylık sadece 1₺."
             description={
               <>
-                Velora'ya kayıt olduktan sonra kartınızı girmeden iki hafta ücretsiz kullanabilirsiniz. Davet ettiğiniz kişi başına 1 aylık ücretsiz üyelik kazanırsınız.{" "}
+                Hangi paketi seçerseniz seçin ilk 3 ay boyunca aylık sadece 1₺ ödersiniz. Davet ettiğiniz kişi başına 1 aylık ücretsiz üyelik kazanırsınız.{" "}
                 <br />
                 <span className='text-zinc-600 text-sm'>*Abonelik fiyatına KDV dahildir.</span>
               </>
