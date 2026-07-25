@@ -687,7 +687,7 @@ export default function BookingPage() {
     return (
       <div key={`${formId}-${field.id}`} className="space-y-1">
         {field.type !== "checkbox" ? (
-          <label className="text-xs font-semibold tracking-[0.14em] text-zinc-500">
+          <label className="text-sm font-medium text-zinc-800">
             {field.label}
             {field.required ? <span className="ml-1 text-rose-500">*</span> : null}
           </label>
@@ -1496,7 +1496,7 @@ export default function BookingPage() {
 
                   {visibleConsultationAssignments.length ? (
                     <div className="rounded-md border border-zinc-200 bg-white p-5">
-                      <p className="text-sm font-semibold tracking-[0.14em] text-zinc-500">{t.consultationForms}</p>
+                      <p className="text-sm font-semibold text-zinc-800">{t.consultationForms}</p>
                       <p className="mt-1 text-sm text-zinc-500">{t.consultationFormsDesc}</p>
                       <div className="mt-5 space-y-6">
                         {visibleConsultationAssignments.map((assignment) => (
@@ -1522,7 +1522,7 @@ export default function BookingPage() {
                   {requiresConsent && (
                     <div className="space-y-3">
                       {consentServices.map((service) => (
-                        <label key={service.id} className="flex cursor-pointer items-start gap-3 text-sm text-zinc-700">
+                        <label key={service.id} className="flex cursor-pointer items-start gap-3 text-sm text-zinc-800">
                           <input
                             type="checkbox"
                             checked={consentCheckboxes[service.id] ?? false}
@@ -1536,7 +1536,7 @@ export default function BookingPage() {
                               href={service.consent_form_url!}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-medium text-indigo-600 underline"
+                              className="font-semibold text-zinc-900 underline decoration-zinc-400 underline-offset-2"
                             >
                               {service.service_name} {locale === "tr" ? "onam formunu" : "consent form"}
                             </a>{" "}
