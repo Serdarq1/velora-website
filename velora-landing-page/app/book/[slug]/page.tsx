@@ -26,6 +26,7 @@ type Salon = {
   booking_enabled: boolean;
   is_open: boolean;
   accepts_bookings: boolean;
+  logo_url: string | null;
 };
 
 type Service = {
@@ -76,6 +77,34 @@ type PublicStaff = {
   image_url: string | null;
 };
 
+type ConsultationFieldType = "short_text" | "long_text" | "yes_no" | "checkbox" | "select";
+
+type ConsultationField = {
+  id: string;
+  type: ConsultationFieldType;
+  label: string;
+  required?: boolean;
+  placeholder?: string | null;
+  options?: string[] | null;
+};
+
+type ConsultationTemplate = {
+  id: string;
+  title: string;
+  description?: string | null;
+  fields?: ConsultationField[];
+};
+
+type ConsultationAssignment = {
+  id: string;
+  service_id: string;
+  form_template_id: string;
+  required_before_booking?: boolean;
+  template?: ConsultationTemplate | null;
+};
+
+type ConsultationAnswersByForm = Record<string, Record<string, string | boolean>>;
+
 type BookingResult = {
   appointment_id: string;
   salon_id: string;
@@ -119,11 +148,14 @@ const bookingCopy = {
     whatsappVerification: "WhatsApp Doğrulama", codeSent: "numarasına WhatsApp ile 6 haneli kod gönderdik.",
     bookingInProgress: "Randevunuz oluşturuluyor...", sending: "Gönderiliyor...", resendCode: "Kodu tekrar gönder", cancel: "İptal",
     personalInformation: "Kişisel Bilgiler", personalInformationHint: "Randevuyu oluşturmak için iletişim bilgilerinizi girin.",
+    consultationForms: "Danışma formu", consultationFormsDesc: "Randevudan önce lütfen bu soruları yanıtlayın.",
     firstName: "Ad", lastName: "Soyad", phone: "Telefon Numarası", emailOptional: "E-posta (İsteğe bağlı)",
     phonePlaceholder: "+ülke kodu ve numara", emailPlaceholder: "ornek@mail.com", consentSuffix: "onam formunu okudum ve kabul ediyorum.",
     confirming: "Onaylanıyor...", confirmBooking: "Randevuyu Onayla", other: "Diğer", minutes: "dk",
+    yes: "Evet", no: "Hayır", selectOption: "Seçenek seçin",
     serviceLoadError: "Hizmetler alınamadı.", salonLoadError: "Salon bilgileri alınamadı.", staffLoadError: "Personeller alınamadı.",
-    datesLoadError: "Uygun tarihler alınamadı.", timesLoadError: "Müsait saatler alınamadı.", pageLoadError: "Sayfa yüklenemedi.",
+    datesLoadError: "Uygun tarihler alınamadı.", timesLoadError: "Müsait saatler alınamadı.", formsLoadError: "Danışma formu yüklenemedi.", pageLoadError: "Sayfa yüklenemedi.",
+    fillRequiredForms: "Lütfen zorunlu danışma formu sorularını yanıtlayın.",
     bookingCreateError: "Randevu oluşturulamadı.", otpInvalid: "Kod geçersiz veya süresi dolmuş. Tekrar gönderin.",
   },
   en: {
@@ -142,11 +174,14 @@ const bookingCopy = {
     whatsappVerification: "WhatsApp verification", codeSent: "was sent a 6-digit code via WhatsApp.",
     bookingInProgress: "Creating your appointment...", sending: "Sending...", resendCode: "Resend code", cancel: "Cancel",
     personalInformation: "Personal information", personalInformationHint: "Enter your contact details to create the appointment.",
+    consultationForms: "Consultation form", consultationFormsDesc: "Please answer these questions before booking.",
     firstName: "First name", lastName: "Last name", phone: "Phone number", emailOptional: "Email (optional)",
     phonePlaceholder: "+country code and number", emailPlaceholder: "name@example.com", consentSuffix: "consent form and accept it.",
     confirming: "Confirming...", confirmBooking: "Confirm appointment", other: "Other", minutes: "min",
+    yes: "Yes", no: "No", selectOption: "Select an option",
     serviceLoadError: "Services could not be loaded.", salonLoadError: "Salon details could not be loaded.", staffLoadError: "Staff could not be loaded.",
-    datesLoadError: "Available dates could not be loaded.", timesLoadError: "Available times could not be loaded.", pageLoadError: "The page could not be loaded.",
+    datesLoadError: "Available dates could not be loaded.", timesLoadError: "Available times could not be loaded.", formsLoadError: "Consultation form could not be loaded.", pageLoadError: "The page could not be loaded.",
+    fillRequiredForms: "Please answer all required consultation questions.",
     bookingCreateError: "The appointment could not be created.", otpInvalid: "The code is invalid or has expired. Please send a new one.",
   },
 } as const;
@@ -187,6 +222,11 @@ const formatPrice = (amount: number, currency: string, locale: BookingLocale) =>
     maximumFractionDigits: 0,
   }).format(amount);
 
+const hasConsultationAnswer = (value: string | boolean | undefined, fieldType: ConsultationFieldType) => {
+  if (fieldType === "checkbox") return value === true;
+  return typeof value === "string" ? value.trim().length > 0 : value !== undefined;
+};
+
 export default function BookingPage() {
   const params = useParams<{ slug: string }>();
   const slug = typeof params?.slug === "string" ? params.slug : "";
@@ -222,6 +262,10 @@ export default function BookingPage() {
   const [dateError, setDateError] = useState("");
   const [activeCategory, setActiveCategory] = useState("");
   const [consentCheckboxes, setConsentCheckboxes] = useState<Record<string, boolean>>({});
+  const [consultationAssignments, setConsultationAssignments] = useState<ConsultationAssignment[]>([]);
+  const [consultationAnswers, setConsultationAnswers] = useState<ConsultationAnswersByForm>({});
+  const [consultationState, setConsultationState] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [consultationError, setConsultationError] = useState("");
   const [otpSent, setOtpSent] = useState(false);
   const [otpLoading, setOtpLoading] = useState(false);
   const [otpError, setOtpError] = useState<string | null>(null);
@@ -234,6 +278,7 @@ export default function BookingPage() {
   const categoryButtonRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const categoryScrollIntentRef = useRef(false);
   const t = bookingCopy[locale];
+  const salonLogoUrl = salon?.logo_url?.trim() || null;
   const stepItems = [
     { id: 1, icon: Scissors, label: t.service },
     { id: 2, icon: Calendar, label: t.date },
@@ -368,6 +413,48 @@ export default function BookingPage() {
 
     return () => controller.abort();
   }, [formData.services, slug, t.staffLoadError]);
+
+  useEffect(() => {
+    if (!slug || !formData.services.length) {
+      setConsultationAssignments([]);
+      setConsultationState("idle");
+      setConsultationError("");
+      return;
+    }
+
+    const controller = new AbortController();
+
+    const loadConsultationForms = async () => {
+      setConsultationState("loading");
+      setConsultationError("");
+
+      try {
+        const query = new URLSearchParams({ service_ids: formData.services.join(",") });
+        const response = await fetch(`${BOOKING_API}/salons/${slug}/consultation-forms?${query.toString()}`, {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          const errorBody = await response.json().catch(() => null);
+          throw new Error(errorBody?.detail?.message || t.formsLoadError);
+        }
+
+        const payload = await response.json().catch(() => null);
+        setConsultationAssignments(Array.isArray(payload?.data) ? payload.data : []);
+        setConsultationState("ready");
+      } catch (error) {
+        if ((error as { name?: string }).name === "AbortError") return;
+        setConsultationAssignments([]);
+        setConsultationState("error");
+        setConsultationError(error instanceof Error ? error.message : t.formsLoadError);
+      }
+    };
+
+    void loadConsultationForms();
+
+    return () => controller.abort();
+  }, [formData.services, slug, t.formsLoadError]);
 
   useEffect(() => {
     if (!slug || !formData.services.length || !formData.staffId) {
@@ -563,6 +650,13 @@ export default function BookingPage() {
   const requiresConsent = consentServices.length > 0;
   const allCheckboxesChecked =
     consentServices.length > 0 && consentServices.every((service) => consentCheckboxes[service.id]);
+  const visibleConsultationAssignments = consultationAssignments.filter((assignment) => assignment.template?.fields?.length);
+  const areConsultationFormsComplete = visibleConsultationAssignments.every((assignment) => {
+    if (assignment.required_before_booking === false) return true;
+    const fields = assignment.template?.fields ?? [];
+    const answers = consultationAnswers[assignment.form_template_id] ?? {};
+    return fields.every((field) => !field.required || hasConsultationAnswer(answers[field.id], field.type));
+  });
 
   const canGoNext =
     step === 1
@@ -570,7 +664,98 @@ export default function BookingPage() {
       : step === 2
         ? Boolean(formData.staffId && formData.date && selectedSlot)
         : Boolean(formData.name.trim() && formData.surname.trim() && formData.phone.trim()) &&
+          consultationState !== "loading" &&
+          consultationState !== "error" &&
+          areConsultationFormsComplete &&
           (!requiresConsent || allCheckboxesChecked);
+
+  const patchConsultationAnswer = (formTemplateId: string, fieldId: string, value: string | boolean) => {
+    setConsultationAnswers((current) => ({
+      ...current,
+      [formTemplateId]: {
+        ...(current[formTemplateId] ?? {}),
+        [fieldId]: value,
+      },
+    }));
+  };
+
+  const renderConsultationField = (assignment: ConsultationAssignment, field: ConsultationField) => {
+    const formId = assignment.form_template_id;
+    const value = consultationAnswers[formId]?.[field.id];
+    const inputClass = "mt-2 w-full rounded-sm border border-zinc-200 bg-white p-4 text-sm text-zinc-900 outline-none transition focus:border-zinc-400 focus:ring-2 focus:ring-zinc-100";
+
+    return (
+      <div key={`${formId}-${field.id}`} className="space-y-1">
+        {field.type !== "checkbox" ? (
+          <label className="text-xs font-semibold tracking-[0.14em] text-zinc-500">
+            {field.label}
+            {field.required ? <span className="ml-1 text-rose-500">*</span> : null}
+          </label>
+        ) : null}
+        {field.type === "long_text" ? (
+          <textarea
+            rows={3}
+            value={typeof value === "string" ? value : ""}
+            onChange={(event) => patchConsultationAnswer(formId, field.id, event.target.value)}
+            placeholder={field.placeholder ?? ""}
+            className={inputClass}
+          />
+        ) : field.type === "yes_no" ? (
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            {[
+              { label: t.yes, value: "yes" },
+              { label: t.no, value: "no" },
+            ].map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                onClick={() => patchConsultationAnswer(formId, field.id, option.value)}
+                className={`rounded-sm border px-3 py-3 text-sm font-semibold transition ${
+                  value === option.value
+                    ? "border-zinc-950 bg-zinc-950 text-white"
+                    : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50"
+                }`}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        ) : field.type === "checkbox" ? (
+          <label className="mt-2 flex cursor-pointer items-start gap-3 rounded-sm border border-zinc-200 bg-white p-4 text-sm text-zinc-700 transition hover:bg-zinc-50">
+            <input
+              type="checkbox"
+              checked={value === true}
+              onChange={(event) => patchConsultationAnswer(formId, field.id, event.target.checked)}
+              className="mt-0.5 h-4 w-4 cursor-pointer rounded border-zinc-300 accent-indigo-600"
+            />
+            <span>
+              {field.placeholder || field.label}
+              {field.required ? <span className="ml-1 text-rose-500">*</span> : null}
+            </span>
+          </label>
+        ) : field.type === "select" ? (
+          <select
+            value={typeof value === "string" ? value : ""}
+            onChange={(event) => patchConsultationAnswer(formId, field.id, event.target.value)}
+            className={inputClass}
+          >
+            <option value="">{t.selectOption}</option>
+            {(field.options ?? []).map((option) => (
+              <option key={option} value={option}>{option}</option>
+            ))}
+          </select>
+        ) : (
+          <input
+            type="text"
+            value={typeof value === "string" ? value : ""}
+            onChange={(event) => patchConsultationAnswer(formId, field.id, event.target.value)}
+            placeholder={field.placeholder ?? ""}
+            className={inputClass}
+          />
+        )}
+      </div>
+    );
+  };
 
   const sendConsentOtp = async () => {
     setOtpLoading(true);
@@ -611,6 +796,11 @@ export default function BookingPage() {
 
   const submitBooking = async (otp?: string) => {
     if (!slug || !selectedServices.length || !selectedSlot || !formData.staffId) return;
+    if (!areConsultationFormsComplete) {
+      setSubmitState("error");
+      setSubmitError(t.fillRequiredForms);
+      return;
+    }
     setSubmitState("submitting");
     setSubmitError("");
     setSuccessMessage("");
@@ -618,6 +808,11 @@ export default function BookingPage() {
 
     try {
       const clientName = `${formData.name.trim()} ${formData.surname.trim()}`.trim();
+      const consultationFormResponses = visibleConsultationAssignments.map((assignment) => ({
+        service_id: assignment.service_id,
+        form_template_id: assignment.form_template_id,
+        answers: consultationAnswers[assignment.form_template_id] ?? {},
+      }));
       const response = await fetch(`${BOOKING_API}/salons/${slug}/appointments`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -628,6 +823,7 @@ export default function BookingPage() {
           client_name: clientName,
           client_phone: normalizePhone(formData.phone),
           client_email: formData.email.trim() || null,
+          consultation_form_responses: consultationFormResponses,
           ...(requiresConsent && otp ? { consent_otp_code: otp } : {}),
         }),
       });
@@ -802,7 +998,18 @@ export default function BookingPage() {
       <div className="mx-auto flex min-h-screen max-w-[1600px] flex-col md:flex-row">
         <aside className="relative overflow-hidden bg-[#070b10] px-8 py-10 text-white md:w-2/5 md:px-12 md:py-12">
           <div className="relative z-10">
-            <Image src="/Velora_white.png" width={96} height={28} alt="Velora" priority />
+            {salonLogoUrl ? (
+              <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-sm bg-white">
+                <Image
+                  src={salonLogoUrl}
+                  width={64}
+                  height={64}
+                  alt={`${salon.name} logo`}
+                  className="h-full w-full object-contain"
+                  priority
+                />
+              </div>
+            ) : null}
             <h1 className="mt-12 max-w-md text-4xl font-semibold leading-tight tracking-[-0.05em] md:text-5xl">
               {locale === "tr" ? `${salon.name} ${t.creatingFor}` : `You are ${t.creatingFor} at ${salon.name}.`}
             </h1>
@@ -1272,6 +1479,45 @@ export default function BookingPage() {
                       className="w-full rounded-sm border border-zinc-200 bg-white p-4 outline-none"
                     />
                   </div>
+
+
+                  {consultationState === "loading" ? (
+                    <div className="rounded-sm border border-zinc-200 bg-white p-4 text-sm text-zinc-500">
+                      <LoaderCircle size={16} className="mr-2 inline animate-spin" />
+                      {t.consultationForms}
+                    </div>
+                  ) : null}
+
+                  {consultationState === "error" ? (
+                    <div className="rounded-md border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+                      {consultationError || t.formsLoadError}
+                    </div>
+                  ) : null}
+
+                  {visibleConsultationAssignments.length ? (
+                    <div className="rounded-md border border-zinc-200 bg-white p-5">
+                      <p className="text-sm font-semibold tracking-[0.14em] text-zinc-500">{t.consultationForms}</p>
+                      <p className="mt-1 text-sm text-zinc-500">{t.consultationFormsDesc}</p>
+                      <div className="mt-5 space-y-6">
+                        {visibleConsultationAssignments.map((assignment) => (
+                          <div key={assignment.id} className="space-y-4 border-t border-zinc-200 pt-5 first:border-t-0 first:pt-0">
+                            <div>
+                              <p className="font-semibold text-zinc-950">{assignment.template?.title}</p>
+                              {assignment.template?.description ? (
+                                <p className="mt-1 text-sm text-zinc-500">{assignment.template.description}</p>
+                              ) : null}
+                            </div>
+                            <div className="space-y-4">
+                              {(assignment.template?.fields ?? []).map((field) => renderConsultationField(assignment, field))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      {!areConsultationFormsComplete ? (
+                        <p className="mt-4 text-sm text-rose-600">{t.fillRequiredForms}</p>
+                      ) : null}
+                    </div>
+                  ) : null}
 
                   {requiresConsent && (
                     <div className="space-y-3">
