@@ -10,14 +10,14 @@ import React from 'react'
 export const metadata: Metadata = {
   title: "Hakkımızda",
   description:
-    "Velora, kuaför ve güzellik salonu işletmecilerinin günlük operasyonlarını kolaylaştırmak için kuruldu. Ekibimizi, misyonumuzu ve sizi neden seçmemiz gerektiğini keşfedin.",
+    "Velora'nın güzellik işletmelerinin operasyonlarını sadeleştirme hedefini, yaklaşımını ve sunduğu çözümleri keşfedin.",
   alternates: {
     canonical: "https://veloraappy.com/about",
   },
   openGraph: {
     title: "Hakkımızda | Velora",
     description:
-      "Velora, kuaför ve güzellik salonu işletmecilerinin günlük operasyonlarını kolaylaştırmak için kuruldu. Ekibimizi ve misyonumuzu keşfedin.",
+      "Velora'nın güzellik işletmelerinin operasyonlarını sadeleştiren yaklaşımını ve sunduğu çözümleri keşfedin.",
     url: "https://veloraappy.com/about",
   },
 };
@@ -40,10 +40,10 @@ const page = () => {
             alt: "Velora özet paneli.",
           }}
           breakout={{
-            title: "Birkaç tık ile kullanmaya başlayın.",
+            title: "Birkaç adımda kullanmaya başlayın.",
             description:
-              "Kurulum, ekip daveti ve veri aktarımları da dahil olmak üzere sadece birkaç tıkta panelinizi hazır hale getirin.",
-            buttonText: "Hesap oluştur",
+              "Kurulumunuzu tamamlayın, ekibinizi davet edin ve mevcut verilerinizi aktararak panelinizi kısa sürede kullanıma hazır hâle getirin.",
+            buttonText: "Ücretsiz başlayın",
             buttonUrl: appSignUpURL,
           }}
         />

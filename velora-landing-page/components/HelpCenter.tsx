@@ -15,14 +15,14 @@ interface HelpCenterProps {
 const SUPPORT_CARDS = [
   {
     title: "Yardım Merkezi",
-    description: "Tüm sık sorulan sorulara kolaylıkla ulaşın.",
-    cta: "Yardım merkezine git",
-    href: "contact",
+    description: "Velora hakkında merak ettiğiniz konuların yanıtlarını hızlıca bulun.",
+    cta: "Sık sorulan soruları inceleyin",
+    href: "#faq",
   },
   {
-    title: "Bizimle iletişime geçin",
-    description: "E-posta ile ekibimize ulaşın, 7/24 yanınızdayız.",
-    cta: "İletişime geç",
+    title: "Destek ekibimize ulaşın",
+    description: "Sorularınız için ekibimize e-posta gönderin; en kısa sürede size yardımcı olalım.",
+    cta: "Bize ulaşın",
     href: "mailto:hello@veloraappy.com",
   },
 ];
@@ -40,7 +40,7 @@ const HelpCenter = ({ className, locale = "tr" }: HelpCenterProps) => {
       <div className="container max-w-6xl">
         <div className="mb-10 md:mb-14">
           <h2 className="text-3xl font-semibold leading-tight tracking-tight text-pretty sm:text-4xl md:text-5xl">
-            {isEnglish ? "You’re never on your own — customer support is here 24/7" : "Asla yalnız değilsiniz, müşteri desteği 7/24 yanınızda"}
+            {isEnglish ? "You’re never on your own — customer support is here 24/7" : "İhtiyacınız olduğunda destek ekibimiz yanınızda"}
           </h2>
         </div>
 

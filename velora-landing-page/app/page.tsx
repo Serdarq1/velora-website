@@ -15,16 +15,16 @@ import { Faq } from "@/components/Faq";
 import { AppStore } from "@/components/AppStore";
 
 export const metadata: Metadata = {
-  title: "Velora | Akıllı Salon Yönetim Yazılımı",
+  title: "Velora | Profesyonel Salon Yönetim Platformu",
   description:
-    "Yapay zekâ resepsiyonist WhatsApp ve Instagram mesajlarınızı 7/24 yanıtlar, uygun saati bulur ve randevuyu takviminize yazar. Randevu, personel, ciro ve stok tek uygulamada.",
+    "Randevu, müşteri iletişimi, ekip, stok ve finans yönetimini tek platformda birleştirin. Yapay zekâ resepsiyonistiniz talepleri 7/24 randevuya dönüştürsün.",
   alternates: {
     canonical: "https://veloraappy.com",
   },
   openGraph: {
-    title: "Velora | Akıllı Salon Yönetim Yazılımı",
+    title: "Velora | Profesyonel Salon Yönetim Platformu",
     description:
-      "Yapay zekâ resepsiyonist WhatsApp ve Instagram mesajlarınızı 7/24 yanıtlar, uygun saati bulur ve randevuyu takviminize yazar. Randevu, personel, ciro ve stok tek uygulamada.",
+      "Randevu, müşteri iletişimi, ekip, stok ve finans yönetimini tek platformda birleştirin. Yapay zekâ resepsiyonistiniz talepleri 7/24 randevuya dönüştürsün.",
     url: "https://veloraappy.com",
   },
 };

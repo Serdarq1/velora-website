@@ -13,19 +13,19 @@ const copy = {
   tr: {
     heading: (
       <>
-        Randevu, personel ve kasa.
+        Salonunuzun tüm operasyonu.
         <br />
-        <span className="text-violet-600">Velora halleder.</span>
+        <span className="text-violet-600">Velora ile kontrol sizde.</span>
       </>
     ),
     bullets: [
-      "Online randevu sayfası",
-      "WhatsApp hatırlatmaları",
-      "Otomatik komisyon",
+      "Çevrim içi randevu",
+      "Otomatik hatırlatmalar",
+      "Komisyon hesaplama",
       "7/24 yapay zekâ resepsiyonist",
     ],
     description:
-      "Salonunuzun idari işini Velora üstlenir: randevular, hatırlatmalar, stok ve ciro takibi kendi kendine yürür. Gününüz evrak işine değil müşterilerinize kalır.",
+      "Randevu yönetiminden müşteri iletişimine, ekip planlamasından stok ve ciro takibine kadar tüm süreçlerinizi tek yerden yönetin. Operasyona daha az, müşterilerinize daha çok zaman ayırın.",
     primary: "Ücretsiz başlayın",
     secondary: "Fiyatları görün",
     screenshotAlt: "Velora salon yönetim paneli",

@@ -178,21 +178,21 @@ const About = ({ className, containerClassName, achievementsFullBleed, ...props 
 export { About };
 
 const defaultProps = {
-  title: "Salon Uygulama hakkında",
+  title: "Velora hakkında",
   story:
-    "Velora, salonunuzun yönetimi için A'dan Z'ye yeni nesil dönüşümler sunmak için çıktı. Modern arayüzü ve kolay kullanımı ile işlerinizi kolaylaştıracak ve kazançlarınızı artıracak çözümler geliştiriyoruz.",
+    "Velora, güzellik sektöründeki işletmelerin operasyonlarını daha verimli, ölçülebilir ve sürdürülebilir biçimde yönetmesi için geliştirildi. Sade arayüzümüz ve güçlü otomasyonlarımızla günlük iş yükünü azaltan, büyümeyi destekleyen çözümler sunuyoruz.",
   mainImage: {
     src: "/dashboard.png",
-    alt: "Salon Uygulama yönetim paneli",
+    alt: "Velora salon yönetim paneli",
   },
-  companiesTitle: "Salonlar bize güveniyor",
+  companiesTitle: "Salonlar Velora'ya güveniyor",
   companies: null,
-  achievementsTitle: "Velora'nın başarıları",
+  achievementsTitle: "Velora ile elde edilen sonuçlar",
   achievementsDescription:
-    "Gerçek zamanlı randevu, stok ve gelir takibiyle ekip verimliliğini artırın. İptalleri azaltıp müşteri memnuniyetini yükseltin.",
+    "Randevu, stok ve gelir verilerini anlık izleyerek ekip verimliliğini artırın; iptalleri azaltın ve müşteri deneyimini güçlendirin.",
   achievements: [
     { label: "Yönetilen randevu", value: "1K+" },
-    { label: "İptal/No-show azaltma", value: "%95" },
+    { label: "Randevuya gelmeme oranında azalma", value: "%95" },
     { label: "Aktif salon", value: "35+" },
     { label: "Destek", value: "7/24" },
   ],

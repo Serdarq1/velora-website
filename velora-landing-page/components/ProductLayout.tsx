@@ -22,43 +22,43 @@ type Cell = {
 
 const copy = {
   tr: {
-    title: "Tüm ihtiyaçlarınız için tek bir uygulama.",
+    title: "Salonunuzu tek platformdan yönetin.",
     description:
-      "Randevudan kasaya, personelden stoğa kadar salonunuzu çalıştıran her parça aynı yerde.",
+      "Randevudan ekip planlamasına, finansal takipten stok yönetimine kadar tüm operasyonunuz tek bir yerde.",
     cells: [
       {
         title: "Randevu takvimi",
         description:
-          "Gün, hafta ve personel görünümleri. Boş saatleri görün, sürükleyip bırakarak düzenleyin.",
+          "Günlük ve haftalık takvimlerde ekip müsaitliğini görüntüleyin; randevuları sürükleyip bırakarak kolayca düzenleyin.",
         image: "/calendar.png",
         alt: "Velora takvim ekranı",
         span: "lg:col-span-2",
       },
       {
-        title: "Mobilden yönetim",
-        description: "Salonda değilken bile takviminiz cebinizde.",
+        title: "Mobil yönetim",
+        description: "Salonda olmasanız da takviminize ve randevularınıza dilediğiniz yerden erişin.",
         image: "/calendar_mobile.png",
         alt: "Velora mobil takvim",
         mobile: true,
       },
       {
-        title: "Kasa ve ciro",
+        title: "Finansal takip",
         description:
-          "Günlük gelir-gider, hizmet ve personel bazlı ciro, otomatik komisyon hesabı.",
+          "Gelir ve giderleri, hizmet ve ekip üyesi bazında ciroyu izleyin; komisyonları otomatik hesaplayın.",
         image: "/gross_income.png",
         alt: "Velora kasa ekranı",
         span: "lg:col-span-3",
       },
       {
-        title: "Ürün ve stok",
-        description: "Giriş-çıkış takibi ve kritik stok uyarıları.",
+        title: "Ürün ve stok yönetimi",
+        description: "Ürün hareketlerini takip edin, kritik stok seviyelerinde otomatik uyarı alın.",
         image: "/products.png",
         alt: "Velora ürünler ekranı",
         span: "lg:col-span-2",
       },
       {
-        title: "Mobil ürün yönetimi",
-        description: "Ürün detaylarını ve stok bilgilerini mobil cihazınızdan yönetin.",
+        title: "Mobil stok yönetimi",
+        description: "Ürün ve stok bilgilerinizi mobil cihazınızdan görüntüleyin ve güncelleyin.",
         image: "/product_detail_mobile.png",
         alt: "Velora mobil ürün detayı ekranı",
         mobile: true,

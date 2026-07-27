@@ -9,20 +9,20 @@ type Row = { feature: string; values: [Cell, Cell, Cell, Cell] };
 
 const copy = {
   tr: {
-    title: "Velora ile bugünkü düzeniniz arasındaki fark",
+    title: "Salon yönetiminde yeni standart",
     description:
-      "Çoğu salon randevuyu bir yerde, mesajı başka yerde, hesabı defterde tutuyor. Velora hepsini tek panelde topluyor.",
-    columns: ["Velora", "Defter + WhatsApp", "Genel randevu uygulamaları", "Yurt dışı salon yazılımları"],
+      "Randevu, iletişim ve finans süreçlerini farklı araçlarda yürütmek yerine, tüm operasyonunuzu Velora ile tek merkezden yönetin.",
+    columns: ["Velora", "Defter + WhatsApp", "Genel randevu uygulamaları", "Yabancı salon yazılımları"],
     rows: [
       { feature: "Randevu ve takvim yönetimi", values: [true, "Elle", true, true] },
-      { feature: "Online randevu sayfası", values: [true, false, true, true] },
+      { feature: "Çevrim içi randevu sayfası", values: [true, false, true, true] },
       { feature: "WhatsApp randevu hatırlatmaları", values: [true, "Elle", false, "Ek ücret"] },
-      { feature: "Randevu alan yapay zekâ resepsiyonist", values: [true, false, false, false] },
+      { feature: "Randevu oluşturan yapay zekâ resepsiyonist", values: [true, false, false, false] },
       { feature: "Instagram DM ve yorum kutusu", values: [true, "Elle", false, false] },
-      { feature: "Personel vardiya, prim ve maaş takibi", values: [true, false, false, true] },
+      { feature: "Vardiya, prim ve maaş takibi", values: [true, false, false, true] },
       { feature: "Stok, tedarikçi ve ürün satışı", values: [true, false, false, true] },
       { feature: "Pazarlama kampanyaları ve otomasyonlar", values: [true, "Elle", false, true] },
-      { feature: "Danışmanlık ve onam formları", values: [true, "Kağıtta", false, true] },
+      { feature: "Danışmanlık ve onam formları", values: [true, "Kâğıt üzerinde", false, true] },
       { feature: "Ciro, gider ve performans raporları", values: [true, false, "Temel", true] },
       { feature: "iOS ve Android uygulaması", values: [true, false, true, true] },
     ] satisfies Row[],

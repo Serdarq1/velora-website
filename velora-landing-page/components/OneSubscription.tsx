@@ -25,19 +25,19 @@ const icons: LucideIcon[] = [
 
 const copy = {
   tr: {
-    title: "Salonu altı ayrı yerden yönetmeyi bırakın.",
+    title: "Dağınık iş akışlarını tek platformda birleştirin.",
     description:
-      "Randevu defterde, onay WhatsApp'ta, stok Excel'de, prim hesabı kafanızda. Velora hepsini tek abonelikte topluyor.",
+      "Randevu, müşteri iletişimi, stok, finans ve ekip yönetimi için ayrı araçlara ihtiyaç duymayın. Velora tüm süreçlerinizi tek abonelikte bir araya getirir.",
     today: [
       "Randevu defteri",
-      "WhatsApp'tan tek tek onay",
+      "WhatsApp'tan manuel onay",
       "Instagram DM kutusu",
       "Excel'de stok listesi",
       "Kasa ve gider defteri",
-      "Elle prim hesabı",
+      "Manuel prim hesabı",
     ],
     velora: "Tek abonelik",
-    price: "1250₺/ay'dan",
+    price: "Ayda 1.250 ₺'den başlayan",
   },
   en: {
     title: "Stop running the salon from six different places.",

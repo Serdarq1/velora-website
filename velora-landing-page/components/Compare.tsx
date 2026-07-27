@@ -22,26 +22,26 @@ const packageFeatures: { name: string; starter: CellValue; pro: CellValue }[] = 
   { name: "Sınırsız randevu, müşteri ve hizmet", starter: true, pro: true },
   { name: "Ekip üyesi", starter: "5 kişiye kadar", pro: "Sınırsız" },
   { name: "Tam takvim ve panel", starter: true, pro: true },
-  { name: "Online randevu alma", starter: true, pro: true },
-  { name: "Personel yönetimi, izinler ve vardiyalar", starter: true, pro: true },
-  { name: "Tam raporlar", starter: true, pro: true },
+  { name: "Çevrim içi randevu", starter: true, pro: true },
+  { name: "Ekip yönetimi, izinler ve vardiyalar", starter: true, pro: true },
+  { name: "Detaylı raporlama", starter: true, pro: true },
   { name: "Maaş ve prim takibi", starter: true, pro: true },
   { name: "Stok, tedarikçi ve envanter yönetimi", starter: true, pro: true },
-  { name: "Satış, gider ve ürün satışı", starter: true, pro: true },
-  { name: "Müşteri içe/dışa aktarma, notlar, geçmiş", starter: true, pro: true },
-  { name: "Puan (ödül) sistemi", starter: true, pro: true },
+  { name: "Satış ve gider yönetimi", starter: true, pro: true },
+  { name: "Müşteri verilerini içe ve dışa aktarma, notlar ve işlem geçmişi", starter: true, pro: true },
+  { name: "Sadakat puanı sistemi", starter: true, pro: true },
   { name: "Danışmanlık formu yüklemeleri", starter: true, pro: true },
-  { name: "Randevu hatırlatmaları (WhatsApp + SMS + E-posta)", starter: true, pro: true },
-  { name: "Google Takvim senkronizasyonu", starter: true, pro: true },
-  { name: "Mesajlar için kredi cüzdanı", starter: true, pro: true },
+  { name: "Randevu hatırlatmaları (WhatsApp, SMS ve e-posta)", starter: true, pro: true },
+  { name: "Google Takvim ile senkronizasyon", starter: true, pro: true },
+  { name: "Mesaj kredisi cüzdanı", starter: true, pro: true },
   { name: "Pazarlama kampanyaları (WhatsApp, SMS, E-posta)", starter: false, pro: true },
   { name: "Pazarlama otomasyonları", starter: false, pro: true },
   { name: "Kampanya geçmişi ve analizler", starter: false, pro: true },
   { name: "Otomatik kredi yükleme", starter: false, pro: true },
   { name: "Instagram entegrasyonu (DM kutusu, yorumlar)", starter: false, pro: true },
   { name: "Müşteri geri kazanım uyarıları", starter: false, pro: true },
-  { name: "No-show depozito sistemi", starter: false, pro: "soon" },
-  { name: "Online ödeme ve", starter: false, pro: "soon" },
+  { name: "Randevu kaporası", starter: false, pro: "soon" },
+  { name: "Çevrim içi ödeme", starter: false, pro: "soon" },
   { name: "Çoklu şube yönetimi", starter: false, pro: "soon" },
 ];
 
@@ -65,8 +65,8 @@ const Compare = ({ className }: CompareProps) => {
           Paketleri karşılaştırın
         </h2>
         <p className="mx-auto mb-12 max-w-3xl text-center text-muted-foreground lg:text-lg">
-          Starter ile salonunuzu uçtan uca yönetin; Pro ile pazarlama araçları ve
-          Instagram entegrasyonuyla büyüyün.
+          Starter ile günlük operasyonunuzu eksiksiz yönetin; Pro ile yapay zekâ,
+          pazarlama ve gelişmiş iletişim araçlarından yararlanın.
         </p>
         <div className="mx-auto w-full max-w-6xl overflow-hidden rounded-3xl border border-muted/40 bg-white shadow-lg">
           <Table className="w-full border-collapse text-left">

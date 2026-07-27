@@ -18,39 +18,39 @@ type Slide = {
 
 const slides: Record<"tr" | "en", { title: string; items: Slide[] }> = {
   tr: {
-    title: "Ekranlara yakından bakın",
+    title: "Velora'yı yakından inceleyin",
     items: [
       {
-        title: "Her mesaj yanıtlanıyor",
+        title: "Her talebe zamanında yanıt",
         description:
-          "Yapay zekâ resepsiyonist WhatsApp ve Instagram'dan gelen randevu taleplerini 7/24 karşılar, uygun saati bulur ve takvime yazar.",
+          "Yapay zekâ resepsiyonist, WhatsApp ve Instagram üzerinden gelen talepleri 7/24 yanıtlar; uygun saati belirler ve randevuyu takvime işler.",
         image: "/dashboard.png",
         imageEn: "/dashboard_english.png",
         alt: "Velora paneli",
         tone: "bg-violet-100",
       },
       {
-        title: "Takvim herkes için tek yerde",
+        title: "Tüm ekip için ortak takvim",
         description:
-          "Tüm personelin randevuları aynı ekranda. Çakışma olmadan saniyeler içinde yeni randevu ekleyin.",
+          "Ekibinizin tüm randevularını tek ekranda görüntüleyin. Müsaitliği kontrol edin, çakışma olmadan saniyeler içinde yeni randevu oluşturun.",
         image: "/calendar.png",
         imageEn: "/calendar_english.png",
         alt: "Velora takvim ekranı",
         tone: "bg-sky-100",
       },
       {
-        title: "Ciro günü gününe belli",
+        title: "Güncel ve şeffaf finansal görünüm",
         description:
-          "Şube, hizmet ve personel bazlı gelirinizi anlık görün; komisyonlar otomatik hesaplansın.",
+          "Gelirinizi şube, hizmet ve ekip üyesi bazında anlık izleyin; komisyonları otomatik hesaplayın.",
         image: "/gross_income.png",
         imageEn: "/sales_payments_english.png",
         alt: "Velora kasa ekranı",
         tone: "bg-amber-100",
       },
       {
-        title: "Stok bitmeden haberiniz olsun",
+        title: "Kesintisiz stok kontrolü",
         description:
-          "Ürün giriş-çıkışlarını takip edin, kritik seviyeye düşen ürünler için uyarı alın.",
+          "Ürün hareketlerini düzenli olarak takip edin, kritik seviyeye ulaşan stoklar için anında bildirim alın.",
         image: "/products.png",
         imageEn: "/products_english.png",
         alt: "Velora ürünler ekranı",

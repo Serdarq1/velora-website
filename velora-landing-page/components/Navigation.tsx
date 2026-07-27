@@ -20,7 +20,7 @@ const appSignUpURL = "https://dashboard.veloraappy.com/sign-up"
 const trNavItems = [
   { href: "/about", label: "Hakkımızda" },
   { href: "/pricing", label: "Fiyatlandırma" },
-  { href: "/faq", label: "Sıkça Sorulan Sorular" },
+  { href: "/faq", label: "Sık Sorulan Sorular" },
   { href: "/contact", label: "İletişim" },
 ];
 
@@ -121,7 +121,7 @@ const Navigation = ({ locale = "tr" }: NavigationProps) => {
   const homeUrl = isEnglish ? "/en" : "/";
   const copy = isEnglish
     ? { signIn: "Sign in", signUp: "Get started", openMenu: "Open menu", closeMenu: "Close menu" }
-    : { signIn: "Giriş Yap", signUp: "Kayıt Ol", openMenu: "Menüyü aç", closeMenu: "Menüyü kapat" };
+    : { signIn: "Giriş Yap", signUp: "Ücretsiz Başlayın", openMenu: "Menüyü aç", closeMenu: "Menüyü kapat" };
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";

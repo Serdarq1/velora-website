@@ -52,84 +52,84 @@ const Faq = ({ classname, locale = "tr" }: FaqProps) => {
 
   const items = [
     {
-      question: "Velora işletmemin büyümesine nasıl katkı sağlar?",
+      question: "Velora işletmemin büyümesine nasıl yardımcı olur?",
       answer:
-        "Velora yalnızca randevu takibi için değil, işletmenizi daha iyi analiz edebilmeniz için geliştirilmiştir. Gelir, müşteri ve personel performansı gibi verileri detaylı şekilde görüntüleyerek hangi hizmetlerin daha fazla kazandırdığını, hangi müşterilerin tekrar geldiğini ve hangi saatlerin daha verimli olduğunu kolayca analiz edebilirsiniz.",
+        "Velora, günlük operasyonunuzu düzenlemenin yanı sıra işletmenizi verilerle yönetmenizi sağlar. Gelir, müşteri ve ekip performansını tek ekranda izleyebilir; en çok kazandıran hizmetleri, yoğun saatleri ve müşteri devamlılığını kolayca analiz edebilirsiniz.",
     },
     {
-      question: "Herhangi bir gizli ücret bulunuyor mu?",
+      question: "Gizli veya ek bir ücret var mı?",
       answer:
-        "Hayır. Velora'da iki şeffaf paket bulunur: Starter ve Pro. Her pakete dahil özellikler abone olmadan önce açıkça listelenir; ekstra modül, ek lisans ücreti veya gizli maliyet bulunmaz. Mevcut abonelerimiz için hiçbir şey değişmez: fiyatınız ve özellikleriniz aynen korunur.",
+        "Hayır. Starter ve Pro planlarına dâhil olan tüm özellikler üyelik öncesinde açıkça belirtilir. Ek modül, lisans veya kullanıcı başına gizli maliyetle karşılaşmazsınız. Mevcut abonelerimizin fiyatları ve özellikleri de korunur.",
     },
     {
       question: "Velora hangi işletmeler için uygundur?",
       answer:
-        "Velora; kuaförler, berberler, brow ve lash stüdyoları, nail salonları ve benzeri güzellik işletmeleri için uygundur. Özellikle 1-5 personelli küçük ve orta ölçekli işletmelerin ihtiyaçlarına göre tasarlanmıştır.",
+        "Velora; kuaförler, berberler, kaş ve kirpik stüdyoları, tırnak salonları, spa merkezleri ve benzeri güzellik işletmeleri için geliştirilmiştir. Özellikle küçük ve orta ölçekli ekiplerin ihtiyaçlarına uygundur.",
     },
     {
-      question: "Velora no-show (randevuya gelmeme) sorununu azaltır mı?",
+      question: "Velora randevuya gelmeme oranını azaltır mı?",
       answer:
-        "Evet. Velora sayesinde müşterilerinize kolayca randevu linki göndererek onların doğrudan randevu oluşturmasını sağlayabilirsiniz. Ayrıca SMS hatırlatma özelliği ile randevu öncesinde otomatik bildirim gönderilerek gelmeme oranı önemli ölçüde azaltılabilir.",
+        "Evet. Otomatik randevu hatırlatmaları sayesinde müşterileriniz randevu öncesinde bilgilendirilir. Bu sayede unutulan randevuların ve son dakika iptallerinin azaltılmasına yardımcı olur.",
     },
     {
-      question: "Salonda olmadığım zamanlarda bilgilere erişebilir miyim?",
+      question: "Salonda değilken bilgilerime erişebilir miyim?",
       answer:
-        "Evet. Velora tamamen online bir sistemdir. Telefonunuzdan, tabletinizden veya bilgisayarınızdan istediğiniz zaman giriş yaparak randevularınızı, müşterilerinizi ve gelir bilgilerinizi görüntüleyebilirsiniz.",
+        "Evet. İnternet bağlantınız olduğu sürece telefon, tablet veya bilgisayarınızdan Velora'ya erişebilir; randevularınızı, müşteri bilgilerinizi ve finansal verilerinizi görüntüleyebilirsiniz.",
     },
     {
-      question: "Personellerim tüm bilgilere erişebilir mi?",
+      question: "Ekip üyelerim tüm bilgilere erişebilir mi?",
       answer:
-        "Hayır. Velora’da kullanıcı yetkilendirme sistemi bulunmaktadır. Her personelin hangi bilgilere erişebileceğini siz belirleyebilirsiniz. Böylece yalnızca gerekli bilgilere erişim sağlanır.",
+        "Hayır. Her ekip üyesinin erişim yetkisini görevine göre siz belirlersiniz. Böylece çalışanlar yalnızca ihtiyaç duydukları bilgilere ulaşır.",
     },
     {
       question: "Verilerim güvende mi?",
       answer:
-        "Evet. Velora’da tüm veriler güvenli sunucularda saklanmaktadır. Sistem, veri güvenliği ve sürekliliği sağlamak üzere yapılandırılmıştır.",
+        "Evet. Verileriniz güvenli sunucularda saklanır. Sistem, veri güvenliğini ve hizmet sürekliliğini koruyacak şekilde yapılandırılmıştır.",
     },
     {
       question: "Verilerim kaybolur mu?",
       answer:
-        "Hayır. Tüm veriler sistem üzerinde güvenli şekilde saklanır ve korunur. Manuel yedekleme yapmanıza gerek yoktur.",
+        "Verileriniz sistem üzerinde güvenli biçimde saklanır ve korunur. Ayrıca manuel yedekleme yapmanız gerekmez.",
     },
     {
       question: "Verilerimi istediğim zaman indirebilir miyim?",
       answer:
-        "Evet. Velora’da verileriniz üzerinde tam kontrol sahibi olursunuz. İhtiyaç duyduğunuzda verilerinizi dışa aktarabilirsiniz.",
+        "Evet. İşletme verilerinizin kontrolü size aittir. İhtiyaç duyduğunuzda verilerinizi dışa aktarabilirsiniz.",
     },
     {
-      question: "Başka bir sistem kullanıyordum, verilerimi Velora’ya aktarabilir miyim?",
+      question: "Başka bir sistemdeki verilerimi Velora'ya aktarabilir miyim?",
       answer:
-        "Evet. Mevcut müşteri verileriniz ve temel bilgileriniz Velora’ya aktarılabilir. Bu süreç, iş akışınızı aksatmadan planlı şekilde gerçekleştirilebilir.",
+        "Evet. Mevcut müşteri kayıtlarınızı ve temel işletme verilerinizi planlı bir geçiş süreciyle Velora'ya aktarabilirsiniz.",
     },
     {
-      question: "Velora’yı kullanmak zor mu?",
+      question: "Velora'yı kullanmak kolay mı?",
       answer:
-        "Hayır. Velora, teknik bilgi gerektirmeden kolayca kullanılabilecek şekilde tasarlanmıştır. Sade ve anlaşılır arayüzü sayesinde kısa sürede adapte olabilirsiniz.",
+        "Evet. Velora, teknik bilgi gerektirmeyen sade ve anlaşılır bir arayüze sahiptir. Ekibiniz kısa sürede kullanmaya başlayabilir.",
     },
     {
-      question: "Müşterilerim online olarak randevu oluşturabilir mi?",
+      question: "Müşterilerim çevrim içi randevu oluşturabilir mi?",
       answer:
-        "Evet. Velora’da oluşturulan özel randevu linkini müşterilerinizle paylaşabilirsiniz. Müşterileriniz bu link üzerinden uygun saatleri görüntüleyerek randevu oluşturabilir.",
+        "Evet. İşletmenize özel randevu bağlantısını paylaşarak müşterilerinizin uygun saatleri görmesini ve doğrudan randevu oluşturmasını sağlayabilirsiniz.",
     },
     {
       question: "WhatsApp ve Instagram üzerinden randevu alabilir miyim?",
       answer:
-        "Evet, Velora’da WhatsApp ve Instagram entegrasyonu bulunmaktadır. Bu özellik sayesinde müşteri mesajlarını tek panelden yönetebilir ve randevu süreçlerini daha hızlı şekilde ilerletebilirsiniz.",
+        "Evet. WhatsApp ve Instagram entegrasyonları sayesinde müşteri mesajlarını tek panelden yönetebilir, talepleri hızla randevuya dönüştürebilirsiniz.",
     },
     {
       question: "Velora internet olmadan çalışır mı?",
       answer:
-        "Hayır. Velora online bir sistemdir ve kullanımı için internet bağlantısı gereklidir. Bu sayede her yerden erişim imkânı sunar.",
+        "Hayır. Velora bulut tabanlı bir platformdur ve internet bağlantısı gerektirir. Böylece işletmenize dilediğiniz yerden güvenle erişebilirsiniz.",
     },
     {
-      question: "Velora’yı kullanmadan önce deneme imkânı var mı?",
+      question: "Velora'yı kullanmadan önce deneyebilir miyim?",
       answer:
-        "Evet. Velora’yı deneyerek işletmenize uygun olup olmadığını değerlendirebilirsiniz. Bu sayede kararınızı daha sağlıklı şekilde verebilirsiniz.",
+        "Evet. Ücretsiz başlayarak Velora'nın iş akışınıza ve işletmenizin ihtiyaçlarına uygunluğunu değerlendirebilirsiniz.",
     },
     {
-      question: "Randevularım karışır mı?",
+      question: "Velora randevu çakışmalarını önler mi?",
       answer:
-        "Hayır. Velora’nın takvim sistemi sayesinde tüm randevular düzenli şekilde görüntülenir, çakışmalar önlenir ve müsait saatler net şekilde takip edilebilir.",
+        "Evet. Tüm randevular ve ekip müsaitliği tek takvimde görüntülenir. Böylece aynı saate birden fazla randevu verilmesinin önüne geçilir.",
     },
   ];
 
@@ -152,7 +152,7 @@ const Faq = ({ classname, locale = "tr" }: FaqProps) => {
   return (
     <section className={cn("px-4 py-20 sm:py-24", classname)}>
       <div className="mx-auto max-w-3xl">
-        <h2 className="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">{isEnglish ? "Frequently asked questions" : "Sıkça Sorulan Sorular"}</h2>
+        <h2 className="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">{isEnglish ? "Frequently asked questions" : "Sık Sorulan Sorular"}</h2>
         <div className="divide-y divide-gray-200">
           {localizedItems.map((item, index) => (
             <FaqItem

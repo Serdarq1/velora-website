@@ -15,11 +15,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Velora | Salon Yönetim Yazılımı",
+    default: "Velora | Profesyonel Salon Yönetim Platformu",
     template: "%s | Velora",
   },
   description:
-    "Randevu, personel ve ödeme yönetimini tek platformda birleştiren salon yazılımı. Kuaför, güzellik salonu ve spa işletmelerinin tercih ettiği akıllı çözüm.",
+    "Randevu, müşteri iletişimi, ekip, stok ve finans yönetimini tek platformda birleştiren profesyonel salon yönetim çözümü.",
   keywords: [
     "salon yönetim yazılımı",
     "randevu programı",
@@ -44,9 +44,9 @@ export const metadata: Metadata = {
     locale: "tr_TR",
     url: "https://veloraappy.com",
     siteName: "Velora",
-    title: "Velora | Salon Yönetim Yazılımı",
+    title: "Velora | Profesyonel Salon Yönetim Platformu",
     description:
-      "Randevu, personel ve ödeme yönetimini tek platformda birleştiren salon yazılımı. Kuaför, güzellik salonu ve spa işletmelerinin tercih ettiği akıllı çözüm.",
+      "Randevu, müşteri iletişimi, ekip, stok ve finans yönetimini tek platformda birleştiren profesyonel salon yönetim çözümü.",
     images: [
       {
         url: "/Velora.png",
@@ -58,9 +58,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Velora | Salon Yönetim Yazılımı",
+    title: "Velora | Profesyonel Salon Yönetim Platformu",
     description:
-      "Randevu, personel ve ödeme yönetimini tek platformda birleştiren salon yazılımı.",
+      "Randevu, müşteri iletişimi, ekip, stok ve finans yönetimi tek platformda.",
     images: ["/Velora.png"],
   },
   robots: {
@@ -83,7 +83,7 @@ const organizationSchema = {
   url: "https://veloraappy.com",
   logo: "https://veloraappy.com/Velora.png",
   description:
-    "Velora, kuaför, güzellik salonu ve spa işletmeleri için geliştirilmiş akıllı salon yönetim yazılımıdır.",
+    "Velora; kuaför, güzellik salonu, berber ve spa işletmeleri için geliştirilmiş profesyonel salon yönetim platformudur.",
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer support",
@@ -99,7 +99,7 @@ const websiteSchema = {
   "@type": "WebSite",
   name: "Velora",
   url: "https://veloraappy.com",
-  description: "Salon yönetim yazılımı | randevu, personel ve ödeme tek platformda.",
+  description: "Randevu, müşteri, ekip, stok ve finans yönetimi tek platformda.",
   inLanguage: "tr-TR",
 };
 

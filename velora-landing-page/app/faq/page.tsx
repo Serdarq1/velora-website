@@ -9,16 +9,16 @@ import { SectionIntro } from '@/components/SectionIntro'
 import React from 'react'
 
 export const metadata: Metadata = {
-  title: "Sıkça Sorulan Sorular",
+  title: "Sık Sorulan Sorular",
   description:
-    "Velora salon yazılımı hakkında merak ettiğiniz her şeyin cevabı. Randevu yönetimi, ödeme takibi, veri güvenliği ve entegrasyonlar hakkında bilgi alın.",
+    "Velora'nın randevu yönetimi, fiyatlandırma, veri güvenliği ve entegrasyon özellikleri hakkında sık sorulan soruların yanıtlarını inceleyin.",
   alternates: {
     canonical: "https://veloraappy.com/faq",
   },
   openGraph: {
-    title: "Sıkça Sorulan Sorular | Velora",
+    title: "Sık Sorulan Sorular | Velora",
     description:
-      "Velora salon yazılımı hakkında merak ettiğiniz her şeyin cevabı. Randevu, ödeme, güvenlik ve entegrasyon hakkında bilgi alın.",
+      "Velora'nın randevu yönetimi, fiyatlandırma, veri güvenliği ve entegrasyon özellikleri hakkında bilgi alın.",
     url: "https://veloraappy.com/faq",
   },
 };
@@ -29,18 +29,18 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "Velora işletmemin büyümesine nasıl katkı sağlar?",
+      name: "Velora işletmemin büyümesine nasıl yardımcı olur?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Velora yalnızca randevu takibi için değil, işletmenizi daha iyi analiz edebilmeniz için geliştirilmiştir. Gelir, müşteri ve personel performansı gibi verileri detaylı şekilde görüntüleyerek hangi hizmetlerin daha fazla kazandırdığını, hangi müşterilerin tekrar geldiğini ve hangi saatlerin daha verimli olduğunu kolayca analiz edebilirsiniz.",
+        text: "Velora, günlük operasyonunuzu düzenlemenin yanı sıra işletmenizi verilerle yönetmenizi sağlar. Gelir, müşteri ve ekip performansını tek ekranda izleyebilirsiniz.",
       },
     },
     {
       "@type": "Question",
-      name: "Herhangi bir gizli ücret bulunuyor mu?",
+      name: "Gizli veya ek bir ücret var mı?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Hayır. Velora'da iki şeffaf paket bulunur: Starter ve Pro. Her pakete dahil özellikler abone olmadan önce açıkça listelenir; ekstra modül, ek lisans ücreti veya gizli maliyet bulunmaz.",
+        text: "Hayır. Starter ve Pro planlarına dâhil olan tüm özellikler üyelik öncesinde açıkça belirtilir; gizli maliyet bulunmaz.",
       },
     },
     {
@@ -48,31 +48,31 @@ const faqSchema = {
       name: "Velora hangi işletmeler için uygundur?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Velora; kuaförler, berberler, brow ve lash stüdyoları, nail salonları ve benzeri güzellik işletmeleri için uygundur. Özellikle 1-5 personelli küçük ve orta ölçekli işletmelerin ihtiyaçlarına göre tasarlanmıştır.",
+        text: "Velora; kuaförler, berberler, kaş ve kirpik stüdyoları, tırnak salonları, spa merkezleri ve benzeri güzellik işletmeleri için geliştirilmiştir.",
       },
     },
     {
       "@type": "Question",
-      name: "Velora no-show (randevuya gelmeme) sorununu azaltır mı?",
+      name: "Velora randevuya gelmeme oranını azaltır mı?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Evet. Velora sayesinde müşterilerinize kolayca randevu linki göndererek onların doğrudan randevu oluşturmasını sağlayabilirsiniz. Ayrıca SMS hatırlatma özelliği ile randevu öncesinde otomatik bildirim gönderilerek gelmeme oranı önemli ölçüde azaltılabilir.",
+        text: "Evet. Otomatik randevu hatırlatmaları, unutulan randevuların ve son dakika iptallerinin azaltılmasına yardımcı olur.",
       },
     },
     {
       "@type": "Question",
-      name: "Salonda olmadığım zamanlarda bilgilere erişebilir miyim?",
+      name: "Salonda değilken bilgilerime erişebilir miyim?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Evet. Velora tamamen online bir sistemdir. Telefonunuzdan, tabletinizden veya bilgisayarınızdan istediğiniz zaman giriş yaparak randevularınızı, müşterilerinizi ve gelir bilgilerinizi görüntüleyebilirsiniz.",
+        text: "Evet. İnternet bağlantınız olduğu sürece telefon, tablet veya bilgisayarınızdan Velora'ya erişebilirsiniz.",
       },
     },
     {
       "@type": "Question",
-      name: "Müşterilerim online olarak randevu oluşturabilir mi?",
+      name: "Müşterilerim çevrim içi randevu oluşturabilir mi?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Evet. Velora'da oluşturulan özel randevu linkini müşterilerinizle paylaşabilirsiniz. Müşterileriniz bu link üzerinden uygun saatleri görüntüleyerek randevu oluşturabilir.",
+        text: "Evet. İşletmenize özel randevu bağlantısını paylaşarak müşterilerinizin uygun saatleri görmesini ve doğrudan randevu oluşturmasını sağlayabilirsiniz.",
       },
     },
     {
@@ -80,7 +80,7 @@ const faqSchema = {
       name: "WhatsApp ve Instagram üzerinden randevu alabilir miyim?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Evet, Velora'da WhatsApp ve Instagram entegrasyonu bulunmaktadır. Bu özellik sayesinde müşteri mesajlarını tek panelden yönetebilir ve randevu süreçlerini daha hızlı şekilde ilerletebilirsiniz.",
+        text: "Evet. WhatsApp ve Instagram entegrasyonları sayesinde müşteri mesajlarını tek panelden yönetebilir, talepleri hızla randevuya dönüştürebilirsiniz.",
       },
     },
     {
@@ -88,23 +88,23 @@ const faqSchema = {
       name: "Verilerim güvende mi?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Evet. Velora'da tüm veriler güvenli sunucularda saklanmaktadır. Sistem, veri güvenliği ve sürekliliği sağlamak üzere yapılandırılmıştır.",
+        text: "Evet. Verileriniz güvenli sunucularda saklanır. Sistem, veri güvenliğini ve hizmet sürekliliğini koruyacak şekilde yapılandırılmıştır.",
       },
     },
     {
       "@type": "Question",
-      name: "Velora'yı kullanmak zor mu?",
+      name: "Velora'yı kullanmak kolay mı?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Hayır. Velora, teknik bilgi gerektirmeden kolayca kullanılabilecek şekilde tasarlanmıştır. Sade ve anlaşılır arayüzü sayesinde kısa sürede adapte olabilirsiniz.",
+        text: "Evet. Velora, teknik bilgi gerektirmeyen sade ve anlaşılır bir arayüze sahiptir.",
       },
     },
     {
       "@type": "Question",
-      name: "Velora'yı kullanmadan önce deneme imkânı var mı?",
+      name: "Velora'yı kullanmadan önce deneyebilir miyim?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Evet. Velora'yı deneyerek işletmenize uygun olup olmadığını değerlendirebilirsiniz. Bu sayede kararınızı daha sağlıklı şekilde verebilirsiniz.",
+        text: "Evet. Ücretsiz başlayarak Velora'nın iş akışınıza ve işletmenizin ihtiyaçlarına uygunluğunu değerlendirebilirsiniz.",
       },
     },
   ],
@@ -124,8 +124,8 @@ const page = () => {
     <div>
         <section className="px-4 pt-20 pb-6 sm:px-6 lg:px-8">
           <SectionIntro
-            title="Sıkça Sorulan Sorular"
-            description="Velora ile ilgili sıkça sorulan tüm soruların cevaplarını aşağıda bulabilir, daha fazla destek için dilediğiniz zaman bizimle iletişime geçebilirsiniz."
+            title="Sık Sorulan Sorular"
+            description="Velora hakkında merak ettiğiniz konuların yanıtlarını inceleyin. Daha fazla desteğe ihtiyaç duyarsanız ekibimizle dilediğiniz zaman iletişime geçin."
           />
         </section>
         <Faq />

@@ -23,7 +23,7 @@ interface FooterProps {
 
 const Footer = ({
   className,
-  tagline = "Tüm salonunuzu tek bir panelden kolaylıkla yönetin.",
+  tagline = "Salonunuzun tüm operasyonunu tek platformdan güvenle yönetin.",
   menuItems = [
     {
       title: "Destek",
@@ -101,7 +101,7 @@ const Footer = ({
                 </li>
               </ul>
             </div>
-            <Image src='/logo_band_colored@3x.png' alt={isEnglish ? "Payment provider logos" : "Iyzcio, mastercard, visa logoları"} width={800} height={800} />
+            <Image src='/logo_band_colored@3x.png' alt={isEnglish ? "Payment provider logos" : "iyzico, Mastercard ve Visa logoları"} width={800} height={800} />
           </div>
           <div className="flex flex-col justify-between gap-4 border-t border-white/15 pt-8 text-sm font-medium text-white/70 md:flex-row md:items-center">
             <div>

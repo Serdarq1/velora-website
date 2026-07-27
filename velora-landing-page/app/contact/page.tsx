@@ -9,14 +9,14 @@ import { CallToAction } from "@/components/CallToAction";
 export const metadata: Metadata = {
   title: "İletişim",
   description:
-    "Demo planlamak, fiyat teklifi almak veya destek için Velora ekibiyle iletişime geçin. Sorularınızı yanıtlamak için buradayız.",
+    "Ürün, fiyatlandırma veya teknik destekle ilgili sorularınız için Velora ekibine ulaşın. Size yardımcı olmaya hazırız.",
   alternates: {
     canonical: "https://veloraappy.com/contact",
   },
   openGraph: {
     title: "İletişim | Velora",
     description:
-      "Demo planlamak, fiyat teklifi almak veya destek için Velora ekibiyle iletişime geçin.",
+      "Ürün, fiyatlandırma veya teknik destekle ilgili sorularınız için Velora ekibine ulaşın.",
     url: "https://veloraappy.com/contact",
   },
 };

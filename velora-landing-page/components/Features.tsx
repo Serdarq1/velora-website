@@ -324,17 +324,17 @@ interface FeaturesProps {
 
 const copy = {
   tr: {
-    eyebrow: "İşletmenizi yönetmek için gerekli olan her şey",
-    title: "Salonunuzun en çok vakit kaybettiği altı iş, artık kendi kendine hallolsun.",
+    eyebrow: "Salon yönetiminin tüm temel süreçleri",
+    title: "Zaman alan işleri otomatikleştirin, salonunuza odaklanın.",
     description:
-      "Velora bir özellik listesi değil; gününüzü yiyen işleri sırayla üstünüzden alan bir sistem.",
-    buttonText: "Tüm özellikleri görün",
+      "Velora günlük operasyonunuzu tek merkezde toplar; ekibiniz daha düzenli çalışır, siz işletmenizi verilerle yönetirsiniz.",
+    buttonText: "Tüm özellikleri inceleyin",
     buttonUrl: "/pricing",
     features: [
       {
         title: "Yapay zekâ resepsiyonist",
         description:
-          "Kapalıyken gelen mesajlar sabaha kalmasın. WhatsApp ve Instagram'ı 7/24 yanıtlar, uygun saati bulur, randevuyu takvime yazar.",
+          "Mesai dışında gelen talepler beklemez. Yapay zekâ resepsiyonistiniz WhatsApp ve Instagram mesajlarını 7/24 yanıtlar, uygun saati bulur ve randevuyu takvime işler.",
         visual: (
           <ChatVisual incoming="Yarın 14:00 müsait mi?" reply="14:00 uygun, randevunuzu oluşturdum." />
         ),
@@ -342,7 +342,7 @@ const copy = {
       {
         title: "Randevu ve takvim",
         description:
-          "Defterde, Excel'de ve DM'de dağılan randevular tek takvimde toplanır. Çakışma olmadan saniyeler içinde ekleyin.",
+          "Defter, Excel ve mesajlar arasında dağılan randevuları tek takvimde toplayın. Müsaitliği anında görün, çakışmaları önleyin.",
         visual: (
           <CalendarVisual
             days={["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"]}
@@ -354,7 +354,7 @@ const copy = {
       {
         title: "Pazarlama ve kampanyalar",
         description:
-          "Boş günler boş kalmasın. WhatsApp, SMS ve e-posta kampanyaları gönderin; hatırlatma, doğum günü ve geri kazanma mesajları otomatik gitsin.",
+          "Doluluk oranınızı artırmak için WhatsApp, SMS ve e-posta kampanyaları oluşturun. Hatırlatma, doğum günü ve müşteri geri kazanım mesajlarını otomatik gönderin.",
         visual: (
           <MarketingVisual
             label="Kampanya"
@@ -367,9 +367,9 @@ const copy = {
         ),
       },
       {
-        title: "Personel ve komisyon",
+        title: "Ekip ve komisyon yönetimi",
         description:
-          "Ay sonu komisyonu hesap makinesiyle bulmayın. Her hizmet personeline işlenir, rapor hazır gelir.",
+          "Ekip performansını, primleri ve komisyonları tek yerden takip edin. Her işlem ilgili ekip üyesine kaydedilsin, hesaplamalar otomatik tamamlansın.",
         visual: (
           <StaffVisual
             rows={[
@@ -381,19 +381,19 @@ const copy = {
         ),
       },
       {
-        title: "Ciro ve kasa",
+        title: "Gelir ve gider yönetimi",
         description:
-          "Ayın nasıl geçtiğini ay sonunda öğrenmeyin. Gelir ve giderinizi gün gün takip edin.",
+          "Finansal durumunuzu ay sonunu beklemeden görün. Gelir, gider ve cironuzu güncel verilerle izleyin.",
         visual: <GaugeVisual amount={4850} label="Bugünkü ciro" locale="tr" />,
       },
       {
-        title: "Velora AI koç",
+        title: "Velora yapay zekâ iş koçu",
         description:
-          "Rapor karıştırmakla uğraşmayın. Salon performansınızı, müşterilerinizi ve boş saatlerinizi sorun; yorumuyla birlikte cevap alın.",
+          "Karmaşık raporlarla uğraşmadan işletmenizin performansını anlayın. Müşterileriniz, doluluk oranınız ve geliriniz hakkında sorular sorun; veriye dayalı yanıtlar alın.",
         visual: (
           <CoachVisual
             insights={[
-              "Salı günleri %32 boş geçiyor, bu güne kampanya önerilir.",
+              "Salı günleri doluluk %68. Bu gün için kampanya önerilir.",
               "Kaş silme bu ay ciroyu en çok artıran hizmet.",
             ]}
           />

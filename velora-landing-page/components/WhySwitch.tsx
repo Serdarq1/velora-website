@@ -44,33 +44,33 @@ const issueMeta: {
 
 const copy = {
   tr: {
-    eyebrow: "Salonların her gün yaşadığı sorunlar",
-    title: "Bunlar size tanıdık geliyorsa, sorun sizde değil sisteminizde.",
+    eyebrow: "Günlük operasyonun görünmeyen maliyeti",
+    title: "Bu sorunlar tanıdık geliyorsa, çözüm daha iyi bir sistemde.",
     description:
-      "Bunlar küçük idari aksaklıklar değil. Her biri zaman, müşteri veya gelir kaybettiren yapısal sorunlar.",
+      "Dağınık süreçler yalnızca zaman kaybettirmez; müşteri deneyimini, ekip verimliliğini ve gelirinizi de doğrudan etkiler.",
     issues: [
       {
-        title: "Mesaj geliyor ama cevap verecek kimse yok",
+        title: "Yanıtsız kalan her mesaj, kaçırılan bir randevu olabilir",
         description:
-          "Gece ve yoğun saatlerde gelen randevu talepleri bekliyor. Siz mesajı gördüğünüzde müşteri çoğu zaman başka bir salondan randevu almış oluyor.",
+          "Mesai dışında veya yoğun saatlerde gelen talepler beklediğinde müşteriler başka bir işletmeye yönelebilir. Hızlı yanıt, randevuya dönüşme olasılığını artırır.",
       },
       {
-        title: "Aynı randevunun bilgisi üç farklı yerde",
+        title: "Dağınık bilgiler, hataya ve zaman kaybına yol açar",
         description:
-          "Saat defterde, müşteri notu DM'de, ödeme başka bir listede kalıyor. Bilgiler uyuşmadığında zaman aramakla geçiyor ve çakışmalar başlıyor.",
+          "Randevu saati, müşteri notu ve ödeme bilgisi farklı yerlerde tutulduğunda kayıtlar kolayca uyuşmaz. Sonuç: gereksiz aramalar, çakışmalar ve aksayan iş akışı.",
       },
       {
-        title: "Gelmeyen müşteri, koltuk boş kaldığında fark ediliyor",
+        title: "Geç fark edilen iptaller doğrudan gelir kaybıdır",
         description:
-          "İptal haberi çok geç geldiğinde o saati yeniden doldurmak mümkün olmuyor. Her boş koltuk, geri alınamayan doğrudan gelir kaybına dönüşüyor.",
+          "İptal veya gelmeme durumu son anda fark edildiğinde boşalan saati yeniden doldurmak zorlaşır. Otomatik hatırlatmalar bu riski azaltır.",
       },
       {
-        title: "Ay sonu rakamları hafızaya ve hesap makinesine bağlı",
+        title: "Finansal tablo ay sonunda sürpriz olmamalı",
         description:
-          "Personel primi, kasa ve giderler farklı kayıtlardan yeniden çıkarılıyor. Saatler süren hesap sonunda bile gerçek kazancınızdan emin olmak zorlaşıyor.",
+          "Prim, gelir ve giderler farklı kayıtlarda tutulduğunda gerçek kârlılığı görmek güçleşir. Güncel ve güvenilir raporlar, daha sağlıklı karar almanızı sağlar.",
       },
     ] satisfies Issue[],
-    footer: "Kurulumu biz yapıyoruz, mevcut randevularınızı taşıyoruz.",
+    footer: "Kurulumu birlikte tamamlıyor, mevcut randevularınızı güvenle aktarıyoruz.",
     cta: "Ücretsiz başlayın",
     ctaUrl: "https://dashboard.veloraappy.com/sign-up",
   },

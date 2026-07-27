@@ -48,19 +48,19 @@ const features: Feature[] = [
     icon: Headset,
     title: "7/24 destek",
     description:
-      "7/24 aktif desteğimiz ile yaşadığınız tüm sorunlara hızlıca çözüm üretiyoruz.",
+      "Destek ekibimiz, karşılaştığınız sorunları hızla çözmek için 7/24 hizmetinizde.",
   },
   {
     icon: Clock3,
-    title: "Hızlı çözüm akışı",
+    title: "Önceliğinize göre hızlı dönüş",
     description:
-      "Önceliğinizi belirtin, size en uygun kanaldan hızlıca geri dönüş yapalım.",
+      "Talebinizin önceliğini belirtin; size en uygun kanaldan en kısa sürede dönüş yapalım.",
   },
   {
     icon: WhatsAppIcon,
     title: "WhatsApp destek hattı",
     description:
-      "WhatsApp üzerinden bizimle iletişime geçin, en kısa şekilde sorununuzu çözelim.",
+      "WhatsApp üzerinden bize ulaşın; destek ekibimiz ihtiyacınız olan çözüm için size yardımcı olsun.",
     href: whatsappUrl,
     ctaLabel: whatsappNumber,
     cardClassName:
@@ -102,8 +102,8 @@ const englishFeatures: Feature[] = [
 
 const topics = [
   "Hesap ve giriş",
-  "Ödeme / faturalandırma",
-  "Rezervasyon desteği",
+  "Ödeme ve faturalandırma",
+  "Randevu desteği",
   "Teknik sorun",
   "Özellik talebi",
   "Diğer",
@@ -177,12 +177,12 @@ const ContactPage = ({ locale = "tr" }: { locale?: "tr" | "en" }) => {
       }
     : {
         title: "Destek ekibimizle iletişime geçin",
-        description: "Sorularınız veya yaşadığınız sorunlar için bilgilerinizi bırakın, size en kısa sürede dönüş yapalım.",
+        description: "Sorunuzu veya destek talebinizi paylaşın; ekibimiz en kısa sürede sizinle iletişime geçsin.",
         name: "Adınız",
         namePlaceholder: "Adınızı girin",
         email: "E-posta",
-        company: "Şirket / Salon adı",
-        companyPlaceholder: "Firma adınız",
+        company: "İşletme / salon adı",
+        companyPlaceholder: "İşletmenizin adını girin",
         topic: "Destek konusu",
         topicPlaceholder: "Bir seçenek seçin",
         priority: "Talep önceliği",

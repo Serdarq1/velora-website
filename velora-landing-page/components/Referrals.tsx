@@ -14,8 +14,8 @@ interface ReferralsProps {
 }
 
 const Referrals = ({
-  title = "Referanslar",
-  subtitle = "Memnuniyetle bizi seçen işletmeler",
+  title = "Velora'yı tercih eden işletmeler",
+  subtitle = "Güzellik sektörünün profesyonelleri operasyonlarını Velora ile yönetiyor.",
   logos = [
     {
       name: "Shining Brows",

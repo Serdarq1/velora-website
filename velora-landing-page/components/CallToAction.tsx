@@ -17,9 +17,9 @@ interface CallToActionProps {
 }
 
 const CallToAction = ({
-  title = "Ne bekliyorsunuz?",
-  subtitle = "Salonunuza özel destek alın ve bugün büyümeye başlayın.",
-  buttonText = "Hemen başlayın",
+  title = "Salonunuzu daha verimli yönetmeye bugün başlayın.",
+  subtitle = "Velora ile operasyonunuzu sadeleştirin, ekibinizin verimliliğini ve müşteri deneyimini güçlendirin.",
+  buttonText = "Ücretsiz başlayın",
   buttonHref = appSignUpURL,
   className,
   locale = "tr",
