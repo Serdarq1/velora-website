@@ -23,7 +23,7 @@ const SUPPORT_CARDS = [
     title: "Bizimle iletişime geçin",
     description: "E-posta ile ekibimize ulaşın, 7/24 yanınızdayız.",
     cta: "İletişime geç",
-    href: "mailto:iletisim@veloraappy.com",
+    href: "mailto:hello@veloraappy.com",
   },
 ];
 
@@ -32,7 +32,7 @@ const HelpCenter = ({ className, locale = "tr" }: HelpCenterProps) => {
   const supportCards = isEnglish
     ? [
         { title: "Help center", description: "Find answers to frequently asked questions.", cta: "Visit the help center", href: "#faq" },
-        { title: "Contact us", description: "Email our team — we're here for you around the clock.", cta: "Get in touch", href: "mailto:iletisim@veloraappy.com" },
+        { title: "Contact us", description: "Email our team — we're here for you around the clock.", cta: "Get in touch", href: "mailto:hello@veloraappy.com" },
       ]
     : SUPPORT_CARDS;
   return (

@@ -1,82 +1,159 @@
+import Image from "next/image";
+
 import { cn } from "@/lib/utils";
-import Image from 'next/image';
+import { Reveal } from "@/components/Reveal";
 
 interface ProductLayoutProps {
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
   className?: string;
   locale?: "tr" | "en";
 }
 
-const ProductLayout = ({
-  title = "Salon operasyonlarınızı tek ekranda yönetin",
-  description = "Randevudan stok takibine, personel performansından ciroya kadar tüm salon süreçlerinizi tek panelde toplayın. Mobil ve webden aynı deneyimle yönetin.",
-  className,
-  locale = "tr",
-}: ProductLayoutProps) => {
-  const isEnglish = locale === "en";
+type Cell = {
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+  /** Landscape screenshots can span two columns or a complete grid row. */
+  span?: string;
+  mobile?: boolean;
+};
+
+const copy = {
+  tr: {
+    title: "Tüm ihtiyaçlarınız için tek bir uygulama.",
+    description:
+      "Randevudan kasaya, personelden stoğa kadar salonunuzu çalıştıran her parça aynı yerde.",
+    cells: [
+      {
+        title: "Randevu takvimi",
+        description:
+          "Gün, hafta ve personel görünümleri. Boş saatleri görün, sürükleyip bırakarak düzenleyin.",
+        image: "/calendar.png",
+        alt: "Velora takvim ekranı",
+        span: "lg:col-span-2",
+      },
+      {
+        title: "Mobilden yönetim",
+        description: "Salonda değilken bile takviminiz cebinizde.",
+        image: "/calendar_mobile.png",
+        alt: "Velora mobil takvim",
+        mobile: true,
+      },
+      {
+        title: "Kasa ve ciro",
+        description:
+          "Günlük gelir-gider, hizmet ve personel bazlı ciro, otomatik komisyon hesabı.",
+        image: "/gross_income.png",
+        alt: "Velora kasa ekranı",
+        span: "lg:col-span-3",
+      },
+      {
+        title: "Ürün ve stok",
+        description: "Giriş-çıkış takibi ve kritik stok uyarıları.",
+        image: "/products.png",
+        alt: "Velora ürünler ekranı",
+        span: "lg:col-span-2",
+      },
+      {
+        title: "Mobil ürün yönetimi",
+        description: "Ürün detaylarını ve stok bilgilerini mobil cihazınızdan yönetin.",
+        image: "/product_detail_mobile.png",
+        alt: "Velora mobil ürün detayı ekranı",
+        mobile: true,
+      },
+    ] satisfies Cell[],
+  },
+  en: {
+    title: "One app for everything your salon needs.",
+    description:
+      "From bookings to the register, team to stock — every moving part in the same place.",
+    cells: [
+      {
+        title: "Appointment calendar",
+        description:
+          "Day, week and team views. Spot the gaps and rearrange with a drag and drop.",
+        image: "/calendar_english.png",
+        alt: "Velora calendar screen",
+        span: "lg:col-span-2",
+      },
+      {
+        title: "Manage from mobile",
+        description: "Your calendar stays in your pocket when you're away from the salon.",
+        image: "/calendar_mobile_english.png",
+        alt: "Velora mobile calendar",
+        mobile: true,
+      },
+      {
+        title: "Register and revenue",
+        description:
+          "Daily income and expenses, revenue by service and stylist, automatic commission.",
+        image: "/sales_payments_english.png",
+        alt: "Velora register screen",
+        span: "lg:col-span-3",
+      },
+      {
+        title: "Products and stock",
+        description: "Track stock in and out, with alerts before you run low.",
+        image: "/products_english.png",
+        alt: "Velora products screen",
+        span: "lg:col-span-2",
+      },
+      {
+        title: "Mobile product management",
+        description: "Manage product details and stock information from your phone.",
+        image: "/product_detail_mobile_english.png",
+        alt: "Velora mobile product details screen",
+        mobile: true,
+      },
+    ] satisfies Cell[],
+  },
+};
+
+const ProductLayout = ({ title, description, className, locale = "tr" }: ProductLayoutProps) => {
+  const t = locale === "en" ? copy.en : copy.tr;
+
   return (
-    <section className={cn("py-20 sm:py-24 lg:py-32", className)}>
-      <div className="container">
-        <div className="mb-16 flex flex-col items-center gap-5 sm:mb-20 lg:mb-24">
-          <h1 className="text-center text-3xl font-semibold leading-tight sm:text-4xl lg:max-w-3xl lg:text-5xl">
-            {title}
-          </h1>
-          <p className="text-center text-base font-medium text-muted-foreground sm:text-lg md:max-w-4xl lg:text-xl">
-            {description}
-          </p>
-        </div>
-        <div className="relative flex justify-center">
-          <div className="-muted2 relative flex w-full flex-col">
-            <div className="relative flex flex-col lg:flex-row">
-              <div className="-muted2 flex flex-col justify-between p-6 sm:p-8 lg:w-3/5 lg:p-10">
-                <h2 className="text-xl font-semibold">{isEnglish ? "Appointment management" : "Randevu yönetimi"}</h2>
-                <p className="text-muted-foreground">{isEnglish ? "Reduce cancellations with a live calendar, fast appointment creation, and automated confirmations." : "Anlık takvim durumu, hızlı randevu ekleme ve otomatik onay mesajlarıyla iptal oranını azaltın."}</p>
-                <Image
-                  src={isEnglish ? "/calendar_english.png" : "/calendar.png"}
-                  alt={isEnglish ? "Salon appointment screen" : "Salon randevu ekranı"}
-                  width={720}
-                  height={540}
-                  className="mt-6 h-auto w-full rounded-lg border border-black/5 object-cover shadow-sm"
-                />
+    <section className={cn("bg-slate-50 py-20 sm:py-24 lg:py-28", className)}>
+      <div className="container max-w-6xl">
+        <Reveal className="mx-auto mb-12 max-w-3xl text-center sm:mb-16 lg:mb-12">
+          <h2 className="text-pretty text-3xl font-bold text-slate-950 sm:text-4xl lg:text-[2.6rem] lg:leading-[1.12]">
+            {title ?? t.title}
+          </h2>
+          <p className="mt-4 text-base text-slate-600 sm:text-lg">{description ?? t.description}</p>
+        </Reveal>
+
+        {/* Reveal is the grid item, so each cell's column span lives on it, not on the article. */}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {t.cells.map((cell, index) => (
+            <Reveal key={cell.title} delay={index * 70} className={cn("h-full", cell.span)}>
+              <article className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-slate-300">
+                <div className="p-6 sm:p-7">
+                <h3 className="text-lg font-semibold text-slate-950">{cell.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{cell.description}</p>
               </div>
-              <div className="flex flex-col justify-between p-6 sm:p-8 lg:w-2/5 lg:p-10">
-                <h2 className="text-xl font-semibold">{isEnglish ? "Mobile view" : "Mobil görünüm"}</h2>
-                <p className="text-muted-foreground">{isEnglish ? "Stay on top of your salon from your phone and respond to clients in seconds." : "Salonunuzu telefondan takip edin; boş slot önerileriyle müşteriye saniyeler içinde dönüş yapın."}</p>
-                <Image
-                  src={isEnglish ? "/calendar_mobile_english.png" : "/calendar_mobile.png"}
-                  alt={isEnglish ? "Velora mobile appointment screen" : "Velora mobil randevu ekranı"}
-                  width={480}
-                  height={640}
-                  className="mt-6 h-auto w-32 self-center rounded-lg border border-black/5 object-contain shadow-sm sm:w-40 lg:w-44 lg:self-start"
-                />
+
+              <div className="mt-auto px-6 sm:px-7">
+                <div
+                  className={cn(
+                    "overflow-hidden rounded-t-lg border border-b-0 border-slate-200 bg-white",
+                    cell.mobile && "mx-auto w-40 sm:w-44 lg:w-48",
+                  )}
+                >
+                  <Image
+                    src={cell.image}
+                    alt={cell.alt}
+                    width={1440}
+                    height={900}
+                    className="h-auto w-full"
+                    sizes="(min-width: 1024px) 640px, (min-width: 640px) 45vw, 90vw"
+                  />
+                </div>
               </div>
-            </div>
-            <div className="-muted2 relative flex flex-col -t -solid lg:flex-row">
-              <div className="-muted2 flex flex-col gap-3 p-6 sm:p-8 lg:w-1/2 lg:p-10">
-                <h2 className="text-xl font-semibold">{isEnglish ? "Inventory" : "Envanter"}</h2>
-                <p className="text-muted-foreground">{isEnglish ? "Track product stock coming in and going out with ease." : "Ürün giriş-çıkışlarını takip edin kolaylıkla takip edin."}</p>
-                <Image
-                  src={isEnglish ? "/products_english.png" : "/products.png"}
-                  alt={isEnglish ? "Velora products screen" : "Velora ürünler ekranı"}
-                  width={600}
-                  height={800}
-                  className="mt-2 h-auto w-full rounded-lg border border-black/5 object-contain shadow-sm"
-                />
-              </div>
-              <div className="flex flex-col justify-between p-6 sm:p-8 lg:w-1/2 lg:p-10">
-                <h2 className="text-xl font-semibold">{isEnglish ? "Revenue and commissions" : "Ciro ve komisyon"}</h2>
-                <p className="text-muted-foreground">{isEnglish ? "See revenue by location, service, and team member, and calculate commissions automatically." : "Şube, hizmet ve personel bazlı gelirleri anlık görün; komisyonları otomatik hesaplayın."}</p>
-                <Image
-                  src={isEnglish ? "/sales_payments_english.png" : "/gross_income.png"}
-                  alt={isEnglish ? "Velora cash register screen" : "Velora Kasa Ekranı"}
-                  width={900}
-                  height={580}
-                  className="mt-6 h-auto w-full rounded-lg border border-black/5 object-cover shadow-sm"
-                />
-              </div>
-            </div>
-          </div>
+            </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

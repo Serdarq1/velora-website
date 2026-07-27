@@ -46,7 +46,7 @@ const Footer = ({
   const isEnglish = locale === "en";
   const localizedTagline = isEnglish ? "Manage your entire salon easily from one dashboard." : tagline;
   const localizedMenuItems = isEnglish
-    ? [{ title: "Support", links: [{ text: "FAQ", url: "/en/#faq" }, { text: "Contact our team", url: "mailto:iletisim@veloraappy.com" }] }]
+    ? [{ title: "Support", links: [{ text: "FAQ", url: "/en/#faq" }, { text: "Contact our team", url: "mailto:hello@veloraappy.com" }] }]
     : menuItems;
   const localizedCopyright = isEnglish ? "© 2026 Velora. All rights reserved." : copyright;
   const localizedBottomLinks = isEnglish
@@ -94,7 +94,7 @@ const Footer = ({
               <h3 className="text-base font-semibold text-white">{isEnglish ? "Contact" : "İletişim"}</h3>
               <ul className="space-y-3 text-sm text-white/70">
                 <li className="font-medium transition hover:text-white">
-                  <a href="mailto:iletisim@veloraappy.com">iletisim@veloraappy.com</a>
+                  <a href="mailto:hello@veloraappy.com">hello@veloraappy.com</a>
                 </li>
                 <li className="font-medium transition hover:text-white">
                   <a href="tel:+908508401762">+90 850 840 17 62</a>

@@ -73,6 +73,33 @@ const features: Feature[] = [
   },
 ];
 
+const englishFeatures: Feature[] = [
+  {
+    icon: Headset,
+    title: "24/7 support",
+    description: "Our support team is available around the clock to help resolve any issue quickly.",
+  },
+  {
+    icon: Clock3,
+    title: "Fast resolution",
+    description: "Tell us your priority and we will respond through the most suitable channel.",
+  },
+  {
+    icon: WhatsAppIcon,
+    title: "WhatsApp support",
+    description: "Message us on WhatsApp and we will help you as quickly as possible.",
+    href: whatsappUrl,
+    ctaLabel: whatsappNumber,
+    cardClassName:
+      "border-emerald-200 bg-[linear-gradient(135deg,rgba(16,185,129,0.16),rgba(255,255,255,0.96))] hover:border-emerald-400 hover:shadow-[0_20px_65px_-38px_rgba(16,185,129,0.7)]",
+    iconWrapClassName: "text-emerald-700",
+    iconClassName: "h-5 w-5",
+    titleClassName: "text-emerald-950",
+    descriptionClassName: "text-emerald-900/80",
+    ctaClassName: "text-emerald-700 hover:text-emerald-800",
+  },
+];
+
 const topics = [
   "Hesap ve giriş",
   "Ödeme / faturalandırma",
@@ -87,6 +114,22 @@ const priorities = [
   "Yüksek (iş akışı etkileniyor)",
   "Orta (bilgi / öneri)",
   "Düşük (genel soru)",
+];
+
+const englishTopics = [
+  "Account and sign-in",
+  "Payments and billing",
+  "Booking support",
+  "Technical issue",
+  "Feature request",
+  "Other",
+];
+
+const englishPriorities = [
+  "Urgent (system unavailable)",
+  "High (workflow affected)",
+  "Medium (information or advice)",
+  "Low (general question)",
 ];
 
 type FormState = {
@@ -107,7 +150,50 @@ const initialFormState: FormState = {
   message: "",
 };
 
-const ContactPage = () => {
+const ContactPage = ({ locale = "tr" }: { locale?: "tr" | "en" }) => {
+  const isEnglish = locale === "en";
+  const localizedFeatures = isEnglish ? englishFeatures : features;
+  const localizedTopics = isEnglish ? englishTopics : topics;
+  const localizedPriorities = isEnglish ? englishPriorities : priorities;
+  const copy = isEnglish
+    ? {
+        title: "Contact our support team",
+        description: "Share your question or issue and we will get back to you as soon as possible.",
+        name: "Your name",
+        namePlaceholder: "Enter your name",
+        email: "Email",
+        company: "Company / salon name",
+        companyPlaceholder: "Enter your business name",
+        topic: "Support topic",
+        topicPlaceholder: "Choose an option",
+        priority: "Request priority",
+        priorityPlaceholder: "Choose a priority",
+        message: "Your message",
+        messagePlaceholder: "Briefly describe what you need help with.",
+        submit: "Send support request",
+        submitting: "Sending...",
+        success: "We received your request and will get back to you shortly.",
+        error: "Your message could not be sent. Please try again.",
+      }
+    : {
+        title: "Destek ekibimizle iletişime geçin",
+        description: "Sorularınız veya yaşadığınız sorunlar için bilgilerinizi bırakın, size en kısa sürede dönüş yapalım.",
+        name: "Adınız",
+        namePlaceholder: "Adınızı girin",
+        email: "E-posta",
+        company: "Şirket / Salon adı",
+        companyPlaceholder: "Firma adınız",
+        topic: "Destek konusu",
+        topicPlaceholder: "Bir seçenek seçin",
+        priority: "Talep önceliği",
+        priorityPlaceholder: "Önceliğinizi seçin",
+        message: "Mesajınız",
+        messagePlaceholder: "İhtiyacınızı veya yaşadığınız sorunu kısaca paylaşın.",
+        submit: "Destek talebi gönder",
+        submitting: "Gönderiliyor...",
+        success: "Talebiniz alındı. En kısa sürede size dönüş yapacağız.",
+        error: "Mesaj gönderilemedi. Lütfen tekrar deneyin.",
+      };
   const [form, setForm] = useState<FormState>(initialFormState);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitState, setSubmitState] = useState<{
@@ -132,13 +218,13 @@ const ContactPage = () => {
       const data = (await response.json()) as { message?: string };
 
       if (!response.ok) {
-        throw new Error(data.message || "Mesaj gönderilemedi.");
+        throw new Error(data.message || copy.error);
       }
 
       setSubmitState({
         type: "success",
         message:
-          data.message || "Talebiniz alındı. En kısa sürede size dönüş yapacağız.",
+          data.message || copy.success,
       });
       setForm(initialFormState);
     } catch (error) {
@@ -147,7 +233,7 @@ const ContactPage = () => {
         message:
           error instanceof Error
             ? error.message
-            : "Mesaj gönderilemedi. Lütfen tekrar deneyin.",
+            : copy.error,
       });
     } finally {
       setIsSubmitting(false);
@@ -168,16 +254,15 @@ const ContactPage = () => {
         <section className="mx-auto w-full max-w-2xl space-y-8 lg:mx-0 lg:max-w-xl">
           <div className="space-y-4">
             <p className="text-4xl font-bold tracking-tight sm:text-5xl">
-              Destek ekibimizle iletişime geçin
+              {copy.title}
             </p>
             <p className="text-lg text-muted-foreground">
-              Sorularınız veya yaşadığınız sorunlar için bilgilerinizi bırakın,
-              size en kısa sürede dönüş yapalım.
+              {copy.description}
             </p>
           </div>
 
           <div className="space-y-5">
-            {features.map((feature) => {
+            {localizedFeatures.map((feature) => {
               const content = (
                 <div
                   className={`flex gap-4 rounded-xl border border-gray-200 bg-white/80 p-3 shadow-[0_12px_50px_-40px_rgba(99,51,238,0.55)] transition hover:border-primary/30 hover:shadow-[0_16px_60px_-35px_rgba(99,51,238,0.6)] ${feature.cardClassName ?? ""}`}
@@ -234,11 +319,11 @@ const ContactPage = () => {
             <form className="space-y-4" onSubmit={handleSubmit}>
               <div className="space-y-1">
                 <label className="text-sm font-semibold text-foreground" htmlFor="name">
-                  Adınız
+                  {copy.name}
                 </label>
                 <Input
                   id="name"
-                  placeholder="Adınızı girin"
+                  placeholder={copy.namePlaceholder}
                   required
                   value={form.name}
                   onChange={(event) =>
@@ -248,7 +333,7 @@ const ContactPage = () => {
               </div>
               <div className="space-y-1">
                 <label className="text-sm font-semibold text-foreground" htmlFor="email">
-                  E-posta
+                  {copy.email}
                 </label>
                 <Input
                   id="email"
@@ -265,11 +350,11 @@ const ContactPage = () => {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1">
                   <label className="text-sm font-semibold text-foreground" htmlFor="company">
-                    Şirket / Salon adı
+                    {copy.company}
                   </label>
                   <Input
                     id="company"
-                    placeholder="Firma adınız"
+                    placeholder={copy.companyPlaceholder}
                     required
                     value={form.company}
                     onChange={(event) =>
@@ -282,7 +367,7 @@ const ContactPage = () => {
                 </div>
                 <div className="space-y-1">
                   <label className="text-sm font-semibold text-foreground">
-                    Destek konusu
+                    {copy.topic}
                   </label>
                   <Select
                     value={form.topic}
@@ -291,10 +376,10 @@ const ContactPage = () => {
                     }
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Bir seçenek seçin" />
+                      <SelectValue placeholder={copy.topicPlaceholder} />
                     </SelectTrigger>
                     <SelectContent>
-                      {topics.map((topic) => (
+                      {localizedTopics.map((topic) => (
                         <SelectItem key={topic} value={topic}>
                           {topic}
                         </SelectItem>
@@ -306,7 +391,7 @@ const ContactPage = () => {
 
               <div className="space-y-1">
                 <label className="text-sm font-semibold text-foreground">
-                  Talep önceliği
+                    {copy.priority}
                 </label>
                 <Select
                   value={form.priority}
@@ -315,10 +400,10 @@ const ContactPage = () => {
                   }
                 >
                   <SelectTrigger>
-                    <SelectValue placeholder="Önceliğinizi seçin" />
+                    <SelectValue placeholder={copy.priorityPlaceholder} />
                   </SelectTrigger>
                   <SelectContent>
-                    {priorities.map((priority) => (
+                    {localizedPriorities.map((priority) => (
                       <SelectItem key={priority} value={priority}>
                         {priority}
                       </SelectItem>
@@ -329,13 +414,13 @@ const ContactPage = () => {
 
               <div className="space-y-1">
                 <label className="text-sm font-semibold text-foreground" htmlFor="message">
-                  Mesajınız
+                  {copy.message}
                 </label>
                 <textarea
                   id="message"
                   required
                   rows={5}
-                  placeholder="İhtiyacınızı veya yaşadığınız sorunu kısaca paylaşın."
+                  placeholder={copy.messagePlaceholder}
                   className="border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 flex min-h-32 w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-none transition-[color,box-shadow] focus-visible:ring-[3px]"
                   value={form.message}
                   onChange={(event) =>
@@ -370,7 +455,7 @@ const ContactPage = () => {
                 }
                 className="mt-2 h-12 w-full cursor-pointer rounded-lg text-base font-semibold"
               >
-                {isSubmitting ? "Gönderiliyor..." : "Destek talebi gönder"}
+                {isSubmitting ? copy.submitting : copy.submit}
               </Button>
             </form>
           </CardContent>

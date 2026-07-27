@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
-const CONTACT_EMAIL = "iletisim@veloraappy.com";
+const CONTACT_EMAIL = process.env.CONTACT_EMAIL || "hello@veloraappy.com";
 
 type ContactPayload = {
   name?: string;
@@ -119,6 +119,7 @@ export async function POST(request: Request) {
     await transporter.sendMail({
       from: smtpConfig.from,
       to: email,
+      replyTo: CONTACT_EMAIL,
       subject: "Destek talebinizi aldik",
       text: [
         `Merhaba ${name},`,

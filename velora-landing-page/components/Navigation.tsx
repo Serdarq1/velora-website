@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight, Check, EllipsisVertical, Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -18,31 +19,109 @@ const appSignUpURL = "https://dashboard.veloraappy.com/sign-up"
 
 const trNavItems = [
   { href: "/about", label: "Hakkımızda" },
-  { href: "/pricing/", label: "Fiyatlandırma" },
+  { href: "/pricing", label: "Fiyatlandırma" },
   { href: "/faq", label: "Sıkça Sorulan Sorular" },
   { href: "/contact", label: "İletişim" },
 ];
 
 const enNavItems = [
-  { href: "/en/#features", label: "Features" },
-  { href: "/en/#pricing", label: "Pricing" },
-  { href: "/en/#faq", label: "FAQ" },
-  { href: "mailto:iletisim@veloraappy.com", label: "Contact" },
+  { href: "/en/about", label: "About" },
+  { href: "/en/pricing", label: "Pricing" },
+  { href: "/en/faq", label: "FAQ" },
+  { href: "/en/contact", label: "Contact" },
 ];
 
 interface NavigationProps {
   locale?: "tr" | "en";
 }
 
+interface LanguageDropdownProps {
+  isEnglish: boolean;
+  onNavigate?: () => void;
+  openUpward?: boolean;
+}
+
+const LanguageDropdown = ({ isEnglish, onNavigate, openUpward = false }: LanguageDropdownProps) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const options = [
+    { href: "/", hrefLang: "tr", label: "Türkçe", isActive: !isEnglish },
+    { href: "/en", hrefLang: "en", label: "English", isActive: isEnglish },
+  ];
+
+  useEffect(() => {
+    const closeMenu = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+
+    document.addEventListener("mousedown", closeMenu);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("mousedown", closeMenu);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, []);
+
+  return (
+    <div ref={menuRef} className="relative shrink-0">
+      <button
+        type="button"
+        onClick={() => setIsOpen((open) => !open)}
+        aria-label={isEnglish ? "Choose language" : "Dil seçin"}
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
+        className="inline-flex h-12 w-12 cursor-pointer items-center justify-center  bg-white/70 text-slate-700 transition hover:border-slate-300 hover:bg-white hover:text-slate-950"
+      >
+        <EllipsisVertical className="size-5" />
+      </button>
+
+      <div
+        role="menu"
+        className={`absolute right-0 z-50 w-40 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl transition duration-150 ${
+          openUpward ? "bottom-full mb-2 origin-bottom-right" : "top-full mt-2 origin-top-right"
+        } ${
+          isOpen
+            ? "pointer-events-auto scale-100 opacity-100"
+            : "pointer-events-none scale-95 opacity-0"
+        }`}
+      >
+        {options.map((option) => (
+          <Link
+            key={option.hrefLang}
+            href={option.href}
+            hrefLang={option.hrefLang}
+            role="menuitem"
+            onClick={() => {
+              setIsOpen(false);
+              onNavigate?.();
+            }}
+            className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition hover:bg-slate-100 ${
+              option.isActive ? "text-slate-950" : "text-slate-600"
+            }`}
+          >
+            {option.label}
+            {option.isActive ? <Check className="size-4" aria-hidden="true" /> : null}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const Navigation = ({ locale = "tr" }: NavigationProps) => {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
   const isEnglish = locale === "en";
   const navItems = isEnglish ? enNavItems : trNavItems;
   const homeUrl = isEnglish ? "/en" : "/";
-  const languageUrl = isEnglish ? "/" : "/en";
   const copy = isEnglish
-    ? { signIn: "Sign in", signUp: "Get started", openMenu: "Open menu", closeMenu: "Close menu", language: "Türkçe" }
-    : { signIn: "Giriş Yap", signUp: "Kayıt Ol", openMenu: "Menüyü aç", closeMenu: "Menüyü kapat", language: "English" };
+    ? { signIn: "Sign in", signUp: "Get started", openMenu: "Open menu", closeMenu: "Close menu" }
+    : { signIn: "Giriş Yap", signUp: "Kayıt Ol", openMenu: "Menüyü aç", closeMenu: "Menüyü kapat" };
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -68,36 +147,45 @@ const Navigation = ({ locale = "tr" }: NavigationProps) => {
         </div>
 
         <NavigationMenu className="w-auto flex-none justify-self-center">
-          <NavigationMenuList className="flex w-auto flex-wrap items-center justify-center gap-2">
-            {navItems.map((item) => (
-              <NavigationMenuItem key={item.href}>
-                <NavigationMenuLink
-                  className="cursor-pointer rounded-md px-4 py-2 text-center text-sm font-medium transition hover:bg-accent hover:text-accent-foreground"
-                  href={item.href}
-                >
-                  {item.label}
-                </NavigationMenuLink>
-              </NavigationMenuItem>
-            ))}
+          {/* Deliberately unstyled container: only the active item carries a pill, as in the
+              reference. A bordered wrapper made the whole bar read as a heavy component. */}
+          <NavigationMenuList className="flex w-auto items-center justify-center gap-1">
+            {navItems.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <NavigationMenuItem key={item.href}>
+                  <NavigationMenuLink
+                    className={`cursor-pointer rounded-xl px-4 py-2.5 text-center text-[0.95rem] font-medium transition ${
+                      isActive
+                        ? "bg-black/[0.055] text-slate-950"
+                        : "text-slate-700 hover:bg-black/[0.035] hover:text-slate-950"
+                    }`}
+                    href={item.href}
+                  >
+                    {item.label}
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              );
+            })}
           </NavigationMenuList>
         </NavigationMenu>
 
-        <div className="flex items-center gap-2 justify-self-end">
-          <Link href={languageUrl} hrefLang={isEnglish ? "tr" : "en"}>
-            <Button variant="ghost" size="sm" className="cursor-pointer">
-              {copy.language}
-            </Button>
-          </Link>
-          <Link href={appSignInUrl}>
-            <Button variant="ghost" size="sm" className="cursor-pointer">
-              {copy.signIn}
-            </Button>
+        <div className="flex items-center gap-3 justify-self-end">
+          <Link
+            href={appSignInUrl}
+            className="text-[0.95rem] font-medium text-slate-700 transition hover:text-slate-950"
+          >
+            {copy.signIn}
           </Link>
           <Link href={appSignUpURL}>
-            <Button size="sm" className="cursor-pointer">
+            <Button
+              className="group h-12 cursor-pointer gap-1.5 rounded-xl bg-slate-950 px-6 text-[0.95rem] font-semibold text-white transition hover:bg-slate-800"
+            >
               {copy.signUp}
+              <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Button>
           </Link>
+          <LanguageDropdown isEnglish={isEnglish} />
         </div>
       </div>
 
@@ -199,19 +287,17 @@ const Navigation = ({ locale = "tr" }: NavigationProps) => {
             }`}
             style={{ transitionDelay: isOpen ? "320ms" : "0ms" }}
           >
-            <Link href={languageUrl} onClick={() => setIsOpen(false)} className="block">
-              <Button variant="outline" size="lg" className="h-12 w-full rounded-full text-base font-semibold text-slate-900 shadow-none">
-                {copy.language}
-              </Button>
-            </Link>
-            <Link href={appSignUpURL} onClick={() => setIsOpen(false)} className="block">
-              <Button
-                size="lg"
-                className="h-12 w-full rounded-full text-base font-semibold shadow-none"
-              >
-                {copy.signUp}
-              </Button>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link href={appSignUpURL} onClick={() => setIsOpen(false)} className="block flex-1">
+                <Button
+                  size="lg"
+                  className="h-12 w-full rounded-xl text-base font-semibold shadow-none"
+                >
+                  {copy.signUp}
+                </Button>
+              </Link>
+              <LanguageDropdown isEnglish={isEnglish} onNavigate={() => setIsOpen(false)} openUpward />
+            </div>
             <Link href={appSignInUrl} onClick={() => setIsOpen(false)} className="block">
               <Button
                 variant="ghost"

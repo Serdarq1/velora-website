@@ -1,11 +1,18 @@
 import Image from 'next/image'
 import React from 'react'
+import { cn } from '@/lib/utils'
 
-export const AppStore = ({ locale = "tr" }: { locale?: "tr" | "en" }) => {
+export const AppStore = ({
+  locale = "tr",
+  className,
+}: {
+  locale?: "tr" | "en";
+  className?: string;
+}) => {
   const isEnglish = locale === "en";
 
   return (
-    <div className="mt-16 flex w-full flex-wrap items-center justify-center gap-3">
+    <div className={cn("mt-16 flex w-full flex-wrap items-center justify-center gap-3", className)}>
         {/* Both badges are 6000×6000 squares but the Apple pill has more internal padding,
             so it renders ~20% larger to match the Google Play pill's on-screen size. */}
         <a href="https://apps.apple.com/tr/app/velora/id6762641928" target="_blank" rel="noreferrer">

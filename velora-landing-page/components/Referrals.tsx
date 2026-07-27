@@ -19,27 +19,37 @@ const Referrals = ({
   logos = [
     {
       name: "Shining Brows",
-      logo: "subscriber_logos/shiningbrows.jpg",
+      logo: "/subscriber_logos/shiningbrows.jpg",
       className: "h-20 w-auto",
     },
     {
       name: "Ceren Ayhan Beauty",
-      logo: "subscriber_logos/cerenayhanbeauty.jpg",
+      logo: "/subscriber_logos/cerenayhanbeauty.jpg",
       className: "h-20 w-auto",
     },
     {
       name: "Eylül Güzellik",
-      logo: "subscriber_logos/eylulguzellik.jpg",
+      logo: "/subscriber_logos/eylulguzellik.jpg",
       className: "h-20 w-auto",
     },
     {
       name: "Gamze Güven Nail Studio",
-      logo: "subscriber_logos/gg.jpg",
+      logo: "/subscriber_logos/gg.jpg",
+      className: "h-20 w-auto",
+    },
+    {
+      name: "Murat Eğinlioğlu Hair Artist",
+      logo: "/subscriber_logos/murat-eginlioglu.png",
+      className: "h-20 w-auto",
+    },
+    {
+      name: "MOJO Nail & Beauty",
+      logo: "/subscriber_logos/mojo-nail-beauty.png",
       className: "h-20 w-auto",
     },
     {
       name: "Reci",
-      logo: "subscriber_logos/Reci.jpg",
+      logo: "/subscriber_logos/Reci.jpg",
       className: "h-20 w-auto",
     },
   ],

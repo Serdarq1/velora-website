@@ -3,17 +3,57 @@ import React from "react";
 import { cn } from "@/lib/utils";
 
 import { Button } from "@/components/ui/button";
-import Image from "next/image";
 
 import Navigation from "@/components/Navigation";
-import Link from "next/link";
-import { AppStore } from "./AppStore";
+import { HeroShowcase } from "@/components/HeroShowcase";
 
-const appSignUpURL = "https://dashboard.veloraappy.com/sign-up"
+const appSignUpURL = "https://dashboard.veloraappy.com/sign-up";
 
+const copy = {
+  tr: {
+    heading: (
+      <>
+        Randevu, personel ve kasa.
+        <br />
+        <span className="text-violet-600">Velora halleder.</span>
+      </>
+    ),
+    bullets: [
+      "Online randevu sayfası",
+      "WhatsApp hatırlatmaları",
+      "Otomatik komisyon",
+      "7/24 yapay zekâ resepsiyonist",
+    ],
+    description:
+      "Salonunuzun idari işini Velora üstlenir: randevular, hatırlatmalar, stok ve ciro takibi kendi kendine yürür. Gününüz evrak işine değil müşterilerinize kalır.",
+    primary: "Ücretsiz başlayın",
+    secondary: "Fiyatları görün",
+    screenshotAlt: "Velora salon yönetim paneli",
+  },
+  en: {
+    heading: (
+      <>
+        Bookings, team, and admin.
+        <br />
+        <span className="text-violet-600">Handled.</span>
+      </>
+    ),
+    bullets: [
+      "Online booking page",
+      "WhatsApp reminders",
+      "Automatic commissions",
+      "24/7 AI receptionist",
+    ],
+    description:
+      "Velora takes on the admin behind your salon — bookings, reminders, stock and revenue all run themselves. Your day goes to your clients, not your paperwork.",
+    primary: "Start for free",
+    secondary: "See pricing",
+    screenshotAlt: "Velora salon management dashboard",
+  },
+} as const;
 
 interface Hero {
-  heading?: string;
+  heading?: React.ReactNode;
   description?: string;
   button?: {
     text: string;
@@ -25,55 +65,88 @@ interface Hero {
 }
 
 const Hero = ({
-  heading = "Güzellik salonları için yeni nesil yönetim uygulaması.",
-  description = "A'dan Z'ye salon yönetiminiz için gerekli her özelliği içeren yeni nesil yönetim uygulaması ile tüm belgelerinizi tek yerde toplayın, zamandan kazanın ve cironuzu arttırın.  ",
-  button = {
-    text: "Detayları Gör",
-    url: appSignUpURL,
-  },
+  heading,
+  description,
+  button,
   className,
   locale = "tr",
 }: Hero) => {
   const isEnglish = locale === "en";
+  const t = isEnglish ? copy.en : copy.tr;
+  const pricingHref = isEnglish ? "/en/pricing" : "/pricing";
+
   return (
-    <div>
+    <div className="relative bg-white">
       <div className="px-4 pt-4 sm:px-6 sm:pt-5">
         <Navigation locale={locale} />
       </div>
-      <div
-        className="pointer-events-none absolute inset-0 h-full w-full [background:radial-gradient(125%_125%_at_50%_10%,#fff_40%,#63e_100%)]"
-        aria-hidden="true"
-      />
 
-      <section className={cn("relative z-10 pb-20 pt-14 sm:pb-24 sm:pt-20 lg:pt-28", className)}>
-        <div className="container text-center">
-          <div className="mx-auto flex max-w-5xl flex-col gap-5 sm:gap-6">
-            <h1 className="text-3xl font-semibold leading-tight sm:text-4xl lg:text-6xl">{heading}</h1>
-            <p className="mx-auto max-w-3xl text-pretty text-sm text-muted-foreground sm:text-base lg:text-lg">
-              {description}
+      <section
+        className={cn("relative pb-14 pt-8 sm:pb-16 sm:pt-12", className)}
+      >
+        <div className="container">
+          <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
+            <h1
+              className="velora-rise text-[2.4rem] font-bold leading-[1.05] text-slate-950 sm:text-[3.4rem] lg:text-[4rem]"
+              style={{ animationDelay: "80ms" }}
+            >
+              {heading ?? t.heading}
+            </h1>
+
+            <p
+              className="velora-rise max-w-2xl text-pretty text-base leading-relaxed text-slate-600 sm:text-lg"
+              style={{ animationDelay: "220ms" }}
+            >
+              {description ?? t.description}
             </p>
+
+            <ul
+              className="velora-rise flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-600"
+              style={{ animationDelay: "340ms" }}
+            >
+              {t.bullets.map((bullet) => (
+                <li key={bullet} className="flex items-center gap-2">
+                  <span
+                    className="size-1.5 rounded-full bg-zinc-800"
+                    aria-hidden="true"
+                  />
+                  {bullet}
+                </li>
+              ))}
+            </ul>
+
+            <div
+              className="velora-rise mt-3 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row"
+              style={{ animationDelay: "440ms" }}
+            >
+              <Button
+                asChild
+                className="h-12 w-full rounded-lg bg-violet-600 px-7 text-base font-semibold text-white transition hover:bg-violet-700 sm:w-auto"
+              >
+                <a href={button?.url ?? appSignUpURL}>
+                  {button?.text ?? t.primary}
+                </a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="h-12 w-full rounded-lg border-slate-300 bg-white px-7 text-base font-semibold text-slate-900 transition hover:bg-slate-50 sm:w-auto"
+              >
+                <a href={pricingHref}>{t.secondary}</a>
+              </Button>
+            </div>
           </div>
-          <Button asChild size="lg" className="mt-8 w-full max-w-xs sm:mt-10 sm:w-auto">
-            <a href={button.url}>{button.text}</a>
-          </Button>
         </div>
       </section>
 
-      <section className="relative z-10 -mt-6 pb-20 sm:-mt-12 sm:pb-24 lg:-mt-16">
-        <div className="container">
-          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[1.75rem] border bg-white/90 shadow-xl ring-1 ring-black/5 sm:rounded-4xl">
-            <div className="w-full">
-              <Image
-                src={isEnglish ? "/dashboard_english.png" : "/dashboard.png"}
-                alt={isEnglish ? "Velora app dashboard" : "Uygulama ekranı"}
-                width={2880}
-                height={1422}
-                className="h-auto w-full"
-                sizes="(min-width: 1280px) 1152px, (min-width: 768px) 90vw, 100vw"
-              />
-            </div>
-          </div>
-            <AppStore locale={locale} />
+      {/* The product is the proof for a management tool, so the dashboard leads: full-bleed at
+          rest, contracting into a bordered card as the page scrolls. */}
+      <section className="relative overflow-hidden pb-16 sm:pb-20">
+        <div className="velora-rise" style={{ animationDelay: "560ms" }}>
+          <HeroShowcase
+            src={isEnglish ? "/dashboard_english.png" : "/dashboard.png"}
+            alt={t.screenshotAlt}
+          />
         </div>
       </section>
     </div>

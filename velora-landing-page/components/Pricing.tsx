@@ -65,6 +65,7 @@ const pricingContent: Record<Locale, {
   monthlyToggle: string;
   yearlyToggle: string;
   introductoryOffer: string;
+  featuresLabel: string;
   plans: PricingPlan[];
 }> = {
   tr: {
@@ -75,6 +76,7 @@ const pricingContent: Record<Locale, {
     monthlyToggle: "Aylık",
     yearlyToggle: "Yıllık",
     introductoryOffer: "İlk 3 ay boyunca aylık sadece 1₺.",
+    featuresLabel: "Pakete dahil tüm özellikler",
     plans: [
       {
         id: "starter",
@@ -87,11 +89,13 @@ const pricingContent: Record<Locale, {
           { text: "5 personele kadar ekip" },
           { text: "Tam takvim, panel ve online randevu" },
           { text: "Personel yönetimi, izin ve vardiyalar" },
-          { text: "Tam raporlar, maaş ve prim takibi" },
+          { text: "Personel maaşı, ödeme ve prim takibi" },
+          { text: "Detaylı müşteri, personel ve ciro analizleri" },
           { text: "Stok, tedarikçi, satış ve gider yönetimi" },
           { text: "Müşteri içe/dışa aktarma, notlar, geçmiş" },
           { text: "Puan (ödül) sistemi ve danışmanlık formları" },
           { text: "WhatsApp + SMS + E-posta randevu hatırlatmaları" },
+          { text: "Instagram randevu ve mesaj entegrasyonu" },
           { text: "Google Takvim senkronizasyonu" },
           { text: "Mesajlar için kredi cüzdanı" },
         ],
@@ -135,6 +139,7 @@ const pricingContent: Record<Locale, {
     monthlyToggle: "Monthly",
     yearlyToggle: "Yearly",
     introductoryOffer: "Annual billing is available for both plans.",
+    featuresLabel: "All features included",
     plans: [
       {
         id: "starter",
@@ -147,13 +152,15 @@ const pricingContent: Record<Locale, {
           { text: "Up to 5 staff members" },
           { text: "Full calendar, dashboard and online booking" },
           { text: "Staff management, permissions, shifts and leave" },
-          { text: "Full reports, payroll and staff commissions" },
+          { text: "Staff payroll, payments and commission tracking" },
+          { text: "Detailed client, staff and revenue analytics" },
           { text: "Inventory, suppliers, sales and expenses" },
           { text: "Client import/export, notes and history" },
           { text: "Reward points and consultation form uploads" },
           { text: "WhatsApp + SMS + Email appointment reminders" },
+          { text: "Instagram booking and messaging integration" },
           { text: "Google Calendar sync" },
-          { text: "Credit wallet for reminder messages" },
+          { text: "Unlimited reminder, confirmation, update and cancellation messages" },
         ],
         button: { text: "Get started", url: appSignUpURL },
       },
@@ -174,7 +181,6 @@ const pricingContent: Record<Locale, {
           { text: "Marketing campaigns: WhatsApp, SMS and email blasts" },
           { text: "Automations that win back clients and celebrate birthdays" },
           { text: "Campaign history and performance analytics" },
-          { text: "Credits that auto top-up so your messages never stop" },
           { text: "Client retention alerts before regulars slip away" },
         ],
         button: { text: "Get started", url: appSignUpURL },
@@ -249,13 +255,14 @@ const Pricing = ({
                 </CardHeader>
                 <CardContent className="relative z-20">
                   <Separator className="mb-6" />
-                  <ul className="space-y-4">
+                  <p className="text-sm font-semibold text-foreground">{content.featuresLabel}</p>
+                  <ul className="mt-4 space-y-3">
                     {plan.features.map((feature, index) => (
                       <li
                         key={index}
-                        className="flex items-center gap-2 text-sm"
+                        className="flex items-start gap-2 text-sm"
                       >
-                        <CircleCheck className="size-4" />
+                        <CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" />
                         <span>{feature.text}</span>
                       </li>
                     ))}

@@ -13,7 +13,7 @@ YÜRÜRLÜLÜK TARİHİ: 01.04.2026
 Serdar Ziya Akova
 Vergi No: 0330403073
 Adres: İzmir Bornova Kemalpaşa Mahallesi 7081 Sokak No:21/2
-E-posta: iletisim@veloraappy.com
+E-posta: hello@veloraappy.com
 
 tarafından işletilen Velora uygulaması kapsamında işlenen kişisel verilerinize ilişkin olarak sizleri bilgilendiriyoruz.
 
@@ -97,7 +97,7 @@ Düzeltme, silme veya yok etme işlemlerinin aktarılan üçüncü kişilere bil
 Münhasıran otomatik sistemler ile analiz edilmesi nedeniyle aleyhinize bir sonucun ortaya çıkmasına itiraz etme
 Kanuna aykırı işlenmesi sebebiyle zarara uğramanız hâlinde zararın giderilmesini talep etme
 
-Başvurularınızı iletisim@veloraappy.com adresine iletebilirsiniz.`,
+Başvurularınızı hello@veloraappy.com adresine iletebilirsiniz.`,
   },
   "kullanim-kosullari": {
     title: "Kullanım Koşulları",
@@ -125,7 +125,7 @@ kabul, beyan ve taahhüt eder.
 
 4. Hesap Güvenliği
 
-Kullanıcı, hesap bilgilerinin ve şifresinin gizliliğinden sorumludur. Hesap üzerinden yapılan işlemlerin kullanıcıya ait olduğu kabul edilir. Yetkisiz kullanım şüphesi halinde kullanıcı derhal iletisim@veloraappy.com adresi üzerinden bildirimde bulunmalıdır.
+Kullanıcı, hesap bilgilerinin ve şifresinin gizliliğinden sorumludur. Hesap üzerinden yapılan işlemlerin kullanıcıya ait olduğu kabul edilir. Yetkisiz kullanım şüphesi halinde kullanıcı derhal hello@veloraappy.com adresi üzerinden bildirimde bulunmalıdır.
 
 5. Hizmet Kapsamı
 
@@ -171,7 +171,7 @@ Sağlayıcı / Satıcı
 Ad Soyad / Unvan: Serdar Ziya Akova
 Vergi No: 0330403073
 Adres: İzmir Bornova Kemalpaşa Mahallesi 7081 Sokak No:21/2
-E-posta: iletisim@veloraappy.com
+E-posta: hello@veloraappy.com
 
 Alıcı / Tüketici
 Velora hizmetini internet sitesi veya uygulama üzerinden satın alan kişi.
@@ -239,7 +239,7 @@ Teknik sebeplerle hizmetin hiç sunulamaması veya esaslı biçimde ayıplı ifa
 
 4. İade Talebi Süreci
 
-İade veya iptal talepleri iletisim@veloraappy.com adresine aşağıdaki bilgilerle iletilmelidir:
+İade veya iptal talepleri hello@veloraappy.com adresine aşağıdaki bilgilerle iletilmelidir:
 
 Ad soyad
 Kayıtlı e-posta adresi

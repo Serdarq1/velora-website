@@ -11,7 +11,7 @@ Under the Turkish Personal Data Protection Law No. 6698 ("KVKK"), the data contr
 Serdar Ziya Akova
 Tax ID: 0330403073
 Address: Kemalpaşa Mahallesi, 7081 Sokak No:21/2, Bornova, İzmir, Türkiye
-Email: iletisim@veloraappy.com
+Email: hello@veloraappy.com
 
 This notice explains how personal data is processed when using the Velora application operated by the data controller.
 
@@ -93,7 +93,7 @@ Request notification of correction, deletion, or destruction to third parties to
 Object to a result against you that arises solely from analysis by automated systems;
 Request compensation for loss arising from unlawful processing.
 
-You may submit your requests to iletisim@veloraappy.com.`,
+You may submit your requests to hello@veloraappy.com.`,
   },
   "terms-of-use": {
     title: "Terms of Use",
@@ -119,7 +119,7 @@ Comply with the necessary legal obligations concerning data belonging to their c
 
 4. Account Security
 
-The user is responsible for keeping account details and passwords confidential. Transactions performed through the account are deemed to have been performed by the user. If unauthorised use is suspected, the user must notify us immediately at iletisim@veloraappy.com.
+The user is responsible for keeping account details and passwords confidential. Transactions performed through the account are deemed to have been performed by the user. If unauthorised use is suspected, the user must notify us immediately at hello@veloraappy.com.
 
 5. Scope of Service
 
@@ -166,7 +166,7 @@ Provider / Seller
 Name: Serdar Ziya Akova
 Tax ID: 0330403073
 Address: Kemalpaşa Mahallesi, 7081 Sokak No:21/2, Bornova, İzmir, Türkiye
-Email: iletisim@veloraappy.com
+Email: hello@veloraappy.com
 
 Buyer / Consumer
 The person who purchases the Velora service through the website or application.
@@ -234,7 +234,7 @@ If the service cannot be provided at all for technical reasons or is materially 
 
 4. Refund Request Process
 
-Refund or cancellation requests must be sent to iletisim@veloraappy.com with the following information:
+Refund or cancellation requests must be sent to hello@veloraappy.com with the following information:
 
 Full name;
 Registered email address;

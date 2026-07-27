@@ -1,24 +1,32 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
+import { FeatureSlides } from "@/components/FeatureSlides";
 import { Pricing } from "@/components/Pricing";
 import { ProductLayout } from "@/components/ProductLayout";
-import { ProductMain } from "@/components/ProductMain";
-import { ProductSection } from "@/components/ProductSection";
 import { Referrals } from "@/components/Referrals";
 import Section from "@/components/Section";
+import { CompareAlternatives } from "@/components/CompareAlternatives";
+import { OneSubscription } from "@/components/OneSubscription";
+import { WhySwitch } from "@/components/WhySwitch";
 import { HelpCenter } from "@/components/HelpCenter";
 import { Footer } from "@/components/Footer";
 import { CallToAction } from "@/components/CallToAction";
 import { Faq } from "@/components/Faq";
+import { AppStore } from "@/components/AppStore";
 
 export const metadata: Metadata = {
   title: "Velora | Smart Salon Management Software",
-  description: "Manage appointments, your team, and revenue in one place with salon software built for beauty businesses.",
-  alternates: { canonical: "https://veloraappy.com/en", languages: { "tr-TR": "https://veloraappy.com", "en": "https://veloraappy.com/en" } },
+  description:
+    "An AI receptionist answers your WhatsApp and Instagram messages 24/7 and books straight into your calendar. Appointments, team, revenue and stock in one app.",
+  alternates: {
+    canonical: "https://veloraappy.com/en",
+    languages: { "tr-TR": "https://veloraappy.com", en: "https://veloraappy.com/en" },
+  },
   openGraph: {
     locale: "en_US",
     title: "Velora | Smart Salon Management Software",
-    description: "Manage appointments, your team, and revenue in one place.",
+    description:
+      "An AI receptionist answers your WhatsApp and Instagram messages 24/7 and books straight into your calendar.",
     url: "https://veloraappy.com/en",
   },
 };
@@ -26,30 +34,32 @@ export const metadata: Metadata = {
 export default function EnglishHome() {
   return (
     <main lang="en">
-      <Hero
-        locale="en"
-        heading="The next-generation management app for beauty salons."
-        description="Bring every tool you need to run your salon together in one place. Save time, stay organized, and grow your revenue."
-        button={{ text: "Discover Velora", url: "https://dashboard.veloraappy.com/sign-up" }}
-      />
-      <div id="features"><Section locale="en" /></div>
-      <ProductSection locale="en" />
-      <ProductMain locale="en" heading="The easiest way to manage your salon operations." />
+      <Hero locale="en" />
+      <AppStore locale="en" className="mt-0 pb-16 sm:pb-20" />
+      <div id="features" className="scroll-mt-8">
+        <Section locale="en" />
+      </div>
+      <FeatureSlides locale="en" />
+      <CompareAlternatives locale="en" />
+      <OneSubscription locale="en" />
+      <WhySwitch locale="en" />
+      <ProductLayout locale="en" />
       <Referrals title="Trusted by salons" subtitle="Businesses that choose Velora with confidence" />
-      <ProductLayout
-        locale="en"
-        title="One app for everything your salon needs."
-        description="Manage your entire salon in a few clicks and unlock more growth."
-      />
-      <div id="pricing"><Pricing locale="en" /></div>
+      <div id="pricing" className="scroll-mt-8">
+        <Pricing locale="en" />
+      </div>
+      <div id="faq" className="scroll-mt-8">
+        <Faq locale="en" />
+      </div>
+      <div id="contact" className="scroll-mt-8">
+        <HelpCenter locale="en" />
+      </div>
       <CallToAction
         locale="en"
         title="Ready to get started?"
         subtitle="Get support tailored to your salon and start growing today."
         buttonText="Get started"
       />
-      <HelpCenter locale="en" />
-      <div id="faq"><Faq locale="en" /></div>
       <Footer locale="en" />
     </main>
   );
