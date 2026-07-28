@@ -109,7 +109,7 @@ const HeroShowcase = ({ src, alt }: HeroShowcaseProps) => {
           src={src}
           alt={alt}
           width={2880}
-          height={1422}
+          height={1558}
           className="h-auto w-full"
           sizes="100vw"
           priority

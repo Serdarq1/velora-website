@@ -28,7 +28,7 @@ const copy = {
       "Randevu yönetiminden müşteri iletişimine, ekip planlamasından stok ve ciro takibine kadar tüm süreçlerinizi tek yerden yönetin. Operasyona daha az, müşterilerinize daha çok zaman ayırın.",
     primary: "Ücretsiz başlayın",
     secondary: "Fiyatları görün",
-    screenshotAlt: "Velora salon yönetim paneli",
+    screenshotAlt: "Velora randevu takvimi",
   },
   en: {
     heading: (
@@ -48,7 +48,7 @@ const copy = {
       "Velora takes on the admin behind your salon — bookings, reminders, stock and revenue all run themselves. Your day goes to your clients, not your paperwork.",
     primary: "Start for free",
     secondary: "See pricing",
-    screenshotAlt: "Velora salon management dashboard",
+    screenshotAlt: "Velora appointment calendar",
   },
 } as const;
 
@@ -144,7 +144,7 @@ const Hero = ({
       <section className="relative overflow-hidden pb-16 sm:pb-20">
         <div className="velora-rise" style={{ animationDelay: "560ms" }}>
           <HeroShowcase
-            src={isEnglish ? "/dashboard_english.png" : "/dashboard.png"}
+            src={isEnglish ? "/calendar-desktop-2026.png" : "/calendar-desktop-tr.png"}
             alt={t.screenshotAlt}
           />
         </div>

@@ -37,7 +37,7 @@ const copy = {
       "Manuel prim hesabı",
     ],
     velora: "Tek abonelik",
-    price: "Ayda 1.250 ₺'den başlayan",
+    price: "Ayda 1.250 ₺'den başlayan fiyatlarla",
   },
   en: {
     title: "Stop running the salon from six different places.",

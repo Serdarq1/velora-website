@@ -12,6 +12,8 @@ type Slide = {
   image: string;
   imageEn: string;
   alt: string;
+  width: number;
+  height: number;
   /** Each panel carries its own tint so the slides read as distinct screens. */
   tone: string;
 };
@@ -24,37 +26,67 @@ const slides: Record<"tr" | "en", { title: string; items: Slide[] }> = {
         title: "Her talebe zamanında yanıt",
         description:
           "Yapay zekâ resepsiyonist, WhatsApp ve Instagram üzerinden gelen talepleri 7/24 yanıtlar; uygun saati belirler ve randevuyu takvime işler.",
-        image: "/dashboard.png",
-        imageEn: "/dashboard_english.png",
-        alt: "Velora paneli",
+        image: "/velora-ai-desktop-tr.png",
+        imageEn: "/velora-ai-desktop.png",
+        alt: "Velora AI ekranı",
+        width: 2880,
+        height: 1558,
         tone: "bg-violet-100",
       },
       {
         title: "Tüm ekip için ortak takvim",
         description:
           "Ekibinizin tüm randevularını tek ekranda görüntüleyin. Müsaitliği kontrol edin, çakışma olmadan saniyeler içinde yeni randevu oluşturun.",
-        image: "/calendar.png",
-        imageEn: "/calendar_english.png",
+        image: "/calendar-desktop-tr.png",
+        imageEn: "/calendar-desktop-2026.png",
         alt: "Velora takvim ekranı",
+        width: 2880,
+        height: 1558,
         tone: "bg-sky-100",
       },
       {
         title: "Güncel ve şeffaf finansal görünüm",
         description:
           "Gelirinizi şube, hizmet ve ekip üyesi bazında anlık izleyin; komisyonları otomatik hesaplayın.",
-        image: "/gross_income.png",
-        imageEn: "/sales_payments_english.png",
+        image: "/sales-payments-desktop-tr.png",
+        imageEn: "/sales-payments-desktop-2026.png",
         alt: "Velora kasa ekranı",
+        width: 2880,
+        height: 1558,
         tone: "bg-amber-100",
       },
       {
         title: "Kesintisiz stok kontrolü",
         description:
           "Ürün hareketlerini düzenli olarak takip edin, kritik seviyeye ulaşan stoklar için anında bildirim alın.",
-        image: "/products.png",
-        imageEn: "/products_english.png",
+        image: "/products-desktop-tr.png",
+        imageEn: "/products-desktop-2026.png",
         alt: "Velora ürünler ekranı",
+        width: 2880,
+        height: 1558,
         tone: "bg-emerald-100",
+      },
+      {
+        title: "Ekibinizi verilerle yönetin",
+        description:
+          "Ekip performansını, çalışma saatlerini ve geliri tek görünümde karşılaştırın; iş yükünü daha dengeli planlayın.",
+        image: "/staff-analysis-desktop-tr.png",
+        imageEn: "/staff-analysis-desktop.png",
+        alt: "Velora ekip analizi ekranı",
+        width: 2880,
+        height: 1558,
+        tone: "bg-rose-100",
+      },
+      {
+        title: "Müşterilerinize kolayca ulaşın",
+        description:
+          "E-posta, WhatsApp ve SMS kampanyalarını tek yerden hazırlayın; müşterilerinizi doğru zamanda yeniden harekete geçirin.",
+        image: "/marketing-desktop-tr.png",
+        imageEn: "/marketing-desktop.png",
+        alt: "Velora pazarlama kampanyaları ekranı",
+        width: 2880,
+        height: 1558,
+        tone: "bg-indigo-100",
       },
     ],
   },
@@ -65,37 +97,67 @@ const slides: Record<"tr" | "en", { title: string; items: Slide[] }> = {
         title: "Every message answered",
         description:
           "The AI receptionist handles booking requests from WhatsApp and Instagram around the clock, finds a free slot and writes it into the calendar.",
-        image: "/dashboard.png",
-        imageEn: "/dashboard_english.png",
-        alt: "Velora dashboard",
+        image: "/velora-ai-desktop.png",
+        imageEn: "/velora-ai-desktop.png",
+        alt: "Velora AI screen",
+        width: 2880,
+        height: 1558,
         tone: "bg-violet-100",
       },
       {
         title: "One calendar for the whole team",
         description:
           "Every team member's appointments on a single screen. Add a new one in seconds without double booking.",
-        image: "/calendar.png",
-        imageEn: "/calendar_english.png",
+        image: "/calendar-desktop-2026.png",
+        imageEn: "/calendar-desktop-2026.png",
         alt: "Velora calendar screen",
+        width: 2880,
+        height: 1554,
         tone: "bg-sky-100",
       },
       {
         title: "Revenue you can see daily",
         description:
           "Track income by location, service and team member, and let commissions calculate themselves.",
-        image: "/gross_income.png",
-        imageEn: "/sales_payments_english.png",
+        image: "/sales-payments-desktop-2026.png",
+        imageEn: "/sales-payments-desktop-2026.png",
         alt: "Velora register screen",
+        width: 2880,
+        height: 1554,
         tone: "bg-amber-100",
       },
       {
         title: "Know before stock runs out",
         description:
           "Track products in and out, and get warned before anything drops below its critical level.",
-        image: "/products.png",
-        imageEn: "/products_english.png",
+        image: "/products-desktop-2026.png",
+        imageEn: "/products-desktop-2026.png",
         alt: "Velora products screen",
+        width: 2880,
+        height: 1554,
         tone: "bg-emerald-100",
+      },
+      {
+        title: "Run your team by the numbers",
+        description:
+          "Compare performance, working hours and revenue in one view, then balance the team's workload with confidence.",
+        image: "/staff-analysis-desktop.png",
+        imageEn: "/staff-analysis-desktop.png",
+        alt: "Velora staff analysis screen",
+        width: 2880,
+        height: 1558,
+        tone: "bg-rose-100",
+      },
+      {
+        title: "Bring clients back with campaigns",
+        description:
+          "Create email, WhatsApp and SMS campaigns from one place and reach the right clients at the right time.",
+        image: "/marketing-desktop.png",
+        imageEn: "/marketing-desktop.png",
+        alt: "Velora marketing campaigns screen",
+        width: 2880,
+        height: 1558,
+        tone: "bg-indigo-100",
       },
     ],
   },
@@ -238,8 +300,8 @@ const FeatureSlides = ({
                     <Image
                       src={isEnglish ? slide.imageEn : slide.image}
                       alt={slide.alt}
-                      width={2880}
-                      height={1422}
+                      width={slide.width}
+                      height={slide.height}
                       className="h-auto w-full"
                       sizes="(min-width: 1280px) 1040px, 100vw"
                       priority={index === 0}
