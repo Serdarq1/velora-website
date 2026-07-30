@@ -29,6 +29,25 @@ const PRICES = {
   },
 } as const;
 
+const multiplyPrice = (price: string, multiplier: number) => {
+  const match = price.match(/^(\D*)\s*([\d.,]+)\s*(\D*)$/);
+
+  if (!match) {
+    return price;
+  }
+
+  const [, prefix, amount, suffix] = match;
+  const normalizedAmount = Number(
+    amount.replace(/[.,](?=\d{3}(\D|$))/g, "").replace(",", "."),
+  );
+
+  if (!Number.isFinite(normalizedAmount)) {
+    return price;
+  }
+
+  return `${prefix}${normalizedAmount * multiplier}${suffix}`;
+};
+
 interface PricingFeature {
   text: string;
 }
@@ -138,7 +157,7 @@ const pricingContent: Record<Locale, {
     yearlyLabel: "/yr",
     monthlyToggle: "Monthly",
     yearlyToggle: "Yearly",
-    introductoryOffer: "Annual billing is available for both plans.",
+    introductoryOffer: "Free for the first 2 weeks.",
     featuresLabel: "All features included",
     plans: [
       {
@@ -244,6 +263,7 @@ const Pricing = ({
                     <p>{plan.name}</p>
                   </CardTitle>
                   <p className="text-sm text-muted-foreground">{plan.description}</p>
+                 {period === "yearly" ?  <span className="-mb-2 line-through">{multiplyPrice(plan.monthlyPrice, 12)}</span> : ""}
                   <div className="flex items-end">
                     <span className="text-4xl font-semibold">
                       {period === "monthly" ? plan.monthlyPrice : plan.yearlyPrice}
