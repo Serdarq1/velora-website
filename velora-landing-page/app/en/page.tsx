@@ -20,7 +20,11 @@ export const metadata: Metadata = {
     "An AI receptionist answers your WhatsApp and Instagram messages 24/7 and books straight into your calendar. Appointments, team, revenue and stock in one app.",
   alternates: {
     canonical: "https://veloraappy.com/en",
-    languages: { "tr-TR": "https://veloraappy.com", en: "https://veloraappy.com/en" },
+    languages: {
+      "tr-TR": "https://veloraappy.com",
+      en: "https://veloraappy.com/en",
+      "x-default": "https://veloraappy.com",
+    },
   },
   openGraph: {
     locale: "en_US",

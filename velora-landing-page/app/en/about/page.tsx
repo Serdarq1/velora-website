@@ -13,7 +13,11 @@ export const metadata: Metadata = {
     "Learn how Velora helps beauty salons simplify daily operations, serve clients better, and grow with confidence.",
   alternates: {
     canonical: "https://veloraappy.com/en/about",
-    languages: { "tr-TR": "https://veloraappy.com/about", en: "https://veloraappy.com/en/about" },
+    languages: {
+      "tr-TR": "https://veloraappy.com/about",
+      en: "https://veloraappy.com/en/about",
+      "x-default": "https://veloraappy.com/about",
+    },
   },
 };
 

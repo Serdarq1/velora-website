@@ -1,5 +1,7 @@
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { verticals } from "@/lib/verticals";
+import { aiReceptionist } from "@/lib/ai-receptionist";
 
 interface MenuItem {
   title: string;
@@ -26,10 +28,17 @@ const Footer = ({
   tagline = "Salonunuzun tüm operasyonunu tek platformdan güvenle yönetin.",
   menuItems = [
     {
+      title: "Çözümler",
+      links: [
+        ...verticals.map((vertical) => ({ text: vertical.tr.name, url: `/${vertical.tr.slug}` })),
+        { text: "Yapay Zekâ Resepsiyonist", url: `/${aiReceptionist.tr.slug}` },
+      ],
+    },
+    {
       title: "Destek",
       links: [
+        { text: "Blog", url: "/blog" },
         { text: "SSS", url: "faq" },
-        // { text: "Yardım Merkezi", url: "" },
         { text: "Destek ekibi", url: "contact" },
       ],
     },
@@ -46,7 +55,23 @@ const Footer = ({
   const isEnglish = locale === "en";
   const localizedTagline = isEnglish ? "Manage your entire salon easily from one dashboard." : tagline;
   const localizedMenuItems = isEnglish
-    ? [{ title: "Support", links: [{ text: "FAQ", url: "/en/#faq" }, { text: "Contact our team", url: "mailto:hello@veloraappy.com" }] }]
+    ? [
+        {
+          title: "Solutions",
+          links: [
+            ...verticals.map((vertical) => ({ text: vertical.en.name, url: `/en/${vertical.en.slug}` })),
+            { text: "AI Receptionist", url: `/en/${aiReceptionist.en.slug}` },
+          ],
+        },
+        {
+          title: "Support",
+          links: [
+            { text: "Blog", url: "/en/blog" },
+            { text: "FAQ", url: "/en/#faq" },
+            { text: "Contact our team", url: "mailto:hello@veloraappy.com" },
+          ],
+        },
+      ]
     : menuItems;
   const localizedCopyright = isEnglish ? "© 2026 Velora. All rights reserved." : copyright;
   const localizedBottomLinks = isEnglish
@@ -66,7 +91,7 @@ const Footer = ({
     >
       <div className="container">
         <footer className="space-y-12">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-6">
             <div className="col-span-2 lg:col-span-2">
               <div className="flex items-center gap-3 lg:justify-start">
                 <Image src="/Velora_white.png" alt="Velora logo" width={85} height={85} />

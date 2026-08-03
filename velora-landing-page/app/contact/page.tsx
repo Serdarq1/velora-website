@@ -12,6 +12,11 @@ export const metadata: Metadata = {
     "Ürün, fiyatlandırma veya teknik destekle ilgili sorularınız için Velora ekibine ulaşın. Size yardımcı olmaya hazırız.",
   alternates: {
     canonical: "https://veloraappy.com/contact",
+    languages: {
+      "tr-TR": "https://veloraappy.com/contact",
+      en: "https://veloraappy.com/en/contact",
+      "x-default": "https://veloraappy.com/contact",
+    },
   },
   openGraph: {
     title: "İletişim | Velora",

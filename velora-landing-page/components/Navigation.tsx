@@ -20,6 +20,7 @@ const appSignUpURL = "https://dashboard.veloraappy.com/sign-up"
 const trNavItems = [
   { href: "/about", label: "Hakkımızda" },
   { href: "/pricing", label: "Fiyatlandırma" },
+  { href: "/blog", label: "Blog" },
   { href: "/faq", label: "Sık Sorulan Sorular" },
   { href: "/contact", label: "İletişim" },
 ];
@@ -27,6 +28,7 @@ const trNavItems = [
 const enNavItems = [
   { href: "/en/about", label: "About" },
   { href: "/en/pricing", label: "Pricing" },
+  { href: "/en/blog", label: "Blog" },
   { href: "/en/faq", label: "FAQ" },
   { href: "/en/contact", label: "Contact" },
 ];

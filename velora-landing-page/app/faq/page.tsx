@@ -14,6 +14,11 @@ export const metadata: Metadata = {
     "Velora'nın randevu yönetimi, fiyatlandırma, veri güvenliği ve entegrasyon özellikleri hakkında sık sorulan soruların yanıtlarını inceleyin.",
   alternates: {
     canonical: "https://veloraappy.com/faq",
+    languages: {
+      "tr-TR": "https://veloraappy.com/faq",
+      en: "https://veloraappy.com/en/faq",
+      "x-default": "https://veloraappy.com/faq",
+    },
   },
   openGraph: {
     title: "Sık Sorulan Sorular | Velora",

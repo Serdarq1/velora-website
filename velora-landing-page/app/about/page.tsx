@@ -13,6 +13,11 @@ export const metadata: Metadata = {
     "Velora'nın güzellik işletmelerinin operasyonlarını sadeleştirme hedefini, yaklaşımını ve sunduğu çözümleri keşfedin.",
   alternates: {
     canonical: "https://veloraappy.com/about",
+    languages: {
+      "tr-TR": "https://veloraappy.com/about",
+      en: "https://veloraappy.com/en/about",
+      "x-default": "https://veloraappy.com/about",
+    },
   },
   openGraph: {
     title: "Hakkımızda | Velora",

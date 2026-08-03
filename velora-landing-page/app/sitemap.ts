@@ -1,4 +1,7 @@
 import type { MetadataRoute } from "next";
+import { verticals } from "@/lib/verticals";
+import { blogPosts } from "@/lib/blog-posts";
+import { aiReceptionist } from "@/lib/ai-receptionist";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://veloraappy.com";
@@ -51,5 +54,53 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    {
+      url: `${baseUrl}/${aiReceptionist.tr.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/en/${aiReceptionist.en.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...verticals.map((vertical) => ({
+      url: `${baseUrl}/${vertical.tr.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
+    ...verticals.map((vertical) => ({
+      url: `${baseUrl}/en/${vertical.en.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/en/blog`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.65,
+    },
+    ...blogPosts.map((post) => ({
+      url: `${baseUrl}/blog/${post.tr.slug}`,
+      lastModified: new Date(post.publishedAt),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    ...blogPosts.map((post) => ({
+      url: `${baseUrl}/en/blog/${post.en.slug}`,
+      lastModified: new Date(post.publishedAt),
+      changeFrequency: "monthly" as const,
+      priority: 0.55,
+    })),
   ];
 }

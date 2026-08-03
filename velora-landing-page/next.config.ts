@@ -9,6 +9,25 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/rehber/randevu-hatirlatma-mesaji-ornekleri",
+        destination: "/blog/randevuya-gelmeme-oranini-azaltmanin-yollari",
+        permanent: true,
+      },
+      {
+        source: "/rehber/:slug",
+        destination: "/blog/:slug",
+        permanent: true,
+      },
+      {
+        source: "/rehber",
+        destination: "/blog",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

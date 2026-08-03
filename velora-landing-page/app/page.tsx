@@ -20,6 +20,11 @@ export const metadata: Metadata = {
     "Randevu, müşteri iletişimi, ekip, stok ve finans yönetimini tek platformda birleştirin. Yapay zekâ resepsiyonistiniz talepleri 7/24 randevuya dönüştürsün.",
   alternates: {
     canonical: "https://veloraappy.com",
+    languages: {
+      "tr-TR": "https://veloraappy.com",
+      en: "https://veloraappy.com/en",
+      "x-default": "https://veloraappy.com",
+    },
   },
   openGraph: {
     title: "Velora | Profesyonel Salon Yönetim Platformu",

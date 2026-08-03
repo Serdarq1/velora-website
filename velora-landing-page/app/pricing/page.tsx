@@ -15,6 +15,11 @@ export const metadata: Metadata = {
     "Starter ve Pro planlarını karşılaştırın. Şeffaf fiyatlandırma, gizli maliyet olmadan; ilk 3 ay ayda yalnızca 1₺.",
   alternates: {
     canonical: "https://veloraappy.com/pricing",
+    languages: {
+      "tr-TR": "https://veloraappy.com/pricing",
+      en: "https://veloraappy.com/en/pricing",
+      "x-default": "https://veloraappy.com/pricing",
+    },
   },
   openGraph: {
     title: "Fiyatlandırma | Velora",
