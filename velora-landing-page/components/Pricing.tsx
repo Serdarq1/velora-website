@@ -21,7 +21,7 @@ const appSignUpURL = "https://dashboard.veloraappy.com/sign-up"
 const PRICES = {
   tr: {
     starter: { monthly: "1250₺", yearly: "10000₺" },
-    pro: { monthly: "3000₺", yearly: "16000₺" },
+    pro: { monthly: "3000₺", yearly: "25000₺" },
   },
   en: {
     starter: { monthly: "$25", yearly: "$200" },
