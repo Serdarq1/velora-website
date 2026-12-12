@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Script from 'next/script'
 import { CallToAction } from '@/components/CallToAction'
 import { Faq } from '@/components/Faq'
 import { Footer } from '@/components/Footer'
@@ -13,18 +12,18 @@ export const metadata: Metadata = {
   description:
     "Velora'nın randevu yönetimi, fiyatlandırma, veri güvenliği ve entegrasyon özellikleri hakkında sık sorulan soruların yanıtlarını inceleyin.",
   alternates: {
-    canonical: "https://veloraappy.com/faq",
+    canonical: "https://www.veloraappy.com/faq",
     languages: {
-      "tr-TR": "https://veloraappy.com/faq",
-      en: "https://veloraappy.com/en/faq",
-      "x-default": "https://veloraappy.com/faq",
+      "tr-TR": "https://www.veloraappy.com/faq",
+      en: "https://www.veloraappy.com/en/faq",
+      "x-default": "https://www.veloraappy.com/faq",
     },
   },
   openGraph: {
     title: "Sık Sorulan Sorular | Velora",
     description:
       "Velora'nın randevu yönetimi, fiyatlandırma, veri güvenliği ve entegrasyon özellikleri hakkında bilgi alın.",
-    url: "https://veloraappy.com/faq",
+    url: "https://www.veloraappy.com/faq",
   },
 };
 
@@ -118,7 +117,7 @@ const faqSchema = {
 const page = () => {
   return (
    <div className='overflow-x-hidden bg-background'>
-    <Script
+    <script
       id="schema-faq"
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

@@ -4,8 +4,8 @@ import { AiReceptionistPage } from "@/components/AiReceptionistPage";
 import { aiReceptionist } from "@/lib/ai-receptionist";
 
 const copy = aiReceptionist.en;
-const canonical = `https://veloraappy.com/en/${copy.slug}`;
-const trCanonical = `https://veloraappy.com/${aiReceptionist.tr.slug}`;
+const canonical = `https://www.veloraappy.com/en/${copy.slug}`;
+const trCanonical = `https://www.veloraappy.com/${aiReceptionist.tr.slug}`;
 
 export const metadata: Metadata = {
   title: copy.seoTitle,

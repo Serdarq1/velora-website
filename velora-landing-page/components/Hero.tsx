@@ -25,7 +25,7 @@ const copy = {
       "7/24 yapay zekâ resepsiyonist",
     ],
     description:
-      "Randevu yönetiminden müşteri iletişimine, ekip planlamasından stok ve ciro takibine kadar tüm süreçlerinizi tek yerden yönetin. Operasyona daha az, müşterilerinize daha çok zaman ayırın.",
+      "Kuaför, berber ve güzellik salonları için randevu ve salon yönetim programı. Randevudan müşteri iletişimine, ekipten stok ve ciro takibine kadar tüm süreçlerinizi tek yerden yönetin. Operasyona daha az, müşterilerinize daha çok zaman ayırın.",
     primary: "Ücretsiz başlayın",
     secondary: "Fiyatları görün",
     screenshotAlt: "Velora randevu takvimi",

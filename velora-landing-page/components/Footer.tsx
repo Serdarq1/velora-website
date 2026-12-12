@@ -38,8 +38,8 @@ const Footer = ({
       title: "Destek",
       links: [
         { text: "Blog", url: "/blog" },
-        { text: "SSS", url: "faq" },
-        { text: "Destek ekibi", url: "contact" },
+        { text: "SSS", url: "/faq" },
+        { text: "Destek ekibi", url: "/contact" },
       ],
     },
   ],

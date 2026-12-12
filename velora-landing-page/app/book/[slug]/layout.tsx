@@ -7,7 +7,7 @@ type BookingLayoutProps = {
 
 export async function generateMetadata({ params }: BookingLayoutProps): Promise<Metadata> {
   const { slug } = await params;
-  const bookingUrl = `https://veloraappy.com/book/${slug}`;
+  const bookingUrl = `https://www.veloraappy.com/book/${slug}`;
 
   return {
     title: "Online Randevu",

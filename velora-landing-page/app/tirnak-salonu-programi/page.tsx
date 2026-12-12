@@ -5,7 +5,7 @@ import { verticals } from "@/lib/verticals";
 
 const vertical = verticals[3];
 const copy = vertical.tr;
-const canonical = `https://veloraappy.com/${copy.slug}`;
+const canonical = `https://www.veloraappy.com/${copy.slug}`;
 
 export const metadata: Metadata = {
   title: copy.seoTitle,
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     canonical,
     languages: {
       "tr-TR": canonical,
-      en: `https://veloraappy.com/en/${vertical.en.slug}`,
+      en: `https://www.veloraappy.com/en/${vertical.en.slug}`,
       "x-default": canonical,
     },
   },

@@ -11,11 +11,11 @@ export const metadata: Metadata = {
   title: "Contact",
   description: "Contact the Velora team for product questions, pricing, onboarding, or support.",
   alternates: {
-    canonical: "https://veloraappy.com/en/contact",
+    canonical: "https://www.veloraappy.com/en/contact",
     languages: {
-      "tr-TR": "https://veloraappy.com/contact",
-      en: "https://veloraappy.com/en/contact",
-      "x-default": "https://veloraappy.com/contact",
+      "tr-TR": "https://www.veloraappy.com/contact",
+      en: "https://www.veloraappy.com/en/contact",
+      "x-default": "https://www.veloraappy.com/contact",
     },
   },
 };

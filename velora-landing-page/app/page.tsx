@@ -15,22 +15,22 @@ import { Faq } from "@/components/Faq";
 import { AppStore } from "@/components/AppStore";
 
 export const metadata: Metadata = {
-  title: "Velora | Profesyonel Salon Yönetim Platformu",
+  title: "Kuaför ve Güzellik Salonu Randevu Programı | Velora",
   description:
     "Randevu, müşteri iletişimi, ekip, stok ve finans yönetimini tek platformda birleştirin. Yapay zekâ resepsiyonistiniz talepleri 7/24 randevuya dönüştürsün.",
   alternates: {
-    canonical: "https://veloraappy.com",
+    canonical: "https://www.veloraappy.com",
     languages: {
-      "tr-TR": "https://veloraappy.com",
-      en: "https://veloraappy.com/en",
-      "x-default": "https://veloraappy.com",
+      "tr-TR": "https://www.veloraappy.com",
+      en: "https://www.veloraappy.com/en",
+      "x-default": "https://www.veloraappy.com",
     },
   },
   openGraph: {
-    title: "Velora | Profesyonel Salon Yönetim Platformu",
+    title: "Kuaför ve Güzellik Salonu Randevu Programı | Velora",
     description:
       "Randevu, müşteri iletişimi, ekip, stok ve finans yönetimini tek platformda birleştirin. Yapay zekâ resepsiyonistiniz talepleri 7/24 randevuya dönüştürsün.",
-    url: "https://veloraappy.com",
+    url: "https://www.veloraappy.com",
   },
 };
 

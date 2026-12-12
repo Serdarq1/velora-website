@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {};
   }
 
-  const canonical = `https://veloraappy.com/blog/${post.tr.slug}`;
+  const canonical = `https://www.veloraappy.com/blog/${post.tr.slug}`;
 
   return {
     title: post.tr.seoTitle,
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical,
       languages: {
         "tr-TR": canonical,
-        en: `https://veloraappy.com/en/blog/${post.en.slug}`,
+        en: `https://www.veloraappy.com/en/blog/${post.en.slug}`,
         "x-default": canonical,
       },
     },
@@ -51,5 +51,5 @@ export default async function BlogPostPage({ params }: PageProps) {
     notFound();
   }
 
-  return <BlogPostLayout post={post} locale="tr" canonicalUrl={`https://veloraappy.com/blog/${post.tr.slug}`} />;
+  return <BlogPostLayout post={post} locale="tr" canonicalUrl={`https://www.veloraappy.com/blog/${post.tr.slug}`} />;
 }

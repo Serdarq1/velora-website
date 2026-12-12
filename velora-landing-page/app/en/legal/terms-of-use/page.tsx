@@ -7,7 +7,7 @@ const document = englishLegalDocuments["terms-of-use"];
 
 export const metadata: Metadata = {
   title: document.title,
-  alternates: { canonical: "https://veloraappy.com/en/legal/terms-of-use" },
+  alternates: { canonical: "https://www.veloraappy.com/en/legal/terms-of-use" },
 };
 
 export default function TermsOfUsePage() {

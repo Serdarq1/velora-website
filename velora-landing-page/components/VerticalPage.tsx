@@ -1,4 +1,3 @@
-import Script from "next/script";
 
 import { CallToAction } from "@/components/CallToAction";
 import { Footer } from "@/components/Footer";
@@ -47,12 +46,12 @@ const VerticalPage = ({ copy, locale, canonicalUrl }: VerticalPageProps) => {
 
   return (
     <div className="overflow-x-hidden bg-background" lang={locale}>
-      <Script
+      <script
         id={`schema-faq-${copy.slug}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <Script
+      <script
         id={`schema-software-${copy.slug}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}

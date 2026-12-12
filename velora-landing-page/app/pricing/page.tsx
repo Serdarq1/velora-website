@@ -10,22 +10,22 @@ import { SectionIntro } from '@/components/SectionIntro';
 import React from 'react'
 
 export const metadata: Metadata = {
-  title: "Fiyatlandırma",
+  title: "Kuaför ve Salon Programı Fiyatları",
   description:
     "Starter ve Pro planlarını karşılaştırın. Şeffaf fiyatlandırma, gizli maliyet olmadan; ilk 3 ay ayda yalnızca 1₺.",
   alternates: {
-    canonical: "https://veloraappy.com/pricing",
+    canonical: "https://www.veloraappy.com/pricing",
     languages: {
-      "tr-TR": "https://veloraappy.com/pricing",
-      en: "https://veloraappy.com/en/pricing",
-      "x-default": "https://veloraappy.com/pricing",
+      "tr-TR": "https://www.veloraappy.com/pricing",
+      en: "https://www.veloraappy.com/en/pricing",
+      "x-default": "https://www.veloraappy.com/pricing",
     },
   },
   openGraph: {
-    title: "Fiyatlandırma | Velora",
+    title: "Kuaför ve Salon Programı Fiyatları | Velora",
     description:
       "Starter ve Pro planlarını karşılaştırın. İlk 3 ay ayda yalnızca 1₺; gizli maliyet yok.",
-    url: "https://veloraappy.com/pricing",
+    url: "https://www.veloraappy.com/pricing",
   },
 };
 

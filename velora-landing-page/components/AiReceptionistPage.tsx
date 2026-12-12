@@ -1,4 +1,3 @@
-import Script from "next/script";
 import { Check, X } from "lucide-react";
 
 import { CallToAction } from "@/components/CallToAction";
@@ -39,14 +38,14 @@ const AiReceptionistPage = ({ copy, locale, canonicalUrl }: AiReceptionistPagePr
     offers: {
       "@type": "Offer",
       priceCurrency: isEnglish ? "USD" : "TRY",
-      price: isEnglish ? "65" : "2000",
+      price: isEnglish ? "65" : "3000",
     },
   };
 
   return (
     <div className="overflow-x-hidden bg-background" lang={locale}>
-      <Script id="schema-faq-ai-receptionist" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <Script id="schema-software-ai-receptionist" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
+      <script id="schema-faq-ai-receptionist" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script id="schema-software-ai-receptionist" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
 
       <div className="px-4 pt-4 sm:px-6 sm:pt-5">
         <Navigation locale={locale} />

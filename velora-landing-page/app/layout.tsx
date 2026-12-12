@@ -31,14 +31,14 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Velora" }],
   creator: "Velora",
-  metadataBase: new URL("https://veloraappy.com"),
+  metadataBase: new URL("https://www.veloraappy.com"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "tr_TR",
-    url: "https://veloraappy.com",
+    url: "https://www.veloraappy.com",
     siteName: "Velora",
     title: "Velora | Profesyonel Salon Yönetim Platformu",
     description:
@@ -54,9 +54,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Velora | Profesyonel Salon Yönetim Platformu",
-    description:
-      "Randevu, müşteri iletişimi, ekip, stok ve finans yönetimi tek platformda.",
     images: ["/Velora.png"],
   },
   robots: {
@@ -76,8 +73,8 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Velora",
-  url: "https://veloraappy.com",
-  logo: "https://veloraappy.com/Velora.png",
+  url: "https://www.veloraappy.com",
+  logo: "https://www.veloraappy.com/Velora.png",
   description:
     "Velora; kuaför, güzellik salonu, berber ve spa işletmeleri için geliştirilmiş profesyonel salon yönetim platformudur.",
   contactPoint: {
@@ -94,7 +91,7 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Velora",
-  url: "https://veloraappy.com",
+  url: "https://www.veloraappy.com",
   description: "Randevu, müşteri, ekip, stok ve finans yönetimi tek platformda.",
   inLanguage: "tr-TR",
 };
@@ -123,12 +120,12 @@ fbq('init', '1473996924499831');
 fbq('track', 'PageView');`,
           }}
         />
-        <Script
+        <script
           id="schema-organization"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
-        <Script
+        <script
           id="schema-website"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}

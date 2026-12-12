@@ -11,11 +11,11 @@ export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description: "Answers about Velora appointments, payments, security, integrations, and salon management.",
   alternates: {
-    canonical: "https://veloraappy.com/en/faq",
+    canonical: "https://www.veloraappy.com/en/faq",
     languages: {
-      "tr-TR": "https://veloraappy.com/faq",
-      en: "https://veloraappy.com/en/faq",
-      "x-default": "https://veloraappy.com/faq",
+      "tr-TR": "https://www.veloraappy.com/faq",
+      en: "https://www.veloraappy.com/en/faq",
+      "x-default": "https://www.veloraappy.com/faq",
     },
   },
 };

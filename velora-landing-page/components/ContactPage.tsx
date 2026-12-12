@@ -253,9 +253,9 @@ const ContactPage = ({ locale = "tr" }: { locale?: "tr" | "en" }) => {
       <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(440px,520px)] lg:gap-12">
         <section className="mx-auto w-full max-w-2xl space-y-8 lg:mx-0 lg:max-w-xl">
           <div className="space-y-4">
-            <p className="text-4xl font-bold tracking-tight sm:text-5xl">
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
               {copy.title}
-            </p>
+            </h1>
             <p className="text-lg text-muted-foreground">
               {copy.description}
             </p>

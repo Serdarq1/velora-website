@@ -9,14 +9,14 @@ import { Pricing } from "@/components/Pricing";
 import { SectionIntro } from "@/components/SectionIntro";
 
 export const metadata: Metadata = {
-  title: "Pricing",
+  title: "Salon Software Pricing",
   description: "Compare Velora Starter and Pro plans and choose the right tools for your salon.",
   alternates: {
-    canonical: "https://veloraappy.com/en/pricing",
+    canonical: "https://www.veloraappy.com/en/pricing",
     languages: {
-      "tr-TR": "https://veloraappy.com/pricing",
-      en: "https://veloraappy.com/en/pricing",
-      "x-default": "https://veloraappy.com/pricing",
+      "tr-TR": "https://www.veloraappy.com/pricing",
+      en: "https://www.veloraappy.com/en/pricing",
+      "x-default": "https://www.veloraappy.com/pricing",
     },
   },
 };

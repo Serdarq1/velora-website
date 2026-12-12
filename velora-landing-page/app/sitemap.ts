@@ -4,7 +4,7 @@ import { blogPosts } from "@/lib/blog-posts";
 import { aiReceptionist } from "@/lib/ai-receptionist";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://veloraappy.com";
+  const baseUrl = "https://www.veloraappy.com";
 
   return [
     {
@@ -19,6 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    ...["about", "pricing", "faq", "contact"].map((slug) => ({
+      url: `${baseUrl}/en/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...[
       "privacy-policy",
       "terms-of-use",

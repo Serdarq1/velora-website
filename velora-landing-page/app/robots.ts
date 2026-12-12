@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/book/"],
       },
     ],
-    sitemap: "https://veloraappy.com/sitemap.xml",
+    sitemap: "https://www.veloraappy.com/sitemap.xml",
   };
 }

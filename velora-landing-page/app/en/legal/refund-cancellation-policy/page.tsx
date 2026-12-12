@@ -7,7 +7,7 @@ const document = englishLegalDocuments["refund-cancellation-policy"];
 
 export const metadata: Metadata = {
   title: document.title,
-  alternates: { canonical: "https://veloraappy.com/en/legal/refund-cancellation-policy" },
+  alternates: { canonical: "https://www.veloraappy.com/en/legal/refund-cancellation-policy" },
 };
 
 export default function RefundCancellationPolicyPage() {

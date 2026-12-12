@@ -15,23 +15,23 @@ import { Faq } from "@/components/Faq";
 import { AppStore } from "@/components/AppStore";
 
 export const metadata: Metadata = {
-  title: "Velora | Smart Salon Management Software",
+  title: { absolute: "Salon Management & Booking Software | Velora" },
   description:
     "An AI receptionist answers your WhatsApp and Instagram messages 24/7 and books straight into your calendar. Appointments, team, revenue and stock in one app.",
   alternates: {
-    canonical: "https://veloraappy.com/en",
+    canonical: "https://www.veloraappy.com/en",
     languages: {
-      "tr-TR": "https://veloraappy.com",
-      en: "https://veloraappy.com/en",
-      "x-default": "https://veloraappy.com",
+      "tr-TR": "https://www.veloraappy.com",
+      en: "https://www.veloraappy.com/en",
+      "x-default": "https://www.veloraappy.com",
     },
   },
   openGraph: {
     locale: "en_US",
-    title: "Velora | Smart Salon Management Software",
+    title: "Salon Management & Booking Software | Velora",
     description:
       "An AI receptionist answers your WhatsApp and Instagram messages 24/7 and books straight into your calendar.",
-    url: "https://veloraappy.com/en",
+    url: "https://www.veloraappy.com/en",
   },
 };
 

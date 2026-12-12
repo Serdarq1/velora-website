@@ -12,18 +12,18 @@ export const metadata: Metadata = {
   description:
     "Velora'nın güzellik işletmelerinin operasyonlarını sadeleştirme hedefini, yaklaşımını ve sunduğu çözümleri keşfedin.",
   alternates: {
-    canonical: "https://veloraappy.com/about",
+    canonical: "https://www.veloraappy.com/about",
     languages: {
-      "tr-TR": "https://veloraappy.com/about",
-      en: "https://veloraappy.com/en/about",
-      "x-default": "https://veloraappy.com/about",
+      "tr-TR": "https://www.veloraappy.com/about",
+      en: "https://www.veloraappy.com/en/about",
+      "x-default": "https://www.veloraappy.com/about",
     },
   },
   openGraph: {
     title: "Hakkımızda | Velora",
     description:
       "Velora'nın güzellik işletmelerinin operasyonlarını sadeleştiren yaklaşımını ve sunduğu çözümleri keşfedin.",
-    url: "https://veloraappy.com/about",
+    url: "https://www.veloraappy.com/about",
   },
 };
 

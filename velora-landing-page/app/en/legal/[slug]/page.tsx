@@ -22,7 +22,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
 
   return {
     title: document.title,
-    alternates: { canonical: `https://veloraappy.com/en/legal/${params.slug}` },
+    alternates: { canonical: `https://www.veloraappy.com/en/legal/${params.slug}` },
   };
 }
 

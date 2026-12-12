@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Script from "next/script";
 import { ArrowRight, Clock } from "lucide-react";
 
 import { CallToAction } from "@/components/CallToAction";
@@ -59,7 +58,7 @@ const BlogPostLayout = ({ post, locale, canonicalUrl }: BlogPostLayoutProps) => 
     publisher: {
       "@type": "Organization",
       name: "Velora",
-      logo: { "@type": "ImageObject", url: "https://veloraappy.com/Velora.png" },
+      logo: { "@type": "ImageObject", url: "https://www.veloraappy.com/Velora.png" },
     },
     mainEntityOfPage: canonicalUrl,
   };
@@ -76,7 +75,7 @@ const BlogPostLayout = ({ post, locale, canonicalUrl }: BlogPostLayoutProps) => 
 
   return (
     <div className="overflow-x-hidden bg-background" lang={locale}>
-      <Script
+      <script
         id={`schema-article-${item.slug}`}
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}

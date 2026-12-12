@@ -7,7 +7,7 @@ const document = englishLegalDocuments["distance-sales-agreement"];
 
 export const metadata: Metadata = {
   title: document.title,
-  alternates: { canonical: "https://veloraappy.com/en/legal/distance-sales-agreement" },
+  alternates: { canonical: "https://www.veloraappy.com/en/legal/distance-sales-agreement" },
 };
 
 export default function DistanceSalesAgreementPage() {
