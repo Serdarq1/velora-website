@@ -83,7 +83,7 @@ export const freeTrialPage: VerticalCopy = {
     {
       question: "Hatırlatma mesajları ücretsiz mi?",
       answer:
-        "Mesaj gönderim maliyeti plan ücretinden ayrıdır. WhatsApp mesajlarını Meta ücretlendirir; SMS ve e-posta için mesaj kredisi kullanılır. SMS için kendi sağlayıcınızı da bağlayabilirsiniz.",
+        "Evet. WhatsApp'tan giden randevu onayı, hatırlatma, değişiklik ve iptal mesajları için ek ücret ödemezsiniz. Pazarlama kampanyaları ayrıca ücretlendirilir.",
     },
     {
       question: "Excel'deki müşteri listemi aktarabilir miyim?",
@@ -150,7 +150,7 @@ export const beautySalonPage: VerticalCopy = {
     },
     {
       title: "Randevu hatırlatmaları",
-      description: "WhatsApp, SMS ve e-posta ile randevudan önce hatırlatma gönderin. Mesaj gönderim maliyeti plan ücretinden ayrıdır.",
+      description: "Müşterinize randevudan önce WhatsApp'tan otomatik hatırlatma gönderin. Bu mesajlar için ek ücret ödemezsiniz.",
     },
   ],
   faqHeading: "Güzellik salonları için sık sorulan sorular",
