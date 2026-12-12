@@ -136,7 +136,7 @@ const WhySwitch = ({
                   <li key={issue.title} className="border-b border-slate-300/80">
                     <Reveal delay={index * 80}>
                       <div className="group grid grid-cols-[2.25rem_1fr] gap-x-3 py-8 sm:grid-cols-[3rem_3.25rem_1fr] sm:items-start sm:gap-x-4 sm:py-10">
-                        <span className="pt-2 text-xs font-medium tabular-nums text-slate-400">
+                        <span className="pt-2 text-xs font-medium tabular-nums text-slate-500">
                           {String(index + 1).padStart(2, "0")}
                         </span>
 

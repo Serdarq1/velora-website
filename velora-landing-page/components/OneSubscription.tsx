@@ -88,7 +88,7 @@ const OneSubscription = ({
                   className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5"
                 >
                   <Icon aria-hidden="true" className="size-5 shrink-0 text-slate-300" />
-                  <span className="text-sm text-slate-400 line-through">{item}</span>
+                  <span className="text-sm text-slate-500 line-through">{item}</span>
                 </li>
               );
             })}
@@ -105,7 +105,7 @@ const OneSubscription = ({
               height={120}
               className="mx-auto h-24 w-auto"
             />
-            <p className="mt-1 text-sm font-medium text-violet-200">{t.velora}</p>
+            <p className="mt-1 text-sm font-medium text-violet-100">{t.velora}</p>
             <p className="mt-1 text-3xl font-bold text-white sm:text-4xl">{t.price}</p>
           </div>
         </Reveal>

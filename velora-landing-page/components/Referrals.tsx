@@ -1,9 +1,13 @@
+import Image from "next/image";
+
 import { cn } from "@/lib/utils";
 
 interface Logo {
   name: string;
   logo: string;
   className: string;
+  /** Rendered width at 80px tall; defaults to a square logo. */
+  width?: number;
 }
 
 interface ReferralsProps {
@@ -40,6 +44,7 @@ const Referrals = ({
     {
       name: "Murat Eğinlioğlu Hair Artist",
       logo: "/subscriber_logos/murat-eginlioglu.png",
+      width: 160,
       className: "h-20 w-auto",
     },
     {
@@ -71,22 +76,22 @@ const Referrals = ({
               <div className="relative overflow-hidden">
                 <div className="flex w-max animate-logo-marquee items-center gap-12">
                   {marqueeLogos.map((logo, index) => (
-                    <img
+                    <Image
                       key={`first-${logo.name}-${index}`}
                       src={logo.logo}
                       alt={`${logo.name} logo`}
-                      width={120}
-                      height={52}
+                      width={logo.width ?? 80}
+                      height={80}
                       className={cn("opacity-80 transition hover:opacity-100", logo.className)}
                     />
                   ))}
                   {marqueeLogos.map((logo, index) => (
-                    <img
+                    <Image
                       key={`second-${logo.name}-${index}`}
                       src={logo.logo}
                       alt={`${logo.name} logo`}
-                      width={120}
-                      height={52}
+                      width={logo.width ?? 80}
+                      height={80}
                       className={cn("opacity-80 transition hover:opacity-100", logo.className)}
                     />
                   ))}

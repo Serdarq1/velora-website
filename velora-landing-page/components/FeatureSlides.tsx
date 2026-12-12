@@ -304,7 +304,6 @@ const FeatureSlides = ({
                       height={slide.height}
                       className="h-auto w-full"
                       sizes="(min-width: 1280px) 1040px, 100vw"
-                      priority={index === 0}
                       draggable={false}
                     />
                   </div>

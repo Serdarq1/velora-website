@@ -60,7 +60,7 @@ const CalendarVisual = ({
       </div>
       <div className="mb-2 grid grid-cols-7 gap-1.5">
         {days.map((day, index) => (
-          <span key={`${day}-${index}`} className="text-center text-[9px] font-medium uppercase text-slate-400">
+          <span key={`${day}-${index}`} className="text-center text-[9px] font-medium uppercase text-slate-500">
             {day}
           </span>
         ))}
@@ -81,7 +81,7 @@ const CalendarVisual = ({
               "feature-calendar-slot flex aspect-square items-center justify-center rounded-[5px] text-[8px] font-medium",
               booked.has(index)
                 ? "feature-calendar-booked bg-violet-600 text-white shadow-sm shadow-violet-600/20"
-                : "bg-slate-100 text-slate-400",
+                : "bg-slate-100 text-slate-600",
             )}
           >
             {index + 1}

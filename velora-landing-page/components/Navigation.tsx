@@ -84,6 +84,7 @@ const LanguageDropdown = ({ isEnglish, onNavigate, openUpward = false }: Languag
 
       <div
         role="menu"
+        inert={!isOpen}
         className={`absolute right-0 z-50 w-40 overflow-hidden rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl transition duration-150 ${
           openUpward ? "bottom-full mb-2 origin-bottom-right" : "top-full mt-2 origin-top-right"
         } ${
@@ -143,6 +144,7 @@ const Navigation = ({ locale = "tr" }: NavigationProps) => {
               src="/Velora.png"
               height={120}
               width={120}
+              loading="eager"
               className="h-22 w-22"
             />
           </Link>
@@ -198,6 +200,7 @@ const Navigation = ({ locale = "tr" }: NavigationProps) => {
             src="/Velora.png"
             height={80}
             width={80}
+            loading="eager"
             className="h-14 w-14"
           />
         </Link>
@@ -228,7 +231,7 @@ const Navigation = ({ locale = "tr" }: NavigationProps) => {
         className={`fixed inset-0 z-40 lg:hidden ${
           isOpen ? "pointer-events-auto" : "pointer-events-none"
         }`}
-        aria-hidden={!isOpen}
+        inert={!isOpen}
       >
         <div
           onClick={() => setIsOpen(false)}
