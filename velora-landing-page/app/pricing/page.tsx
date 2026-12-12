@@ -12,7 +12,7 @@ import React from 'react'
 export const metadata: Metadata = {
   title: "Kuaför ve Salon Programı Fiyatları",
   description:
-    "Starter ve Pro planlarını karşılaştırın. Şeffaf fiyatlandırma, gizli maliyet olmadan; ilk 3 ay ayda yalnızca 1₺.",
+    "Starter ve Pro planlarını karşılaştırın. Şeffaf fiyatlandırma, gizli maliyet yok; ilk 14 gün ücretsiz, kart gerekmez.",
   alternates: {
     canonical: "https://www.veloraappy.com/pricing",
     languages: {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Kuaför ve Salon Programı Fiyatları | Velora",
     description:
-      "Starter ve Pro planlarını karşılaştırın. İlk 3 ay ayda yalnızca 1₺; gizli maliyet yok.",
+      "Starter ve Pro planlarını karşılaştırın. İlk 14 gün ücretsiz, kart gerekmez; gizli maliyet yok.",
     url: "https://www.veloraappy.com/pricing",
   },
 };
@@ -41,7 +41,7 @@ const page = () => {
             title="Salonunuz için iki güçlü plan: Starter ve Pro"
             description={
               <>
-                Seçtiğiniz planı ilk 3 ay boyunca ayda yalnızca 1₺ karşılığında kullanın. Davet ettiğiniz her kişi için 1 aylık ücretsiz üyelik kazanın.{" "}
+                Velora'yı 14 gün ücretsiz deneyin, kart bilgisi gerekmez. Davet ettiğiniz her kişi için 1 aylık ücretsiz üyelik kazanın.{" "}
                 <br />
                 <span className='text-zinc-600 text-sm'>*Abonelik fiyatlarına KDV dâhildir.</span>
               </>

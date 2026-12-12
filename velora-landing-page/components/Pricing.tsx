@@ -94,7 +94,7 @@ const pricingContent: Record<Locale, {
     yearlyLabel: "/yıl",
     monthlyToggle: "Aylık",
     yearlyToggle: "Yıllık",
-    introductoryOffer: "İlk 3 ay, ayda yalnızca 1₺.",
+    introductoryOffer: "İlk 14 gün ücretsiz, kart gerekmez.",
     featuresLabel: "Plana dâhil özellikler",
     plans: [
       {
@@ -157,7 +157,7 @@ const pricingContent: Record<Locale, {
     yearlyLabel: "/yr",
     monthlyToggle: "Monthly",
     yearlyToggle: "Yearly",
-    introductoryOffer: "Free for the first 2 weeks.",
+    introductoryOffer: "Free for the first 14 days, no card needed.",
     featuresLabel: "All features included",
     plans: [
       {
