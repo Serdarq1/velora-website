@@ -920,6 +920,138 @@ export const blogPosts: BlogPost[] = [
       relatedSlugs: ["salon-opening-cost", "commission-calculation"],
     },
   },
+  {
+    id: "laser-session-form",
+    publishedAt: "2026-12-12",
+    tr: {
+      slug: "lazer-epilasyon-seans-takip-formu",
+      title: "Lazer epilasyon seans takip formu: hangi alanlar olmalı?",
+      seoTitle: "Lazer Epilasyon Seans Takip Formu: Örnek Alanlar",
+      metaDescription:
+        "Lazer epilasyon seans takip formunda bulunması gereken alanlar, kopyalayabileceğiniz örnek liste ve kâğıt form ile dijital takip arasındaki farklar.",
+      excerpt:
+        "Kalan seans, kullanılan ayarlar ve ödeme bilgisi aynı formda durmadığında sorun çıkar. Kopyalayabileceğiniz örnek alan listesi.",
+      category: "İşletme Yönetimi",
+      intro:
+        "Lazer epilasyon seans takip formu, bir müşterinin hangi bölgeye, hangi tarihte, hangi ayarlarla ve kimin tarafından uygulama aldığını gösteren kayıttır. İyi bir form iki soruya hemen cevap verir: \"Kaç seansım kaldı?\" ve \"Geçen sefer ne uygulandı?\" Aşağıdaki alanları kopyalayıp kendi formunuzu hazırlayabilirsiniz.",
+      sections: [
+        {
+          heading: "Formun üst kısmı: müşteri ve paket bilgisi",
+          paragraphs: ["Bu bölüm bir kez doldurulur ve paket bitene kadar değişmez:"],
+          list: [
+            "Müşterinin adı, soyadı ve telefonu",
+            "Satın alınan paket ve uygulama bölgeleri",
+            "Toplam seans sayısı, satış tarihi ve varsa bitiş tarihi",
+            "Paket tutarı, alınan ödeme ve kalan borç",
+            "Cilt tipi, alerjiler ve müşterinin bildirdiği ilaç veya sağlık durumu",
+            "İmzalı onam formunun tarihi",
+          ],
+        },
+        {
+          heading: "Her seansta doldurulacak satır",
+          paragraphs: ["Formun alt kısmını tablo olarak hazırlayın ve her uygulamada yeni bir satır ekleyin:"],
+          list: [
+            "Seans numarası ve tarih",
+            "Uygulanan bölge",
+            "Cihaz, başlık ve kullanılan ayarlar (örneğin enerji ve atım sayısı)",
+            "Uygulamayı yapan kişi",
+            "Uygulama sonrası gözlem ve müşteriye verilen bilgi",
+            "Kalan seans sayısı",
+            "Müşterinin imzası veya onayı",
+            "Planlanan sonraki randevu",
+          ],
+        },
+        {
+          heading: "Kalan seans neden karışır?",
+          paragraphs: [
+            "En sık görülen neden, seansın işlem bittiğinde değil sonradan yazılmasıdır. Yoğun bir günde iki kart doldurulmadan kalırsa hafta sonunda kimse doğru sayıyı hatırlamaz.",
+            "İkinci neden birden fazla bölgenin tek satırda tutulmasıdır. Müşteri koltuk altı seansını kullanıp bacak seansını ertelediğinde \"5. seans\" ifadesi artık bir şey anlatmaz. Her bölgeyi ayrı satırda sayın.",
+            "Üçüncü neden, gelinmeyen randevular için yazılı bir kural olmamasıdır. Haber vermeden gelmeyen müşterinin seansının düşüp düşmeyeceğine baştan karar verin ve bunu paket satılırken söyleyin.",
+          ],
+        },
+        {
+          heading: "Formu saklarken dikkat edilmesi gerekenler",
+          paragraphs: [
+            "Alerji, ilaç ve sağlık durumu gibi bilgiler KVKK kapsamında özel nitelikli kişisel veridir. Formları herkesin ulaşabileceği bir yerde bırakmayın, yalnızca ihtiyaç duyan çalışanların görmesini sağlayın. Aydınlatma ve açık rıza metinleriniz için bir hukuk uzmanından destek alın.",
+            "Uygulama ayarları ve kimlere uygulama yapılamayacağı konusunda bu yazıyı değil, cihaz üreticisinin talimatlarını ve yetkili sağlık uzmanını esas alın.",
+          ],
+        },
+        {
+          heading: "Kâğıt form mu, program mı?",
+          paragraphs: [
+            "Az sayıda paket müşteriniz varsa düzenli doldurulan bir kâğıt form yeterli olabilir. Müşteri sayısı arttıkça sorun formu doldurmak değil, aradığınız bilgiyi bulmaktır: ödemesi kalanlar kim, paketi bu ay biten kim, üç aydır gelmeyen kim?",
+            "Velora'da paketi müşteriye satar, randevuyu o paketten oluşturursunuz. Randevu tamamlandığında seans otomatik düşer. Kalan seansı, kalan borcu ve son ziyareti aynı listede görürsünüz. Cihaz ayarlarını randevu veya müşteri notuna yazabilirsiniz; lazer ayarları için özel bir alan yoktur.",
+          ],
+        },
+      ],
+      relatedSlugs: ["no-show-reduction", "commission-calculation"],
+      relatedVerticalIds: ["spa"],
+    },
+    en: {
+      slug: "laser-hair-removal-session-tracking-form",
+      title: "Laser hair removal session tracking form: what to include",
+      seoTitle: "Laser Hair Removal Session Tracking Form: Fields",
+      metaDescription:
+        "The fields a laser hair removal session tracking form needs, a sample list you can copy, and how paper forms compare with digital tracking.",
+      excerpt:
+        "Trouble starts when sessions left, settings used and payments live in different places. Here is a sample field list you can copy.",
+      category: "Business Management",
+      intro:
+        "A laser hair removal session tracking form records which area a client had treated, on what date, with which settings and by whom. A good one answers two questions at once: \"How many sessions do I have left?\" and \"What did we do last time?\" Copy the fields below to build your own.",
+      sections: [
+        {
+          heading: "Top of the form: client and package",
+          paragraphs: ["Fill this part in once. It stays the same until the package is finished:"],
+          list: [
+            "Client's full name and phone number",
+            "Package bought and treatment areas",
+            "Total sessions, sale date and expiry date, if any",
+            "Package price, amount paid and balance due",
+            "Skin type, allergies, and any medication or condition the client reports",
+            "Date of the signed consent form",
+          ],
+        },
+        {
+          heading: "One row per session",
+          paragraphs: ["Make the lower part a table and add a row at every treatment:"],
+          list: [
+            "Session number and date",
+            "Area treated",
+            "Device, handpiece and settings used (for example energy and pulse count)",
+            "Who performed the treatment",
+            "What was observed afterwards and the advice given",
+            "Sessions left",
+            "Client's signature or confirmation",
+            "Next planned appointment",
+          ],
+        },
+        {
+          heading: "Why session counts go wrong",
+          paragraphs: [
+            "The most common reason is writing the session down later instead of when it ends. If two cards are left blank on a busy day, nobody remembers the right number by the weekend.",
+            "The second is keeping several areas on one line. Once a client uses an underarm session and postpones the legs, \"session 5\" no longer means anything. Count each area on its own line.",
+            "The third is having no written rule for missed appointments. Decide up front whether a no-show uses up a session, and say so when you sell the package.",
+          ],
+        },
+        {
+          heading: "Storing the form safely",
+          paragraphs: [
+            "Allergies, medication and health conditions are sensitive personal data. Don't leave forms where anyone can read them, and limit access to the staff who need it. Ask a lawyer about the privacy notice and consent wording your country requires.",
+            "For treatment settings and who should not be treated, follow the device manufacturer's instructions and a qualified health professional, not this article.",
+          ],
+        },
+        {
+          heading: "Paper form or software?",
+          paragraphs: [
+            "With only a few package clients, a paper form that is always filled in can be enough. As numbers grow, the hard part is no longer filling in the form but finding answers: who still owes money, whose package ends this month, who hasn't come in for three months?",
+            "In Velora you sell the package to the client and book appointments from it. When an appointment is completed, the session is deducted automatically. Sessions left, balance due and last visit sit in one list. You can write device settings in the appointment or client notes; there is no dedicated field for laser settings.",
+          ],
+        },
+      ],
+      relatedSlugs: ["no-show-reduction", "commission-calculation"],
+      relatedVerticalIds: ["spa"],
+    },
+  },
 ];
 
 export const getBlogPostBySlug = (locale: "tr" | "en", slug: string) =>

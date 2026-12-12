@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { verticals } from "@/lib/verticals";
+import { searchPages } from "@/lib/search-pages";
 import { blogPosts } from "@/lib/blog-posts";
 import { aiReceptionist } from "@/lib/ai-receptionist";
 
@@ -72,6 +73,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...searchPages.map((page) => ({
+      url: `${baseUrl}/${page.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+    })),
     ...verticals.map((vertical) => ({
       url: `${baseUrl}/${vertical.tr.slug}`,
       lastModified: new Date(),

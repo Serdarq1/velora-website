@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { verticals } from "@/lib/verticals";
+import { searchPages } from "@/lib/search-pages";
 import { aiReceptionist } from "@/lib/ai-receptionist";
 
 interface MenuItem {
@@ -31,6 +32,7 @@ const Footer = ({
       title: "Çözümler",
       links: [
         ...verticals.map((vertical) => ({ text: vertical.tr.name, url: `/${vertical.tr.slug}` })),
+        ...searchPages.map((page) => ({ text: page.name, url: `/${page.slug}` })),
         { text: "Yapay Zekâ Resepsiyonist", url: `/${aiReceptionist.tr.slug}` },
       ],
     },
