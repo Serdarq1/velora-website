@@ -103,6 +103,7 @@ Başvurularınızı hello@veloraappy.com adresine iletebilirsiniz.`,
     title: "Kullanım Koşulları",
     content: `VELORA KULLANIM KOŞULLARI
 YÜRÜRLÜLÜK TARİHİ: 01.04.2026
+SON GÜNCELLEME: 22.12.2026
 
 1. Taraflar
 
@@ -119,6 +120,7 @@ Kullanıcı:
 Sisteme girdiği bilgilerin doğru, güncel ve hukuka uygun olduğunu,
 Velora’yı yalnızca hukuka uygun amaçlarla kullanacağını,
 Üçüncü kişilerin haklarını ihlal eden içerik, veri veya işlem oluşturmayacağını,
+Velora’ya yüklediği fotoğraf, logo ve diğer görselleri yayımlamak için gerekli tüm haklara ve görsellerde yer alan kişilerin iznine sahip olduğunu,
 Müşterilerine ait veriler bakımından gerekli hukuki yükümlülüklere uygun hareket edeceğini
 
 kabul, beyan ve taahhüt eder.

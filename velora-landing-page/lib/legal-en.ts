@@ -99,6 +99,7 @@ You may submit your requests to hello@veloraappy.com.`,
     title: "Terms of Use",
     content: `VELORA TERMS OF USE
 EFFECTIVE DATE: 01.04.2026
+LAST UPDATED: 22.12.2026
 
 1. Parties
 
@@ -115,6 +116,7 @@ The user agrees, represents, and undertakes that they will:
 Ensure that information entered into the system is accurate, current, and lawful;
 Use Velora only for lawful purposes;
 Not create content, data, or transactions that infringe third-party rights;
+Hold all rights needed to publish the photos, logos, and other images they upload to Velora, and have the permission of the people shown in them;
 Comply with the necessary legal obligations concerning data belonging to their clients.
 
 4. Account Security

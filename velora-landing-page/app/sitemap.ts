@@ -3,8 +3,11 @@ import { verticals } from "@/lib/verticals";
 import { searchPages } from "@/lib/search-pages";
 import { blogPosts } from "@/lib/blog-posts";
 import { aiReceptionist } from "@/lib/ai-receptionist";
+import { publishedSites } from "@/lib/salon-site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.veloraappy.com";
 
   return [
@@ -114,6 +117,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(post.publishedAt),
       changeFrequency: "monthly" as const,
       priority: 0.55,
+    })),
+    ...(await publishedSites()).map((site) => ({
+      url: site.url,
+      lastModified: site.updated_at ? new Date(site.updated_at) : undefined,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
     })),
   ];
 }
