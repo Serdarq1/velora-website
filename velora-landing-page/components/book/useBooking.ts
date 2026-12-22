@@ -184,14 +184,14 @@ export const getLocalIsoDate = (value: Date) => {
 };
 
 export const formatDateLabel = (value: string, locale: BookingLocale) =>
-  new Intl.DateTimeFormat(locale === "tr" ? "tr-TR" : "en-US", {
+  new Intl.DateTimeFormat(locale === "tr" ? "tr-TR" : "en-GB", {
     weekday: "long",
     day: "numeric",
     month: "long",
   }).format(new Date(`${value}T00:00:00`));
 
 export const formatHour = (value: string, timeZone: string, locale: BookingLocale) =>
-  new Intl.DateTimeFormat(locale === "tr" ? "tr-TR" : "en-US", {
+  new Intl.DateTimeFormat(locale === "tr" ? "tr-TR" : "en-GB", {
     hour: "2-digit",
     minute: "2-digit",
     timeZone,
