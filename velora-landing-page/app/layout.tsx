@@ -72,6 +72,7 @@ export const metadata: Metadata = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://www.veloraappy.com/#organization",
   name: "Velora",
   url: "https://www.veloraappy.com",
   logo: "https://www.veloraappy.com/Velora.png",
@@ -80,10 +81,13 @@ const organizationSchema = {
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer support",
-    availableLanguage: "Turkish",
+    url: "https://www.veloraappy.com/contact",
+    availableLanguage: ["Turkish", "English"],
   },
   sameAs: [
     "https://www.instagram.com/appvelora",
+    "https://apps.apple.com/tr/app/velora/id6762641928",
+    "https://play.google.com/store/apps/details?id=com.veloraappy.dashboard.twa",
   ],
 };
 

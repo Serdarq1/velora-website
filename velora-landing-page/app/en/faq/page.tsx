@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { HelpCenter } from "@/components/HelpCenter";
 import Navigation from "@/components/Navigation";
 import { SectionIntro } from "@/components/SectionIntro";
+import { faqSchema } from "@/lib/faq";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
@@ -18,11 +19,21 @@ export const metadata: Metadata = {
       "x-default": "https://www.veloraappy.com/faq",
     },
   },
+  openGraph: {
+    locale: "en_US",
+    title: "Frequently Asked Questions | Velora",
+    description: "Answers about Velora appointments, payments, security, integrations, and salon management.",
+    url: "https://www.veloraappy.com/en/faq",
+  },
 };
 
 export default function EnglishFaqPage() {
   return (
     <main lang="en" className="overflow-x-hidden bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema("en")) }}
+      />
       <div className="px-4 pt-4 sm:px-6 sm:pt-5">
         <Navigation locale="en" />
       </div>

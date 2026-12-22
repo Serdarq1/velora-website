@@ -79,7 +79,7 @@ export const verticals: Vertical[] = [
         {
           title: "Randevu hatırlatmaları",
           description:
-            "WhatsApp, SMS ve e-posta ile otomatik hatırlatmalar gönderin, gelmeme oranını azaltın.",
+            "WhatsApp ve e-posta ile otomatik hatırlatmalar gönderin, gelmeme oranını azaltın.",
         },
         {
           title: "Ürün ve stok takibi",
@@ -159,7 +159,7 @@ export const verticals: Vertical[] = [
         },
         {
           title: "Appointment reminders",
-          description: "Automated WhatsApp, SMS, and email reminders help cut down no-shows.",
+          description: "Automated WhatsApp and email reminders help cut down no-shows.",
         },
         {
           title: "Product and stock tracking",
@@ -239,7 +239,7 @@ export const verticals: Vertical[] = [
         },
         {
           title: "Randevu hatırlatmaları",
-          description: "WhatsApp ve SMS ile otomatik hatırlatma göndererek son dakika iptallerini azaltın.",
+          description: "WhatsApp ve e-posta ile otomatik hatırlatma göndererek son dakika iptallerini azaltın.",
         },
       ],
       faqHeading: "Berberler için sık sorulan sorular",
@@ -259,7 +259,7 @@ export const verticals: Vertical[] = [
         },
         {
           question: "Randevu hatırlatmaları otomatik mi gönderiliyor?",
-          answer: "Evet. WhatsApp, SMS ve e-posta ile randevu öncesi otomatik hatırlatma gönderilir.",
+          answer: "Evet. WhatsApp ve e-posta ile randevu öncesi otomatik hatırlatma gönderilir.",
         },
       ],
       ctaTitle: "Berber dükkanınızı bugün Velora ile yönetmeye başlayın.",
@@ -306,7 +306,7 @@ export const verticals: Vertical[] = [
         },
         {
           title: "Appointment reminders",
-          description: "Automated WhatsApp and SMS reminders help reduce last-minute cancellations.",
+          description: "Automated WhatsApp and email reminders help reduce last-minute cancellations.",
         },
       ],
       faqHeading: "FAQs for barbershops",
@@ -325,7 +325,7 @@ export const verticals: Vertical[] = [
         },
         {
           question: "Are appointment reminders automatic?",
-          answer: "Yes. WhatsApp, SMS, and email reminders go out automatically before each appointment.",
+          answer: "Yes. WhatsApp and email reminders go out automatically before each appointment.",
         },
       ],
       ctaTitle: "Start running your barbershop on Velora today.",
@@ -389,7 +389,7 @@ export const verticals: Vertical[] = [
         },
         {
           question: "Retouch randevuları için otomatik hatırlatma gönderilir mi?",
-          answer: "Evet. WhatsApp, SMS ve e-posta ile randevu hatırlatmaları otomatik gönderilir.",
+          answer: "Evet. WhatsApp ve e-posta ile randevu hatırlatmaları otomatik gönderilir.",
         },
         {
           question: "Sadakat puanı sistemi nasıl çalışır?",
@@ -455,7 +455,7 @@ export const verticals: Vertical[] = [
         },
         {
           question: "Are retouch reminders sent automatically?",
-          answer: "Yes. WhatsApp, SMS, and email reminders go out automatically ahead of each appointment.",
+          answer: "Yes. WhatsApp and email reminders go out automatically ahead of each appointment.",
         },
         {
           question: "How does the reward points system work?",
@@ -514,7 +514,7 @@ export const verticals: Vertical[] = [
         },
         {
           title: "Randevu hatırlatmaları",
-          description: "WhatsApp, SMS ve e-posta ile otomatik hatırlatmalar gönderin.",
+          description: "WhatsApp ve e-posta ile otomatik hatırlatmalar gönderin.",
         },
       ],
       faqHeading: "Tırnak salonları için sık sorulan sorular",
@@ -533,7 +533,7 @@ export const verticals: Vertical[] = [
         },
         {
           question: "Randevu hatırlatmaları hangi kanallardan gönderiliyor?",
-          answer: "WhatsApp, SMS ve e-posta üzerinden otomatik hatırlatmalar gönderilir.",
+          answer: "WhatsApp ve e-posta üzerinden otomatik hatırlatmalar gönderilir.",
         },
       ],
       ctaTitle: "Tırnak salonunuzu bugün Velora ile yönetmeye başlayın.",
@@ -580,7 +580,7 @@ export const verticals: Vertical[] = [
         },
         {
           title: "Appointment reminders",
-          description: "Automated WhatsApp, SMS, and email reminders.",
+          description: "Automated WhatsApp and email reminders.",
         },
       ],
       faqHeading: "FAQs for nail salons",
@@ -599,7 +599,7 @@ export const verticals: Vertical[] = [
         },
         {
           question: "Which channels send appointment reminders?",
-          answer: "Automated reminders go out over WhatsApp, SMS, and email.",
+          answer: "Automated reminders go out over WhatsApp and email.",
         },
       ],
       ctaTitle: "Start running your nail salon on Velora today.",

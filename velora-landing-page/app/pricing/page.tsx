@@ -7,6 +7,7 @@ import { HelpCenter } from '@/components/HelpCenter';
 import Navigation from '@/components/Navigation';
 import { Pricing } from '@/components/Pricing';
 import { SectionIntro } from '@/components/SectionIntro';
+import { softwareSchema } from "@/lib/software-schema";
 import React from 'react'
 
 export const metadata: Metadata = {
@@ -32,6 +33,10 @@ export const metadata: Metadata = {
 const page = () => {
   return (
     <div className="overflow-x-hidden bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema("tr")) }}
+      />
       <div className="p-3">
         <Navigation />
       </div>

@@ -31,7 +31,7 @@ const packageFeatures: { name: string; starter: CellValue; pro: CellValue }[] = 
   { name: "Müşteri verilerini içe ve dışa aktarma, notlar ve işlem geçmişi", starter: true, pro: true },
   { name: "Sadakat puanı sistemi", starter: true, pro: true },
   { name: "Danışmanlık formu yüklemeleri", starter: true, pro: true },
-  { name: "Randevu hatırlatmaları (WhatsApp, SMS ve e-posta)", starter: true, pro: true },
+  { name: "Randevu hatırlatmaları (WhatsApp ve e-posta)", starter: true, pro: true },
   { name: "Google Takvim ile senkronizasyon", starter: true, pro: true },
   { name: "Mesaj kredisi cüzdanı", starter: true, pro: true },
   { name: "Pazarlama kampanyaları (WhatsApp, SMS, E-posta)", starter: false, pro: true },

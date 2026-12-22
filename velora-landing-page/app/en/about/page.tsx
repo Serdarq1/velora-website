@@ -19,6 +19,12 @@ export const metadata: Metadata = {
       "x-default": "https://www.veloraappy.com/about",
     },
   },
+  openGraph: {
+    locale: "en_US",
+    title: "About Velora",
+    description: "Learn how Velora helps beauty salons simplify daily operations, serve clients better, and grow with confidence.",
+    url: "https://www.veloraappy.com/en/about",
+  },
 };
 
 const appSignUpURL = "https://dashboard.veloraappy.com/sign-up";

@@ -79,7 +79,7 @@ export const aiReceptionist: { tr: AiReceptionistCopy; en: AiReceptionistCopy } 
       },
       {
         title: "Otomatik randevu hatırlatmaları",
-        description: "Randevu oluşturulduktan sonra WhatsApp, SMS ve e-posta ile otomatik hatırlatma gönderilir.",
+        description: "Randevu oluşturulduktan sonra WhatsApp ve e-posta ile otomatik hatırlatma gönderilir.",
       },
     ],
     faqHeading: "Yapay zekâ resepsiyonist hakkında sık sorulan sorular",
@@ -140,7 +140,7 @@ export const aiReceptionist: { tr: AiReceptionistCopy; en: AiReceptionistCopy } 
       { title: "WhatsApp and Instagram DM integration", description: "Messages from both channels come together in one panel." },
       { title: "One unified inbox", description: "Every client conversation in a single inbox — nothing gets missed." },
       { title: "AI business coach", description: "Ask about occupancy, client retention, and revenue, and get data-backed suggestions." },
-      { title: "Automatic appointment reminders", description: "Once booked, WhatsApp, SMS, and email reminders go out automatically." },
+      { title: "Automatic appointment reminders", description: "Once booked, WhatsApp and email reminders go out automatically." },
     ],
     faqHeading: "FAQs about the AI receptionist",
     faq: [

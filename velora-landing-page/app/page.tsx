@@ -13,6 +13,7 @@ import { Footer } from "@/components/Footer";
 import { CallToAction } from "@/components/CallToAction";
 import { Faq } from "@/components/Faq";
 import { AppStore } from "@/components/AppStore";
+import { softwareSchema } from "@/lib/software-schema";
 
 export const metadata: Metadata = {
   title: "Kuaför ve Güzellik Salonu Randevu Programı | Velora",
@@ -37,6 +38,10 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema("tr")) }}
+      />
       <Hero />
       <AppStore className="mt-0 pb-16 sm:pb-20" />
       <div id="features" className="scroll-mt-8">

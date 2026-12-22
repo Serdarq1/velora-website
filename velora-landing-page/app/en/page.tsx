@@ -13,6 +13,7 @@ import { Footer } from "@/components/Footer";
 import { CallToAction } from "@/components/CallToAction";
 import { Faq } from "@/components/Faq";
 import { AppStore } from "@/components/AppStore";
+import { softwareSchema } from "@/lib/software-schema";
 
 export const metadata: Metadata = {
   title: { absolute: "Salon Management & Booking Software | Velora" },
@@ -38,6 +39,10 @@ export const metadata: Metadata = {
 export default function EnglishHome() {
   return (
     <main lang="en">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema("en")) }}
+      />
       <Hero locale="en" />
       <AppStore locale="en" className="mt-0 pb-16 sm:pb-20" />
       <div id="features" className="scroll-mt-8">

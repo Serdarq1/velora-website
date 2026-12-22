@@ -5,6 +5,7 @@ import { Footer } from '@/components/Footer'
 import { HelpCenter } from '@/components/HelpCenter'
 import Navigation from '@/components/Navigation'
 import { SectionIntro } from '@/components/SectionIntro'
+import { faqSchema } from '@/lib/faq'
 import React from 'react'
 
 export const metadata: Metadata = {
@@ -27,100 +28,13 @@ export const metadata: Metadata = {
   },
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Velora işletmemin büyümesine nasıl yardımcı olur?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Velora, günlük operasyonunuzu düzenlemenin yanı sıra işletmenizi verilerle yönetmenizi sağlar. Gelir, müşteri ve ekip performansını tek ekranda izleyebilirsiniz.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Gizli veya ek bir ücret var mı?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Hayır. Starter ve Pro planlarına dâhil olan tüm özellikler üyelik öncesinde açıkça belirtilir; gizli maliyet bulunmaz.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Velora hangi işletmeler için uygundur?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Velora; kuaförler, berberler, kaş ve kirpik stüdyoları, tırnak salonları, spa merkezleri ve benzeri güzellik işletmeleri için geliştirilmiştir.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Velora randevuya gelmeme oranını azaltır mı?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Evet. Otomatik randevu hatırlatmaları, unutulan randevuların ve son dakika iptallerinin azaltılmasına yardımcı olur.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Salonda değilken bilgilerime erişebilir miyim?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Evet. İnternet bağlantınız olduğu sürece telefon, tablet veya bilgisayarınızdan Velora'ya erişebilirsiniz.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Müşterilerim çevrim içi randevu oluşturabilir mi?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Evet. İşletmenize özel randevu bağlantısını paylaşarak müşterilerinizin uygun saatleri görmesini ve doğrudan randevu oluşturmasını sağlayabilirsiniz.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "WhatsApp ve Instagram üzerinden randevu alabilir miyim?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Evet. WhatsApp ve Instagram entegrasyonları sayesinde müşteri mesajlarını tek panelden yönetebilir, talepleri hızla randevuya dönüştürebilirsiniz.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Verilerim güvende mi?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Evet. Verileriniz güvenli sunucularda saklanır. Sistem, veri güvenliğini ve hizmet sürekliliğini koruyacak şekilde yapılandırılmıştır.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Velora'yı kullanmak kolay mı?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Evet. Velora, teknik bilgi gerektirmeyen sade ve anlaşılır bir arayüze sahiptir.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Velora'yı kullanmadan önce deneyebilir miyim?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Evet. Ücretsiz başlayarak Velora'nın iş akışınıza ve işletmenizin ihtiyaçlarına uygunluğunu değerlendirebilirsiniz.",
-      },
-    },
-  ],
-};
-
 const page = () => {
   return (
    <div className='overflow-x-hidden bg-background'>
     <script
       id="schema-faq"
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema("tr")) }}
     />
     <div className='p-3'>
         <Navigation />

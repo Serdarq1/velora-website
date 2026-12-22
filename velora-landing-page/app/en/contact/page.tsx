@@ -18,6 +18,12 @@ export const metadata: Metadata = {
       "x-default": "https://www.veloraappy.com/contact",
     },
   },
+  openGraph: {
+    locale: "en_US",
+    title: "Contact | Velora",
+    description: "Contact the Velora team for product questions, pricing, onboarding, or support.",
+    url: "https://www.veloraappy.com/en/contact",
+  },
 };
 
 export default function EnglishContactPage() {

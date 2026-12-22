@@ -7,6 +7,7 @@ import { HelpCenter } from "@/components/HelpCenter";
 import Navigation from "@/components/Navigation";
 import { Pricing } from "@/components/Pricing";
 import { SectionIntro } from "@/components/SectionIntro";
+import { softwareSchema } from "@/lib/software-schema";
 
 export const metadata: Metadata = {
   title: "Salon Software Pricing",
@@ -19,11 +20,21 @@ export const metadata: Metadata = {
       "x-default": "https://www.veloraappy.com/pricing",
     },
   },
+  openGraph: {
+    locale: "en_US",
+    title: "Salon Software Pricing | Velora",
+    description: "Compare Velora Starter and Pro plans and choose the right tools for your salon.",
+    url: "https://www.veloraappy.com/en/pricing",
+  },
 };
 
 export default function EnglishPricingPage() {
   return (
     <main lang="en" className="overflow-x-hidden bg-background">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema("en")) }}
+      />
       <div className="px-4 pt-4 sm:px-6 sm:pt-5">
         <Navigation locale="en" />
       </div>

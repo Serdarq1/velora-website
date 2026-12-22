@@ -69,7 +69,7 @@ export const blogPosts: BlogPost[] = [
         {
           heading: "Velora bu süreçte nasıl yardımcı olur?",
           paragraphs: [
-            "Bu adımların hepsini elle takip etmek — kimin ne zaman hatırlatılacağını hesaplamak, mesajları tek tek göndermek, yanıtları takip etmek — başlı başına bir iş yüküdür. Velora, randevu oluşturulduğu anda hatırlatma sürecini otomatik olarak devreye alır: WhatsApp, SMS ve e-posta üzerinden randevu öncesinde otomatik hatırlatmalar gönderilir, siz veya ekibiniz bunun için ayrıca zaman harcamaz.",
+            "Bu adımların hepsini elle takip etmek — kimin ne zaman hatırlatılacağını hesaplamak, mesajları tek tek göndermek, yanıtları takip etmek — başlı başına bir iş yüküdür. Velora, randevu oluşturulduğu anda hatırlatma sürecini otomatik olarak devreye alır: WhatsApp ve e-posta üzerinden randevu öncesinde otomatik hatırlatmalar gönderilir, siz veya ekibiniz bunun için ayrıca zaman harcamaz.",
             "Ayrıca müşterilerin randevularını kendi online randevu sayfanızdan oluşturması, saat ve hizmet konusunda baştan netlik sağlayarak unutma riskini azaltır; çünkü müşteri süreci kendisi yönetmiştir. Tüm randevular ve müsaitlik tek takvimde göründüğü için, iptal olan bir saati yeniden doldurmak da daha hızlı olur.",
           ],
         },
@@ -117,7 +117,7 @@ export const blogPosts: BlogPost[] = [
         {
           heading: "How Velora helps with this",
           paragraphs: [
-            "Tracking all of this manually — working out who needs a reminder and when, sending messages one by one, following up on replies — is a job in itself. Velora automates the reminder process the moment a booking is created: WhatsApp, SMS, and email reminders go out automatically ahead of the appointment, without you or your team spending extra time on it.",
+            "Tracking all of this manually — working out who needs a reminder and when, sending messages one by one, following up on replies — is a job in itself. Velora automates the reminder process the moment a booking is created: WhatsApp and email reminders go out automatically ahead of the appointment, without you or your team spending extra time on it.",
             "Letting clients book directly through your own online booking page also builds in clarity around time and service from the start, since the client manages the process themselves. And because every appointment and staff availability slot lives on one calendar, refilling a cancelled slot is faster too.",
           ],
         },
