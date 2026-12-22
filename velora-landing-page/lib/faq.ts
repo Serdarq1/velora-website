@@ -68,7 +68,7 @@ export const faqItems = {
     {
       question: "Başka bir sistemdeki verilerimi Velora'ya aktarabilir miyim?",
       answer:
-        "Evet. Mevcut müşteri kayıtlarınızı ve temel işletme verilerinizi planlı bir geçiş süreciyle Velora'ya aktarabilirsiniz.",
+        "Evet, üstelik ücretsiz. Mevcut müşteri kayıtlarınızı ve temel işletme verilerinizi planlı bir geçiş süreciyle Velora'ya aktarıyoruz.",
     },
     {
       question: "Velora'yı kullanmak kolay mı?",
@@ -114,7 +114,7 @@ export const faqItems = {
     { question: "Can my team access all information?", answer: "No. You control each team member’s access, so everyone only sees the information they need." },
     { question: "Is my data secure?", answer: "Yes. Your data is stored on secure servers designed for reliability and data protection." },
     { question: "Can I export my data?", answer: "Yes. You remain in control of your business data and can export it when needed." },
-    { question: "Can I move data from another system?", answer: "Yes. Existing client data and essential information can be migrated with a planned process." },
+    { question: "Can I move data from another system?", answer: "Yes, and it is free. We move your existing client records and essential business data to Velora with a planned process." },
     { question: "Is Velora easy to use?", answer: "Yes. Velora is designed to be simple and intuitive, without requiring technical expertise." },
     { question: "Can clients book online?", answer: "Yes. Share your booking link so clients can view available times and book directly." },
     { question: "Can I book through WhatsApp and Instagram?", answer: "Yes. Connect WhatsApp and Instagram to manage client messages in one place and turn requests into bookings. In the Pro plan, the AI receptionist can reply and book for you." },

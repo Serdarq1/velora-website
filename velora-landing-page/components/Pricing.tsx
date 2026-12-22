@@ -84,6 +84,7 @@ const pricingContent: Record<Locale, {
   monthlyToggle: string;
   yearlyToggle: string;
   introductoryOffer: string;
+  freeSwitch: string;
   featuresLabel: string;
   plans: PricingPlan[];
 }> = {
@@ -95,6 +96,7 @@ const pricingContent: Record<Locale, {
     monthlyToggle: "Aylık",
     yearlyToggle: "Yıllık",
     introductoryOffer: "İlk 14 gün ücretsiz, kart gerekmez.",
+    freeSwitch: "Başka bir program mı kullanıyorsunuz? Müşteri kayıtlarınızı ve temel işletme verilerinizi Velora'ya ücretsiz aktarıyoruz.",
     featuresLabel: "Plana dâhil özellikler",
     plans: [
       {
@@ -106,11 +108,14 @@ const pricingContent: Record<Locale, {
         features: [
           { text: "Sınırsız randevu, müşteri ve hizmet" },
           { text: "5 ekip üyesine kadar kullanım" },
-          { text: "Gelişmiş takvim, yönetim paneli ve çevrim içi randevu" },
+          { text: "Gelişmiş takvim ve yönetim paneli" },
+          { text: "Salonunuza özel web sitesi ve çevrim içi randevu (salonunuz.veloraappy.com)" },
           { text: "Ekip yönetimi, yetkilendirme, izin ve vardiya takibi" },
           { text: "Maaş, ödeme, prim ve komisyon takibi" },
           { text: "Detaylı müşteri, ekip ve ciro analizleri" },
           { text: "Stok, tedarikçi, satış ve gider yönetimi" },
+          { text: "Paket satışı, seans ve kalan ödeme takibi" },
+          { text: "Ziyaret sonrası otomatik değerlendirme isteği ve Google yorum bağlantısı" },
           { text: "Müşteri verilerini içe ve dışa aktarma, notlar ve işlem geçmişi" },
           { text: "Sadakat puanı sistemi ve danışmanlık formları" },
           { text: "WhatsApp ve e-posta ile randevu hatırlatmaları" },
@@ -141,6 +146,7 @@ const pricingContent: Record<Locale, {
           { text: "Müşteri geri kazanımı ve doğum günü otomasyonları" },
           { text: "Kampanya geçmişi ve performans analizleri" },
           { text: "Kesintisiz mesajlaşma için otomatik kredi yükleme" },
+          { text: "Web sitenizde WhatsApp düğmesi ve Velora bağlantısını gizleme seçeneği" },
           { text: "Müşteri geri kazanım uyarıları" },
         ],
         button: {
@@ -158,6 +164,7 @@ const pricingContent: Record<Locale, {
     monthlyToggle: "Monthly",
     yearlyToggle: "Yearly",
     introductoryOffer: "Free for the first 14 days, no card needed.",
+    freeSwitch: "Using another system? We move your client records and essential business data to Velora for free.",
     featuresLabel: "All features included",
     plans: [
       {
@@ -169,11 +176,14 @@ const pricingContent: Record<Locale, {
         features: [
           { text: "Unlimited appointments, clients and services" },
           { text: "Up to 5 staff members" },
-          { text: "Full calendar, dashboard and online booking" },
+          { text: "Full calendar and dashboard" },
+          { text: "Your own salon website with online booking: your-salon.veloraappy.com" },
           { text: "Staff management, permissions, shifts and leave" },
           { text: "Staff payroll, payments and commission tracking" },
           { text: "Detailed client, staff and revenue analytics" },
           { text: "Inventory, suppliers, sales and expenses" },
+          { text: "Package sales with session and balance tracking" },
+          { text: "Automatic review requests after visits, with your Google review link" },
           { text: "Client import/export, notes and history" },
           { text: "Reward points and consultation form uploads" },
           { text: "WhatsApp and email appointment reminders" },
@@ -200,6 +210,7 @@ const pricingContent: Record<Locale, {
           { text: "Marketing campaigns: WhatsApp, SMS and email blasts" },
           { text: "Automations that win back clients and celebrate birthdays" },
           { text: "Campaign history and performance analytics" },
+          { text: "WhatsApp button on your website, and the option to hide the Velora link" },
           { text: "Client retention alerts before regulars slip away" },
         ],
         button: { text: "Get started", url: appSignUpURL },
@@ -229,6 +240,7 @@ const Pricing = ({
           <p className="rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
             {content.introductoryOffer}
           </p>
+          <p className="max-w-xl text-sm text-pretty text-foreground sm:text-base">{content.freeSwitch}</p>
           <div className="inline-flex rounded-full border p-1">
             {(["monthly", "yearly"] as const).map((option) => (
               <button
