@@ -20,33 +20,17 @@ const appSignUpURL = "https://dashboard.veloraappy.com/sign-up"
 // Keep in sync with TIER_PLANS in the dashboard API (billing.py).
 const PRICES = {
   tr: {
-    starter: { monthly: "1250₺", yearly: "10000₺" },
-    pro: { monthly: "3000₺", yearly: "25000₺" },
+    starter: { monthly: 1250, yearly: 10000 },
+    pro: { monthly: 3000, yearly: 25000 },
   },
   en: {
-    starter: { monthly: "$25", yearly: "$200" },
-    pro: { monthly: "$65", yearly: "$540" },
+    starter: { monthly: 25, yearly: 200 },
+    pro: { monthly: 65, yearly: 540 },
   },
 } as const;
 
-const multiplyPrice = (price: string, multiplier: number) => {
-  const match = price.match(/^(\D*)\s*([\d.,]+)\s*(\D*)$/);
-
-  if (!match) {
-    return price;
-  }
-
-  const [, prefix, amount, suffix] = match;
-  const normalizedAmount = Number(
-    amount.replace(/[.,](?=\d{3}(\D|$))/g, "").replace(",", "."),
-  );
-
-  if (!Number.isFinite(normalizedAmount)) {
-    return price;
-  }
-
-  return `${prefix}${normalizedAmount * multiplier}${suffix}`;
-};
+const formatPrice = (value: number, locale: Locale) =>
+  locale === "tr" ? `${value.toLocaleString("tr-TR")}₺` : `$${value.toLocaleString("en-US")}`;
 
 interface PricingFeature {
   text: string;
@@ -56,8 +40,8 @@ interface PricingPlan {
   id: "starter" | "pro";
   name: string;
   description: string;
-  monthlyPrice: string;
-  yearlyPrice: string;
+  monthlyPrice: number;
+  yearlyPrice: number;
   highlight?: boolean;
   badge?: string;
   features: PricingFeature[];
@@ -80,7 +64,10 @@ const pricingContent: Record<Locale, {
   heading: string;
   description: string;
   monthlyLabel: string;
-  yearlyLabel: string;
+  billedMonthly: string;
+  billedYearly: (total: string) => string;
+  yearlySaving: (amount: string) => string;
+  yearlyNudge: (price: string) => string;
   monthlyToggle: string;
   yearlyToggle: string;
   introductoryOffer: string;
@@ -92,7 +79,10 @@ const pricingContent: Record<Locale, {
     heading: "İhtiyacınıza uygun planı seçin",
     description: "Tüm özellikler ve ücretler açık; planınızı güvenle seçin.",
     monthlyLabel: "/ay",
-    yearlyLabel: "/yıl",
+    billedMonthly: "Aylık faturalandırılır",
+    billedYearly: (total) => `Yıllık ${total} olarak faturalandırılır`,
+    yearlySaving: (amount) => `Aylık ödemeye göre yılda ${amount} daha az`,
+    yearlyNudge: (price) => `Yıllık ödemede ayda ${price}`,
     monthlyToggle: "Aylık",
     yearlyToggle: "Yıllık",
     introductoryOffer: "İlk 14 gün ücretsiz, kart gerekmez.",
@@ -160,7 +150,10 @@ const pricingContent: Record<Locale, {
     heading: "Pricing",
     description: "Choose the plan that fits your salon.",
     monthlyLabel: "/mo",
-    yearlyLabel: "/yr",
+    billedMonthly: "Billed monthly",
+    billedYearly: (total) => `Billed yearly for ${total}`,
+    yearlySaving: (amount) => `${amount} less a year than paying monthly`,
+    yearlyNudge: (price) => `${price} a month when paid yearly`,
     monthlyToggle: "Monthly",
     yearlyToggle: "Yearly",
     introductoryOffer: "Free for the first 14 days, no card needed.",
@@ -226,7 +219,7 @@ const Pricing = ({
   locale = "tr",
 }: PricingProps) => {
   const content = pricingContent[locale];
-  const [period, setPeriod] = useState<"monthly" | "yearly">("monthly");
+  const [period, setPeriod] = useState<"monthly" | "yearly">("yearly");
 
   return (
     <>
@@ -275,15 +268,31 @@ const Pricing = ({
                     <p>{plan.name}</p>
                   </CardTitle>
                   <p className="text-sm text-muted-foreground">{plan.description}</p>
-                 {period === "yearly" ?  <span className="-mb-2 line-through">{multiplyPrice(plan.monthlyPrice, 12)}</span> : ""}
                   <div className="flex items-end">
                     <span className="text-4xl font-semibold">
-                      {period === "monthly" ? plan.monthlyPrice : plan.yearlyPrice}
+                      {formatPrice(period === "yearly" ? Math.round(plan.yearlyPrice / 12) : plan.monthlyPrice, locale)}
                     </span>
-                    <span className="text-2xl font-semibold text-muted-foreground">
-                      {period === "monthly" ? content.monthlyLabel : content.yearlyLabel}
-                    </span>
+                    <span className="text-2xl font-semibold text-muted-foreground">{content.monthlyLabel}</span>
                   </div>
+                  {period === "yearly" ? (
+                    <>
+                      <p className="text-sm text-foreground">{content.billedYearly(formatPrice(plan.yearlyPrice, locale))}</p>
+                      <p className="text-sm font-medium text-primary">
+                        {content.yearlySaving(formatPrice(plan.monthlyPrice * 12 - plan.yearlyPrice, locale))}
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="text-sm text-foreground">{content.billedMonthly}</p>
+                      <button
+                        type="button"
+                        onClick={() => setPeriod("yearly")}
+                        className="cursor-pointer justify-self-start text-left text-sm font-medium text-primary underline underline-offset-2"
+                      >
+                        {content.yearlyNudge(formatPrice(Math.round(plan.yearlyPrice / 12), locale))}
+                      </button>
+                    </>
+                  )}
                 </CardHeader>
                 <CardContent className="relative z-20">
                   <Separator className="mb-6" />

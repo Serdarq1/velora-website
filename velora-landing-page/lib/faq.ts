@@ -8,7 +8,7 @@ export const faqItems = {
     {
       question: "Velora'nın fiyatı ne kadar?",
       answer:
-        "Türkiye'de Starter planı aylık 1.250 TL, Pro planı aylık 3.000 TL'dir. Yıllık ödemede Starter 10.000 TL, Pro 25.000 TL'dir. İlk 14 gün ücretsizdir ve kart bilgisi gerekmez.",
+        "Türkiye'de Starter planı aylık 1.250 TL, Pro planı aylık 3.000 TL'dir. Yıllık ödemede Starter 10.000 TL (ayda yaklaşık 833 TL), Pro 25.000 TL'dir (ayda yaklaşık 2.083 TL). İlk 14 gün ücretsizdir ve kart bilgisi gerekmez.",
     },
     {
       question: "Velora'nın yapay zekâ resepsiyonisti ne yapar?",
@@ -103,7 +103,7 @@ export const faqItems = {
   ],
   en: [
     { question: "What is Velora?", answer: "Velora is booking and salon management software for hair salons, barbers, beauty salons, brow and lash studios, nail salons, and spas. It keeps appointments, clients, staff, commission, stock, and finances in one place, and works in English and Turkish on the web, iOS, and Android." },
-    { question: "How much does Velora cost?", answer: "Outside Türkiye, Starter costs $25 a month or $200 a year, and Pro costs $65 a month or $540 a year. The first 14 days are free and no card is needed." },
+    { question: "How much does Velora cost?", answer: "Outside Türkiye, Starter costs $25 a month or $200 a year (about $17 a month), and Pro costs $65 a month or $540 a year ($45 a month). The first 14 days are free and no card is needed." },
     { question: "What does Velora's AI receptionist do?", answer: "The AI receptionist in the Pro plan answers WhatsApp and Instagram messages, finds open times, and adds the booking straight to the salon's calendar." },
     { question: "What is Velora's official website?", answer: "The official website of Velora, the salon management software, is www.veloraappy.com. Other companies and apps also use the name Velora, and veloraappy.com is not connected to them." },
     { question: "How can Velora help my business grow?", answer: "Velora helps you understand your business, not just manage appointments. Track revenue, clients, and team performance to see what is working best." },
