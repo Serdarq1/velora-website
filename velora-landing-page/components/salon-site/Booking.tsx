@@ -78,10 +78,12 @@ export default function Booking({ data, t: site, initialServiceIds, homeHref, te
   }, [step, done]);
 
   const go = (next: number) => { moved.current = true; setWarning(""); b.setStep(next); };
+  // The preview reads the services before the site is live, so the rule is applied here as well.
+  const hidePrices = Boolean(data.site.hide_prices);
   const chosen = b.selectedServices;
   const currency = (value: string | null) => value || salon.currency;
   const minutes = chosen.reduce((sum, service) => sum + (service.duration_min ?? 0), 0);
-  const priced = chosen.length > 0 && chosen.every((service) => service.price != null);
+  const priced = !hidePrices && chosen.length > 0 && chosen.every((service) => service.price != null);
   const total = priced ? money(chosen.reduce((sum, service) => sum + Number(service.price), 0), currency(chosen[0].currency), language) : null;
   const zone = b.availability?.timezone ?? salon.timezone;
   const hour = (value: string) => formatHour(value, zone, language);
@@ -110,7 +112,7 @@ export default function Booking({ data, t: site, initialServiceIds, homeHref, te
     </header>
   );
   const shell = (inner: React.ReactNode, state: string) => (
-    <div className={`bk bk-${template}`} data-state={state}>{inner}</div>
+    <div className={`bk bk-${template}`} data-state={state} data-prices={hidePrices ? "off" : undefined}>{inner}</div>
   );
 
   if (b.pageState === "error" || b.pageState === "disabled") {
@@ -124,14 +126,14 @@ export default function Booking({ data, t: site, initialServiceIds, homeHref, te
       {chosen.length ? (
         <ul>
           {chosen.map((service) => (
-            <li key={service.id}><span>{service.service_name}</span><i aria-hidden /><b>{service.price != null ? money(Number(service.price), currency(service.currency), language) : site.from}</b></li>
+            <li key={service.id}><span>{service.service_name}</span><i aria-hidden />{hidePrices ? null : <b>{service.price != null ? money(Number(service.price), currency(service.currency), language) : site.from}</b>}</li>
           ))}
         </ul>
       ) : <p className="bk-soft">{c.empty}</p>}
       {formData.date ? <p className="bk-when">{formatDateLabel(formData.date, language)}{slotLabel ? `, ${slotLabel}` : ""}</p> : null}
       {staffName && staffName !== c.anyone && chosen.length ? <p>{staffName}</p> : null}
-      {chosen.length ? (
-        <p className="bk-total"><span>{c.total}{minutes ? `, ${duration(minutes, site)}` : ""}</span><i aria-hidden /><b>{total ?? site.from}</b></p>
+      {chosen.length && (minutes || !hidePrices) ? (
+        <p className="bk-total"><span>{c.total}{minutes && !hidePrices ? `, ${duration(minutes, site)}` : ""}</span><i aria-hidden /><b>{hidePrices ? duration(minutes, site) : total ?? site.from}</b></p>
       ) : null}
     </div>
   );
@@ -165,7 +167,7 @@ export default function Booking({ data, t: site, initialServiceIds, homeHref, te
               <span className="bk-service-name">{service.service_name}{service.description ? <small>{service.description}</small> : null}</span>
               <i aria-hidden />
               <span className="bk-service-time">{service.duration_min ? duration(service.duration_min, site) : ""}</span>
-              <b>{service.price != null ? money(Number(service.price), currency(service.currency), language) : site.from}</b>
+              {hidePrices ? null : <b>{service.price != null ? money(Number(service.price), currency(service.currency), language) : site.from}</b>}
             </label>
           ))}
         </fieldset>
@@ -345,7 +347,7 @@ export default function Booking({ data, t: site, initialServiceIds, homeHref, te
         ))}
         {!onePage && step < 3 ? (
           <div className="bk-bar">
-            <p aria-live="polite">{chosen.length ? <><strong>{total ?? site.from}</strong><span>{step === 2 && stages[1].answer ? stages[1].answer : `${chosen.length} ${site.selected}${minutes ? `, ${duration(minutes, site)}` : ""}`}</span></> : <span>{c.pickFirst}</span>}</p>
+            <p aria-live="polite">{chosen.length ? <>{hidePrices ? null : <strong>{total ?? site.from}</strong>}<span>{step === 2 && stages[1].answer ? stages[1].answer : `${chosen.length} ${site.selected}${minutes ? `, ${duration(minutes, site)}` : ""}`}</span></> : <span>{c.pickFirst}</span>}</p>
             <button type="button" className="button" disabled={!nextReady} onClick={() => go(step + 1)}>{c.next}</button>
           </div>
         ) : null}

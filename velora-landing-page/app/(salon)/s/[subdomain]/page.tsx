@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import SitePage from "@/components/salon-site/SitePage";
 import { look } from "@/components/salon-site/look";
+import { siteTitle } from "@/components/salon-site/title";
 import { faqData, siteView, structuredData } from "@/components/salon-site/view";
 import { loadSite, type SiteTemplate } from "@/lib/salon-site";
 import "@/components/salon-site/site.css";
@@ -34,8 +35,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const { data, token } = await load(props);
   if (!data) return { title: "404", robots: { index: false } };
   const { site, salon } = data;
-  const place = salon.district || salon.city;
-  const title = place ? `${salon.name} · ${place}` : salon.name;
+  const title = siteTitle(salon, site.language);
   const description = site.tagline || site.about?.slice(0, 155) || undefined;
   return {
     title,

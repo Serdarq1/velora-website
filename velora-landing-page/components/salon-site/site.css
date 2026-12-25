@@ -394,6 +394,7 @@ main > .plain + .plain { padding-top: 0; }
 .m-services .row-main { grid-row: 1; }
 .m-services .row-name { display: flex; align-items: baseline; gap: 8px; }
 .m-services .row-name::after { content: ""; flex: 1; min-width: 12px; border-bottom: 2px dotted color-mix(in oklab, currentColor 45%, transparent); }
+.m-services .row:has(.row-price:empty) .row-name::after { display: none; }
 .m-services .row-time { grid-row: 2; grid-column: 1; }
 .m-services .row-price { grid-row: 1; grid-column: 2; align-self: start; }
 .m-services .row-mark { grid-row: 1 / span 2; grid-column: 3; }

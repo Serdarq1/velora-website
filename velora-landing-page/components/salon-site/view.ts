@@ -1,3 +1,4 @@
+import { businessKind } from "./title";
 import type { DayHours, SalonSite, SectionKey, SiteService } from "@/lib/salon-site";
 
 export const DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"] as const;
@@ -39,7 +40,14 @@ const COPY = {
   },
 } as const;
 
-export type SiteCopy = (typeof COPY)["tr"] | (typeof COPY)["en"];
+/** What a salon that hides its prices says instead. */
+const NO_PRICES = {
+  tr: { services: "Hizmetler", pick: "İstediğiniz hizmetleri seçin, toplam süreyi görün", from: "" },
+  en: { services: "Services", pick: "Pick what you’d like and see the total time", from: "" },
+};
+
+type PriceWords = keyof (typeof NO_PRICES)["tr"];
+export type SiteCopy = Omit<(typeof COPY)["tr"] | (typeof COPY)["en"], PriceWords> & Record<PriceWords, string>;
 
 const ORDER: SectionKey[] = ["about", "services", "gallery", "team", "reviews", "faq", "visit"];
 const MENU_ORDER: SectionKey[] = ["services", "about", ...ORDER.slice(2)];
@@ -74,7 +82,7 @@ export const instagramHref = (site: { instagram_handle: string | null }) =>
   site.instagram_handle ? `https://www.instagram.com/${site.instagram_handle}/` : null;
 
 export function siteView({ site, salon, services }: SalonSite, preview?: string) {
-  const t: SiteCopy = COPY[site.language];
+  const t: SiteCopy = { ...COPY[site.language], ...(site.hide_prices ? NO_PRICES[site.language] : {}) };
   // A preview always opens on Velora's own address; a live page uses the salon's.
   const homeHref = preview ? `/s/${site.subdomain}?preview=${encodeURIComponent(preview)}` : site.url;
   const bookHref = preview
@@ -134,7 +142,7 @@ export function faqData({ site }: SalonSite) {
 export function structuredData({ site, salon }: SalonSite) {
   return {
     "@context": "https://schema.org",
-    "@type": SCHEMA_TYPES[salon.business_type ?? ""] ?? "HealthAndBeautyBusiness",
+    "@type": SCHEMA_TYPES[businessKind(salon.business_type)] ?? "HealthAndBeautyBusiness",
     name: salon.name,
     url: site.url,
     description: site.about || site.tagline || undefined,

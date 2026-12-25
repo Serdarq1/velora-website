@@ -32,6 +32,8 @@ export type SalonSite = {
     /** Empty = the design's own order. */
     section_order: SectionKey[];
     hidden_sections: SectionKey[];
+    /** The API already leaves the prices out; this drops the words about them. */
+    hide_prices?: boolean;
     announcement: string | null;
     faq: { question: string; answer: string }[];
     language: "tr" | "en";

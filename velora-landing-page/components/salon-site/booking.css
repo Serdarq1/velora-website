@@ -213,6 +213,8 @@
 .bk-menu .bk-service > i, .bk-menu .bk-sum i { display: block; min-width: 12px; border-bottom: 2px dotted color-mix(in oklab, currentColor 45%, transparent); }
 .bk-menu .bk-sum i { flex: 1; }
 .bk-menu .bk-service-time { display: none; }
+.bk-menu[data-prices="off"] .bk-service-time { display: block; }
+.bk[data-prices="off"] .bk-sum li i { display: none; }
 .site .bk-menu .bk-month button { border: 1px solid transparent; }
 .site .bk-menu .bk-month button:not(:disabled) { border-color: var(--line); }
 .bk-menu .bk-side { grid-area: 2 / 2; position: sticky; top: 24px; align-self: start; }
