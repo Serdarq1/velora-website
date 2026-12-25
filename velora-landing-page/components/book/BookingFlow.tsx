@@ -23,8 +23,8 @@ export default function BookingFlow({ slug }: { slug: string }) {
   const {
     locale, step, setStep, salon, services, availability, setAvailability, selectedSlot, setSelectedSlot, formData, setFormData, pageState, availabilityState, setAvailabilityState, submitState, setSubmitState, pageError, availabilityError, setAvailabilityError, submitError, setSubmitError, bookingResult, setBookingResult, successMessage, setSuccessMessage, staffOptions, staffState, staffError, availableDates, setAvailableDates, dateState, setDateState, dateError, setDateError, activeCategory, consentCheckboxes, setConsentCheckboxes, consultationAnswers, consultationState, consultationError, categoriesScrollRef, categorySectionRefs, categoryButtonRefs, t, salonLogoUrl, changeLocale, selectedServices, selectedStaffName, totalSelectedDuration, totalSelectedPrice, bookingCurrency, categories, servicesByCategory, updateForm, toggleService, consentServices, requiresConsent, visibleConsultationAssignments, areConsultationFormsComplete, canGoNext, patchConsultationAnswer, scrollCategories, scrollToCategory, prevStep, submitBooking, nextStep,
   } = useBooking({ slug });
-  // A salon that hides its prices sends none at all.
-  const noPrices = services.length > 0 && services.every((service) => service.price == null);
+  // A total that skips a service without a price would be too low, so it is left out.
+  const noTotal = (services.length > 0 && services.every((service) => service.price == null)) || selectedServices.some((service) => service.price == null);
   const stepItems = [
     { id: 1, icon: Scissors, label: t.service },
     { id: 2, icon: Calendar, label: t.date },
@@ -200,7 +200,7 @@ export default function BookingFlow({ slug }: { slug: string }) {
                   </span>
                 </div>
               ) : null}
-              {selectedServices.length && !noPrices ? (
+              {selectedServices.length && !noTotal ? (
                 <div className="flex items-center justify-between gap-4 border-t border-zinc-200 pt-3 text-zinc-950">
                   <span className="font-semibold">{t.total}</span>
                   <span className="font-semibold">
@@ -259,7 +259,7 @@ export default function BookingFlow({ slug }: { slug: string }) {
                   <span>{t.totalDuration}</span>
                   <span className="font-medium text-white">{totalSelectedDuration ? `${totalSelectedDuration} ${t.minutes}` : "-"}</span>
                 </div>
-                {noPrices ? null : (
+                {noTotal ? null : (
                   <div className="flex items-center justify-between gap-4">
                     <span>{t.totalAmount}</span>
                     <span className="font-medium text-white">
@@ -387,7 +387,6 @@ export default function BookingFlow({ slug }: { slug: string }) {
                             isSelected={formData.services.includes(service.id)}
                             onToggle={toggleService}
                             locale={locale}
-                            hidePrice={noPrices}
                           />
                         ))}
                       </div>
@@ -708,7 +707,7 @@ export default function BookingFlow({ slug }: { slug: string }) {
                       {selectedSlot && availability ? formatHour(selectedSlot.start_at, availability.timezone, locale) : "-"}
                     </span>
                   </div>
-                  {noPrices ? null : (
+                  {noTotal ? null : (
                     <div className="flex items-center justify-between gap-4 border-t border-zinc-200 pt-3 text-zinc-950">
                       <span className="font-semibold">{t.total}</span>
                       <span className="font-semibold">

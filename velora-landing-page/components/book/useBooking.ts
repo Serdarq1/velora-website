@@ -319,7 +319,8 @@ export function useBooking({ slug, initialServiceIds = NO_SERVICES, fixedLocale 
           throw new Error(errorBody?.detail?.message || t.serviceLoadError);
         }
 
-        const servicesData: Service[] = await servicesResponse.json();
+        // Salons leave the price at 0 when they have not set one.
+        const servicesData = ((await servicesResponse.json()) as Service[]).map((service) => ({ ...service, price: service.price || null }));
         setSalon(salonData);
         setServices(servicesData);
         const picked = initialServiceIds.filter((id) => servicesData.some((service) => service.id === id));

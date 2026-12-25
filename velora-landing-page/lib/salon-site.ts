@@ -97,7 +97,9 @@ export async function loadSite(subdomain: string, preview?: string): Promise<Sal
   );
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Salon site ${subdomain}: API answered ${response.status}`);
-  return response.json();
+  const data: SalonSite = await response.json();
+  // Salons leave the price at 0 when they have not set one.
+  return { ...data, services: data.services.map((service) => ({ ...service, price: service.price || null })) };
 }
 
 /** Next hands over "becca-g%C3%BCzellik" still encoded; encoding that again finds no salon. */

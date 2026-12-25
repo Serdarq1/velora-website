@@ -17,8 +17,6 @@ type ServicesCardProps = {
   isSelected: boolean;
   onToggle: (serviceId: string) => void;
   locale: "tr" | "en";
-  /** The salon shows no prices at all, so nothing is said about a missing one. */
-  hidePrice?: boolean;
 };
 
 const formatPrice = (amount: number, currency: string | null, locale: "tr" | "en") => {
@@ -38,7 +36,6 @@ export default function ServicesCard({
   isSelected,
   onToggle,
   locale,
-  hidePrice,
 }: ServicesCardProps) {
   return (
     <button
@@ -57,9 +54,9 @@ export default function ServicesCard({
         <p className="text-sm font-medium text-zinc-500">
           {service.duration_min ? `${service.duration_min} ${locale === "tr" ? "dk" : "min"}` : locale === "tr" ? "Süre belirtilmedi" : "Duration unavailable"}
         </p>
-        {service.price != null || !hidePrice ? (
+        {service.price != null ? (
           <p className="mt-3 text-lg font-semibold tracking-[-0.04em] text-zinc-950">
-            {service.price != null ? formatPrice(service.price, service.currency, locale) : locale === "tr" ? "Fiyat bilgisi yok" : "Price unavailable"}
+            {formatPrice(service.price, service.currency, locale)}
           </p>
         ) : null}
         <p className="mt-1 text-sm leading-6 text-zinc-500">
