@@ -275,7 +275,7 @@ export default function BookingFlow({ slug }: { slug: string }) {
           <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-[#f1d6ca]/10 blur-3xl" />
         </aside>
 
-        <main className="flex-1 px-6 py-8 md:px-12 md:py-12">
+        <main className="min-w-0 flex-1 px-6 py-8 md:px-12 md:py-12">
           <div className="mb-6 flex justify-end gap-2" aria-label="Language">
             {(["tr", "en"] as const).map((item) => (
               <button
