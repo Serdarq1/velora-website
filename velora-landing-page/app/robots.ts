@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/book/"],
+        disallow: ["/api/"],
       },
     ],
     sitemap: "https://www.veloraappy.com/sitemap.xml",

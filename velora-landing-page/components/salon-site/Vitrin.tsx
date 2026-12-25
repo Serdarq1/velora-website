@@ -29,7 +29,7 @@ export default function Vitrin({ data, view }: TemplateProps) {
             </div>
           </div>
         </div>
-        {site.cover_url ? <div className="v-photo"><img src={site.cover_url} alt={salon.name} fetchPriority="high" /></div> : null}
+        {site.cover_url ? <div className="v-photo"><img src={site.cover_url} alt={view.photoAlt} fetchPriority="high" /></div> : null}
       </header>
 
       <main>
@@ -52,7 +52,7 @@ export default function Vitrin({ data, view }: TemplateProps) {
           gallery: site.gallery_urls.length ? (
             <section id="fotograflar" className="v-gallery">
               <h2 className="sr">{t.photos}</h2>
-              <Gallery photos={site.gallery_urls} rows={photoRows(site.gallery_urls.length)} name={salon.name} t={t} />
+              <Gallery photos={site.gallery_urls} rows={photoRows(site.gallery_urls.length)} name={view.photoAlt} t={t} />
             </section>
           ) : null,
           reviews: (

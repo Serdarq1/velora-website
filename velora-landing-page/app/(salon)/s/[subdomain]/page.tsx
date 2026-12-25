@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 
 import SitePage from "@/components/salon-site/SitePage";
 import { look } from "@/components/salon-site/look";
-import { siteTitle } from "@/components/salon-site/title";
-import { faqData, siteView, structuredData } from "@/components/salon-site/view";
+import { siteDescription, siteTitle } from "@/components/salon-site/title";
+import { faqData, siteView, structuredData, websiteData } from "@/components/salon-site/view";
 import { loadSite, type SiteTemplate } from "@/lib/salon-site";
 import "@/components/salon-site/site.css";
 
@@ -34,9 +34,9 @@ async function load({ params, searchParams }: Props) {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { data, token } = await load(props);
   if (!data) return { title: "404", robots: { index: false } };
-  const { site, salon } = data;
+  const { site, salon, services } = data;
   const title = siteTitle(salon, site.language);
-  const description = site.tagline || site.about?.slice(0, 155) || undefined;
+  const description = siteDescription(salon, site.language, services, site.tagline);
   return {
     title,
     description,
@@ -79,7 +79,7 @@ export default async function SalonSitePage(props: Props) {
     <div {...look(site)}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([structuredData(data), faqData(data)].filter(Boolean)).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([structuredData(data), websiteData(data), faqData(data)].filter(Boolean)).replace(/</g, "\\u003c") }}
       />
       <SitePage data={shown} view={view} framed={framed} />
       {framed ? <script dangerouslySetInnerHTML={{ __html: keepPlace(site.template) }} /> : null}

@@ -1,4 +1,4 @@
-import { businessKind } from "./title";
+import { businessKind, photoAlt } from "./title";
 import type { DayHours, SalonSite, SectionKey, SiteService } from "@/lib/salon-site";
 
 export const DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"] as const;
@@ -115,6 +115,7 @@ export function siteView({ site, salon, services }: SalonSite, preview?: string)
     chatHref: site.whatsapp_number ? `https://wa.me/${site.whatsapp_number.replace(/\D/g, "")}` : null,
     madeHref: `https://www.veloraappy.com/${site.language === "en" ? "en" : ""}?utm_source=salon-site&utm_medium=footer`,
     area,
+    photoAlt: photoAlt(salon, site.language),
     week,
     todayLine: week.length && todayIndex >= 0 ? (todayHours ? `${t.today} ${todayHours}` : t.closedToday) : null,
     groups: groupServices(services, t.other),
@@ -139,14 +140,42 @@ export function faqData({ site }: SalonSite) {
     : null;
 }
 
-export function structuredData({ site, salon }: SalonSite) {
+/** The services as search engines read them. A hidden or missing price is simply left out. */
+export const offerCatalog = (services: SiteService[], name: string) =>
+  services.length
+    ? {
+        "@type": "OfferCatalog",
+        name,
+        itemListElement: services.slice(0, 100).map((service) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: service.name, description: service.description || undefined },
+          ...(service.price ? { price: service.price, priceCurrency: service.currency } : {}),
+        })),
+      }
+    : undefined;
+
+export const schemaType = (type: string | null) => SCHEMA_TYPES[businessKind(type)] ?? "HealthAndBeautyBusiness";
+
+/** Google takes the name it shows above a result from here, not "veloraappy.com". */
+export const websiteData = ({ site, salon }: SalonSite) => ({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: salon.name,
+  url: `${site.url}/`,
+  inLanguage: site.language,
+});
+
+export function structuredData({ site, salon, services }: SalonSite) {
   return {
     "@context": "https://schema.org",
-    "@type": SCHEMA_TYPES[businessKind(salon.business_type)] ?? "HealthAndBeautyBusiness",
+    "@id": `${site.url}/#salon`,
+    hasOfferCatalog: offerCatalog(services, COPY[site.language].services),
+    potentialAction: salon.accepts_bookings && services.length ? { "@type": "ReserveAction", target: `${site.url}/book` } : undefined,
+    "@type": schemaType(salon.business_type),
     name: salon.name,
     url: site.url,
     description: site.about || site.tagline || undefined,
-    image: site.cover_url || undefined,
+    image: [site.cover_url, ...site.gallery_urls].filter(Boolean),
     logo: site.logo_url || salon.logo_url || undefined,
     telephone: salon.phone || undefined,
     address: salon.address || salon.city

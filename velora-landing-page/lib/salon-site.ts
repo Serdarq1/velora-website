@@ -100,10 +100,13 @@ export async function loadSite(subdomain: string, preview?: string): Promise<Sal
   return response.json();
 }
 
+/** Next hands over "becca-g%C3%BCzellik" still encoded; encoding that again finds no salon. */
+const encodeSlug = (slug: string) => encodeURIComponent(decodeURIComponent(slug));
+
 /** Where a salon's booking link should go. Falls back to the plain booking page when anything is unclear. */
 export async function publishedSiteUrl(slug: string): Promise<string | null> {
   try {
-    const response = await api(`sites/by-slug/${encodeURIComponent(slug)}?${now()}`, { next: { revalidate: FRESH_SECONDS } });
+    const response = await api(`sites/by-slug/${encodeSlug(slug)}?${now()}`, { next: { revalidate: FRESH_SECONDS } });
     return response.ok ? (await response.json()).url ?? null : null;
   } catch {
     return null;
@@ -124,4 +127,33 @@ export async function publishedSites(): Promise<{ url: string; updated_at: strin
     // The sitemap still lists Velora's own pages when the API is down.
   }
   return all;
+}
+
+export type SalonListing = Pick<SalonSite["salon"], "name" | "logo_url" | "business_type" | "district" | "city" | "country"> & {
+  listed: true;
+  language: "tr" | "en";
+  services: SiteService[];
+};
+
+/** What search engines may read on the plain booking page. null = keep it out of search; undefined = the API is down. */
+export async function salonListing(slug: string): Promise<SalonListing | null | undefined> {
+  try {
+    const response = await api(`listings/${encodeSlug(slug)}`, { next: { revalidate: 300 } });
+    if (response.status === 404) return null;
+    if (!response.ok) return undefined;
+    const listing = await response.json();
+    return listing.listed ? listing : null;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Salons without a website of their own, by booking page. */
+export async function listedSalons(): Promise<string[]> {
+  try {
+    const response = await api("listings", { next: { revalidate: 3600 } });
+    return response.ok ? await response.json() : [];
+  } catch {
+    return [];
+  }
 }

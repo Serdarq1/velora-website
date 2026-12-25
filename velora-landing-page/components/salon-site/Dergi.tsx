@@ -29,7 +29,7 @@ export default function Dergi({ data, view }: TemplateProps) {
             {site.tagline ? <p className="d-tagline">{site.tagline}</p> : null}
             <BookButton view={view} />
           </div>
-          {site.cover_url ? <div className="d-photo"><img src={site.cover_url} alt={salon.name} fetchPriority="high" /></div> : null}
+          {site.cover_url ? <div className="d-photo"><img src={site.cover_url} alt={view.photoAlt} fetchPriority="high" /></div> : null}
           <p className="d-facts">
             {view.area ? <span>{view.area}</span> : null}
             {view.todayLine ? <span>{view.todayLine}</span> : null}
@@ -57,7 +57,7 @@ export default function Dergi({ data, view }: TemplateProps) {
           gallery: site.gallery_urls.length ? (
             <section id="fotograflar" className="d-gallery wrap plain">
               <h2 className="sr">{t.photos}</h2>
-              <Gallery photos={site.gallery_urls} rows={photoRows(site.gallery_urls.length)} name={salon.name} t={t} />
+              <Gallery photos={site.gallery_urls} rows={photoRows(site.gallery_urls.length)} name={view.photoAlt} t={t} />
             </section>
           ) : null,
           reviews: (

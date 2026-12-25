@@ -16,7 +16,7 @@ export default function Menu({ data, view }: TemplateProps) {
       {view.isPreview ? <p className="preview-note">{t.preview}</p> : null}
       <div className="m-split">
         <header className="m-card" data-photo={site.cover_url ? true : undefined}>
-          {site.cover_url ? <div className="m-photo"><img src={site.cover_url} alt={salon.name} fetchPriority="high" /></div> : null}
+          {site.cover_url ? <div className="m-photo"><img src={site.cover_url} alt={view.photoAlt} fetchPriority="high" /></div> : null}
           <div className="m-title">
             <h1 data-long={salon.name.length > 22 || undefined}><SalonName data={data} on="field" /></h1>
             {site.tagline ? <p className="m-tagline">{site.tagline}</p> : null}
@@ -46,7 +46,7 @@ export default function Menu({ data, view }: TemplateProps) {
             gallery: site.gallery_urls.length ? (
               <section id="fotograflar" className="m-gallery">
                 <h2 className="sr">{t.photos}</h2>
-                <Gallery photos={site.gallery_urls} rows={photoRows(site.gallery_urls.length)} name={salon.name} t={t} />
+                <Gallery photos={site.gallery_urls} rows={photoRows(site.gallery_urls.length)} name={view.photoAlt} t={t} />
               </section>
             ) : null,
             reviews: (

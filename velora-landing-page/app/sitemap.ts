@@ -3,7 +3,7 @@ import { verticals } from "@/lib/verticals";
 import { searchPages } from "@/lib/search-pages";
 import { blogPosts } from "@/lib/blog-posts";
 import { aiReceptionist } from "@/lib/ai-receptionist";
-import { publishedSites } from "@/lib/salon-site";
+import { listedSalons, publishedSites } from "@/lib/salon-site";
 
 export const revalidate = 3600;
 
@@ -117,6 +117,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(post.publishedAt),
       changeFrequency: "monthly" as const,
       priority: 0.55,
+    })),
+    ...(await listedSalons()).map((slug) => ({
+      url: `${baseUrl}/book/${encodeURIComponent(slug)}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
     })),
     ...(await publishedSites()).map((site) => ({
       url: site.url,

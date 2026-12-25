@@ -24,7 +24,7 @@ export default function Duvar({ data, view }: TemplateProps) {
         {columns.map((column, side) => column.length ? (
           <div key={side} className={side ? "w-column w-right" : "w-column w-left"}>
             {column.map((photo) => (
-              <div key={photo} className="w-photo"><img src={photo} alt={salon.name} fetchPriority={photo === site.cover_url ? "high" : undefined} /></div>
+              <div key={photo} className="w-photo"><img src={photo} alt={view.photoAlt} fetchPriority={photo === site.cover_url ? "high" : undefined} /></div>
             ))}
           </div>
         ) : null)}
@@ -60,7 +60,7 @@ export default function Duvar({ data, view }: TemplateProps) {
           gallery: rest.length ? (
             <section id="fotograflar" className="w-gallery">
               <h2 className="sr">{t.photos}</h2>
-              <Gallery photos={rest} rows={photoRows(rest.length)} name={salon.name} t={t} />
+              <Gallery photos={rest} rows={photoRows(rest.length)} name={view.photoAlt} t={t} />
             </section>
           ) : null,
           reviews: (
